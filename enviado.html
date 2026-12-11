@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Nueva Contraseña - Grupo COSIAM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-card">
+            
+            <div class="login-header">
+                <img src="logo.jpg" alt="Grupo COSIAM Logo" class="login-logo">
+                <h2>Restablecer Contraseña</h2>
+                <p>Ingresa tu nueva contraseña para tu cuenta corporativa.</p>
+            </div>
+            
+            <!-- Redirige al login tras guardar la nueva contraseña -->
+            <form class="login-form" action="login.html">
+                <div class="form-group">
+                    <label>Nueva contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirmar contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-submit login-btn" style="margin-top: 15px;">Guardar y acceder</button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="login.html" class="back-link">← Cancelar y volver al inicio</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

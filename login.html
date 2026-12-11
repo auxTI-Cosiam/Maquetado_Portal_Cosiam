@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso al Portal - Grupo COSIAM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-card">
+            
+            <div class="login-header">
+                <img src="logo.jpg" alt="Grupo COSIAM Logo" class="login-logo">
+                <h2>Acceso al Portal</h2>
+                <p>Ingresa tus credenciales corporativas para continuar.</p>
+            </div>
+            
+            <!-- Reciclamos la estructura .form-group de tu CSS -->
+            <form class="login-form" action="cliente-dashboard.html">
+                <div class="form-group">
+                    <label>Correo corporativo</label>
+                    <input type="email" placeholder="ejemplo@grupocosiam.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                
+                <div class="login-options">
+                    <a href="recuperar.html" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+                
+                <button type="submit" class="btn-submit login-btn">Iniciar Sesión</button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="index.html" class="back-link">← Volver al inicio</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

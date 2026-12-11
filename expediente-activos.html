@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expediente Digital de Activos - Grupo COSIAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ESTILOS BASE Y VARIABLES */
+        :root {
+            --brand-blue: #00175F;
+            --brand-red: #E60000;
+            --brand-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        
+        body { background-color: var(--bg-light); margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* HEADER PRINCIPAL */
+        .header-app { background: var(--brand-blue); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 100; position: sticky; top: 0; }
+        .header-app h1 { margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 15px; }
+        .header-app h1 a { color: white; text-decoration: none; font-size: 18px; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .header-app h1 a:hover { background: rgba(255,255,255,0.1); }
+
+        .main-container { padding: 30px 40px; max-width: 1300px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+
+        /* =========================================
+           VISTA 1: CATÁLOGO DE ACTIVOS (GALERÍA)
+           ========================================= */
+        #view-catalog { animation: fadeIn 0.4s ease; }
+        
+        .toolbar { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 25px; background: white; padding: 15px 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.02); border: 1px solid var(--border-color); flex-wrap: wrap; }
+        .search-box { position: relative; flex: 1; min-width: 250px; }
+        .search-box input { width: 100%; padding: 12px 15px 12px 40px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; transition: all 0.2s; }
+        .search-box input:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(0,23,95,0.1); }
+        .search-box i { position: absolute; left: 15px; top: 14px; color: #94a3b8; }
+        
+        .custom-select { padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: #f8fafc; font-weight: 500; cursor: pointer; min-width: 180px; }
+
+        .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .asset-card { background: white; border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.02); display: flex; flex-direction: column; }
+        .asset-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-color: #cbd5e1; }
+        
+        .ac-image { height: 160px; width: 100%; background-color: #f1f5f9; background-size: cover; background-position: center; position: relative; border-bottom: 1px solid var(--border-color); }
+        .ac-badge { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.95); padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; color: var(--brand-blue); backdrop-filter: blur(4px); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        .ac-content { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+        .ac-id { font-size: 11px; color: var(--brand-orange); font-weight: 800; margin-bottom: 5px; }
+        .ac-title { font-size: 15px; font-weight: 700; color: var(--brand-blue); margin: 0 0 10px 0; line-height: 1.3; }
+        .ac-meta { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+        .ac-meta span { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+        .ac-meta i { width: 14px; text-align: center; color: #94a3b8; }
+
+        /* =========================================
+           VISTA 2: HOJA DE VIDA (DETALLE DEL ACTIVO)
+           ========================================= */
+        #view-detail { display: none; animation: fadeIn 0.4s ease; }
+        
+        .btn-back { background: white; border: 1px solid #cbd5e1; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; transition: all 0.2s; color: var(--text-main); }
+        .btn-back:hover { background: #f1f5f9; transform: translateX(-3px); }
+
+        .profile-header { background: white; border-radius: 16px; padding: 25px 30px; border: 1px solid var(--border-color); margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .ph-title h2 { margin: 0 0 5px 0; font-size: 24px; color: var(--brand-blue); }
+        .ph-title p { margin: 0; color: var(--brand-orange); font-weight: 700; font-size: 13px; }
+        .ph-actions { display: flex; gap: 10px; }
+        
+        .btn-action { padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+        .btn-manual { background: var(--brand-blue); color: white; }
+        .btn-manual:hover { background: #000e3d; }
+        .btn-qr { background: #f8fafc; border: 1px solid #cbd5e1; color: var(--text-main); }
+
+        .profile-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 25px; }
+
+        /* Columna Izquierda: Foto y Specs */
+        .card-panel { background: white; border-radius: 16px; border: 1px solid var(--border-color); overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.02); display: flex; flex-direction: column; }
+        .cp-image { width: 100%; height: 280px; background-size: cover; background-position: center; position: relative; }
+        
+        .cp-specs { padding: 25px; }
+        .spec-row { display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding: 12px 0; font-size: 13px; }
+        .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .spec-row span { color: var(--text-muted); font-weight: 600; }
+        .spec-row strong { color: var(--text-main); font-family: monospace; font-size: 14px; text-align: right;}
+
+        /* Widget de Garantía */
+        .warranty-box { margin: 25px; padding: 15px; border-radius: 8px; display: flex; gap: 15px; align-items: flex-start; }
+        .w-active { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .w-active i { color: #15803d; font-size: 24px; }
+        .w-active h4 { color: #166534; margin: 0 0 4px 0; }
+        .w-active p { color: #15803d; margin: 0; font-size: 12px; }
+        
+        .w-void { background: #fef2f2; border: 1px solid #fecaca; }
+        .w-void i { color: #b91c1c; font-size: 24px; }
+        .w-void h4 { color: #991b1b; margin: 0 0 4px 0; }
+        .w-void p { color: #b91c1c; margin: 0; font-size: 11px; line-height: 1.4; font-weight: 600; }
+
+        /* Columna Derecha: Línea de Tiempo */
+        .history-panel { padding: 25px 30px; }
+        .history-panel h3 { margin: 0 0 25px 0; color: var(--brand-blue); font-size: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline::before { content: ''; position: absolute; left: 11px; top: 5px; bottom: 0; width: 2px; background: #e2e8f0; }
+        
+        .tl-item { position: relative; margin-bottom: 25px; }
+        .tl-item:last-child { margin-bottom: 0; }
+        .tl-icon { position: absolute; left: -38px; top: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: white; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .icon-prev { background: #3b82f6; }
+        .icon-corr { background: #ef4444; }
+        .icon-inst { background: #10b981; }
+        
+        .tl-content { background: #f8fafc; border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; }
+        .tl-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .tl-header h4 { margin: 0; font-size: 13px; color: var(--brand-blue); }
+        .tl-date { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+        .tl-desc { margin: 0 0 10px 0; font-size: 12px; color: var(--text-main); line-height: 1.5; }
+        .tl-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 15px; border-top: 1px dashed #cbd5e1; padding-top: 10px; }
+        .tl-meta strong { color: var(--text-main); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            .profile-grid { grid-template-columns: 1fr; }
+            .ph-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-app">
+        <h1>
+            <a href="cliente-dashboard.html" title="Volver al Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+            Expediente Digital de Activos
+        </h1>
+        <div style="font-size: 13px; font-weight: 600;">
+            <i class="fa-regular fa-building"></i> Toyota Motor Manufacturing
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- VISTA 1: CATÁLOGO DE ACTIVOS -->
+        <div id="view-catalog">
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por equipo, ID, marca o modelo..." onkeyup="renderCatalog()">
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <select id="catFilter" class="custom-select" onchange="renderCatalog()">
+                        <option value="todos">Todas las Categorías</option>
+                        <option value="Cocción">Hornos y Cocción</option>
+                        <option value="Refrigeración">Refrigeración</option>
+                        <option value="Bebidas">Cafeteras y Bebidas</option>
+                    </select>
+                    <select id="zonaFilter" class="custom-select" onchange="renderCatalog()">
+                        <option value="todos">Toda la Planta</option>
+                        <option value="Central">Comedor Central</option>
+                        <option value="Prensas">Comedor Prensas</option>
+                        <option value="Ensamble">Comedor Ensamble</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="asset-grid" id="gridActivos">
+                <!-- Se inyectan las tarjetas con JS -->
+            </div>
+        </div>
+
+        <!-- VISTA 2: HOJA DE VIDA (PERFIL DEL ACTIVO) -->
+        <div id="view-detail">
+            <button class="btn-back" onclick="cerrarPerfil()"><i class="fa-solid fa-arrow-left"></i> Volver al Catálogo</button>
+            
+            <div class="profile-header">
+                <div class="ph-title">
+                    <h2 id="det-titulo">Horno Rational iCombi Pro</h2>
+                    <p id="det-id">ID: COSIAM-A063 • Comedor Central</p>
+                </div>
+                <div class="ph-actions">
+                    <button class="btn-action btn-qr" onclick="alert('Mostrando QR en pantalla para escaneo físico')"><i class="fa-solid fa-qrcode"></i> Credencial QR</button>
+                    <button class="btn-action btn-manual" onclick="alert('Descargando Manual del Fabricante (PDF)')"><i class="fa-solid fa-book-open"></i> Manual Técnico (PDF)</button>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                
+                <!-- Columna Izquierda (Specs) -->
+                <div class="card-panel">
+                    <div class="cp-image" id="det-imagen">
+                        <div class="ac-badge" id="det-marca-badge" style="top: 15px; right: 15px; font-size: 12px; padding: 6px 12px;">RATIONAL</div>
+                    </div>
+                    
+                    <!-- Dinámico: Activa o Anulada -->
+                    <div id="det-garantia"></div>
+
+                    <div class="cp-specs">
+                        <div class="spec-row"><span>Marca Fabricante</span><strong id="det-marca">Rational</strong></div>
+                        <div class="spec-row"><span>Modelo Especifico</span><strong id="det-modelo">SCCWE101G</strong></div>
+                        <div class="spec-row"><span>Número de Serie (S/N)</span><strong id="det-serie">G11SH99...</strong></div>
+                        <div class="spec-row"><span>Alimentación Eléctrica</span><strong id="det-voltaje">220V Trifásico</strong></div>
+                        <div class="spec-row"><span>Categoría COSIAM</span><strong id="det-cat">Hornos y Cocción</strong></div>
+                        <div class="spec-row"><span>Fecha de Alta</span><strong id="det-alta">15/Ene/2024</strong></div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha (Historial Timeline) -->
+                <div class="card-panel history-panel">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial de Intervenciones (Log Book)</h3>
+                    
+                    <div class="timeline" id="det-timeline">
+                        <!-- Se inyecta el historial dinámicamente -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. BASE DE DATOS MOCK DE ACTIVOS (Expedientes)
+        const bdActivos = [
+            {
+                id: "COSIAM-A063",
+                equipo: "Horno Inteligente iCombi Pro",
+                marca: "RATIONAL",
+                modelo: "SCCWE101G (Gas Natural)",
+                serie: "G11SH1912XXXX",
+                voltaje: "110V (Control) / Gas",
+                categoria: "Cocción",
+                ubicacion: "Central",
+                fechaAlta: "15/Ene/2024",
+                imagen: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800",
+                garantiaActiva: false, // ¡Para mostrar el aviso rojo!
+                historial: [
+                    { fecha: "09/Nov/2026", tipo: "Correctivo Mayor", icon: "icon-corr", iconoFont: "fa-wrench", folio: "OT-8890", desc: "Reemplazo de baleros en motor extractor principal por desgaste prematuro (Ruido).", tec: "Ing. Roberto Sánchez" },
+                    { fecha: "15/Oct/2026", tipo: "Mantenimiento Preventivo", icon: "icon-prev", iconoFont: "fa-check", folio: "OT-8812", desc: "Limpieza profunda de espreas, calibración de termopar y revisión de mangueras de gas.", tec: "Luis Fernández" },
+                    { fecha: "22/Jun/2026", tipo: "Descalcificación Profunda", icon: "icon-prev", iconoFont: "fa-spray-can", folio: "OT-8234", desc: "Ciclo intensivo con pastillas Care Control para remover sarro de generador de vapor.", tec: "Roberto Sánchez" }
+                ]
+            },
+            {
+                id: "COSIAM-A003",
+                equipo: "Cafetera Industrial ICB Twin",
+                marca: "BUNN",
+                modelo: "ICB TWIN SH 120/240V",
+                serie: "ICB-882991",
+                voltaje: "220V Bifásico",
+                categoria: "Bebidas",
+                ubicacion: "Prensas",
+                fechaAlta: "05/Mar/2025",
+                imagen: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=800",
+                garantiaActiva: true,
+                historial: [
+                    { fecha: "25/Oct/2026", tipo: "Mantenimiento Preventivo", icon: "icon-prev", iconoFont: "fa-check", folio: "OT-8872", desc: "Descalcificación y cambio de filtros de carbón activado (Suministro de agua).", tec: "Roberto Sánchez" },
+                    { fecha: "05/Mar/2025", tipo: "Instalación Inicial", icon: "icon-inst", iconoFont: "fa-power-off", folio: "PROY-002", desc: "Colocación, conexión eléctrica e hídrica. Pruebas de encendido.", tec: "Equipo Proyectos" }
+                ]
+            },
+            {
+                id: "COSIAM-A012",
+                equipo: "Cámara Fría de Congelación",
+                marca: "Traulsen",
+                modelo: "G22010 (Dos puertas)",
+                serie: "TRL-998823",
+                voltaje: "220V Trifásico",
+                categoria: "Refrigeración",
+                ubicacion: "Ensamble",
+                fechaAlta: "10/Sep/2023",
+                imagen: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=800",
+                garantiaActiva: true,
+                historial: [
+                    { fecha: "02/Nov/2026", tipo: "Mantenimiento Preventivo", icon: "icon-prev", iconoFont: "fa-check", folio: "OT-8885", desc: "Lavado de serpentines condensadores y validación de cierre hermético en empaques.", tec: "Luis Fernández" }
+                ]
+            },
+            {
+                id: "COSIAM-A098",
+                equipo: "Marmita a Gas 100 Lts",
+                marca: "Vulcan",
+                modelo: "GL100",
+                serie: "S/N Visible",
+                voltaje: "Gas LP",
+                categoria: "Cocción",
+                ubicacion: "Central",
+                fechaAlta: "20/Nov/2022",
+                imagen: "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&q=80&w=800",
+                garantiaActiva: false,
+                historial: [
+                    { fecha: "15/Sep/2026", tipo: "Servicio Correctivo", icon: "icon-corr", iconoFont: "fa-wrench", folio: "OT-8550", desc: "Reemplazo de válvula de seguridad y termopar por fuga leve detectada.", tec: "Roberto Sánchez" }
+                ]
+            }
+        ];
+
+        // 2. RENDERIZAR EL CATÁLOGO (TARJETAS)
+        function renderCatalog() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const catFilter = document.getElementById('catFilter').value;
+            const zonaFilter = document.getElementById('zonaFilter').value;
+            const grid = document.getElementById('gridActivos');
+            
+            grid.innerHTML = '';
+
+            const filtrados = bdActivos.filter(a => {
+                const matchQuery = a.equipo.toLowerCase().includes(query) || a.id.toLowerCase().includes(query) || a.marca.toLowerCase().includes(query) || a.modelo.toLowerCase().includes(query);
+                const matchCat = catFilter === 'todos' || a.categoria === catFilter;
+                const matchZona = zonaFilter === 'todos' || a.ubicacion === zonaFilter;
+                return matchQuery && matchCat && matchZona;
+            });
+
+            if(filtrados.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:50px; color:#94a3b8;">No se encontraron activos con estos filtros.</div>`;
+                return;
+            }
+
+            filtrados.forEach(a => {
+                let card = document.createElement('div');
+                card.className = `asset-card`;
+                card.onclick = () => abrirPerfil(a.id);
+                
+                card.innerHTML = `
+                    <div class="ac-image" style="background-image: url('${a.imagen}');">
+                        <div class="ac-badge">${a.marca}</div>
+                    </div>
+                    <div class="ac-content">
+                        <span class="ac-id">${a.id}</span>
+                        <h3 class="ac-title">${a.equipo}</h3>
+                        <div class="ac-meta">
+                            <span><i class="fa-solid fa-layer-group"></i> ${a.modelo}</span>
+                            <span><i class="fa-solid fa-location-dot"></i> Comedor ${a.ubicacion}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 3. ABRIR HOJA DE VIDA (SINGLE PAGE APP MAGIC)
+        function abrirPerfil(id) {
+            const activo = bdActivos.find(a => a.id === id);
+            
+            // Llenar Datos Principales
+            document.getElementById('det-titulo').innerText = activo.equipo;
+            document.getElementById('det-id').innerText = `ID: ${activo.id} • Comedor ${activo.ubicacion}`;
+            document.getElementById('det-imagen').style.backgroundImage = `url('${activo.imagen}')`;
+            document.getElementById('det-marca-badge').innerText = activo.marca;
+            
+            document.getElementById('det-marca').innerText = activo.marca;
+            document.getElementById('det-modelo').innerText = activo.modelo;
+            document.getElementById('det-serie').innerText = activo.serie;
+            document.getElementById('det-voltaje').innerText = activo.voltaje;
+            document.getElementById('det-cat').innerText = activo.categoria;
+            document.getElementById('det-alta').innerText = activo.fechaAlta;
+
+            // Lógica del Cuadro de Garantía (Efecto WOW de COSIAM)
+            const boxGarantia = document.getElementById('det-garantia');
+            if(activo.garantiaActiva) {
+                boxGarantia.innerHTML = `
+                    <div class="warranty-box w-active">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <div>
+                            <h4>Garantía y Póliza Activa</h4>
+                            <p>El equipo cuenta con cobertura de diagnóstico y mano de obra vigente bajo contrato Toyota-COSIAM.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                boxGarantia.innerHTML = `
+                    <div class="warranty-box w-void">
+                        <i class="fa-solid fa-shield-exclamation"></i>
+                        <div>
+                            <h4>Aviso de Garantía Anulada / Vencida</h4>
+                            <p>Si los equipos son manipulados, desarmados o intervenidos por personal ajeno a Grupo COSIAM, carecerá de validez cualquier investigación técnica y se anulará la garantía restante sobre el activo.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Renderizar Historial (Timeline)
+            const timeline = document.getElementById('det-timeline');
+            timeline.innerHTML = '';
+            activo.historial.forEach(h => {
+                timeline.innerHTML += `
+                    <div class="tl-item">
+                        <div class="tl-icon ${h.icon}"><i class="fa-solid ${h.iconoFont}"></i></div>
+                        <div class="tl-content">
+                            <div class="tl-header">
+                                <h4>${h.tipo}</h4>
+                                <span class="tl-date">${h.fecha}</span>
+                            </div>
+                            <p class="tl-desc">${h.desc}</p>
+                            <div class="tl-meta">
+                                <span>Folio: <strong>${h.folio}</strong></span>
+                                <span>Técnico: <strong>${h.tec}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Transición de Vista
+            document.getElementById('view-catalog').style.display = 'none';
+            document.getElementById('view-detail').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // 4. CERRAR HOJA DE VIDA
+        function cerrarPerfil() {
+            document.getElementById('view-detail').style.display = 'none';
+            document.getElementById('view-catalog').style.display = 'block';
+        }
+
+        // Iniciar Catálogo
+        window.onload = renderCatalog;
+    </script>
+</body>
+</html>

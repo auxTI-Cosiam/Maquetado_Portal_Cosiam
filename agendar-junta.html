@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Junta Ejecutiva - Grupo COSIAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ESTILOS BASE Y VARIABLES */
+        :root {
+            --brand-blue: #00175F;
+            --brand-red: #E60000;
+            --brand-purple: #8b5cf6;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        
+        body { background-color: var(--bg-light); margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* HEADER PRINCIPAL */
+        .header-app { background: var(--brand-blue); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 100; }
+        .header-app h1 { margin: 0; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 15px; }
+        .header-app h1 a { color: white; text-decoration: none; font-size: 18px; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .header-app h1 a:hover { background: rgba(255,255,255,0.1); }
+        
+        /* CONTENEDOR TIPO CALENDLY */
+        .booking-wrapper { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 35px 20px 50px 20px; gap: 30px; }
+        .booking-container { background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); display: flex; width: 100%; max-width: 1000px; min-height: 550px; overflow: hidden; border: 1px solid var(--border-color); }
+        
+        /* PANEL IZQUIERDO (Info de la Junta) */
+        .booking-left { width: 35%; border-right: 1px solid var(--border-color); padding: 40px 30px; background: #fafafa; display: flex; flex-direction: column; }
+        .booking-left h3 { color: var(--brand-purple); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 10px 0; }
+        .booking-left h2 { font-size: 24px; color: var(--brand-blue); margin: 0 0 20px 0; line-height: 1.3; }
+        .info-item { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; color: var(--text-muted); font-size: 14px; font-weight: 500; }
+        .info-item i { font-size: 18px; color: var(--brand-purple); width: 20px; text-align: center; }
+        .booking-desc { margin-top: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.6; padding-top: 20px; border-top: 1px solid var(--border-color); }
+        
+        /* PANEL DERECHO (Interactivo) */
+        .booking-right { width: 65%; padding: 40px; position: relative; }
+        
+        /* TÍTULOS DE PASOS */
+        .step-title { font-size: 18px; font-weight: 700; color: var(--brand-blue); margin: 0 0 20px 0; display: flex; align-items: center; justify-content: space-between; }
+        .btn-back-step { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; color: var(--brand-blue); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .btn-back-step:hover { background: #e2e8f0; }
+
+        /* VISTA 1: CALENDARIO */
+        #view-calendar { display: block; animation: fadeIn 0.4s ease; }
+        .month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-weight: 700; color: var(--text-main); font-size: 15px; }
+        .month-nav { background: none; border: 1px solid var(--border-color); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: var(--text-muted); transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+        .month-nav:hover { background: #f1f5f9; color: var(--brand-blue); border-color: #cbd5e1; }
+        
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
+        .day-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+        .day-name.weekend { color: #94a3b8; }
+        .day-btn { background: white; border: 1px solid #f1f5f9; width: 100%; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--brand-blue); transition: all 0.2s; position: relative; }
+        .day-btn:hover:not(:disabled) { background: #f5f3ff; color: var(--brand-purple); border-color: #ddd6fe; }
+        .day-btn.active { background: var(--brand-purple); color: white; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3); border-color: var(--brand-purple); }
+        .day-btn.today:not(.active) { border: 2px solid var(--brand-purple); color: var(--brand-purple); }
+        .day-btn:disabled { color: #cbd5e1; background: #f8fafc; cursor: not-allowed; text-decoration: line-through; border-color: transparent; }
+        .day-btn.holiday { background: #fef2f2 !important; color: #f87171 !important; border: 1px dashed #fecaca !important; text-decoration: none !important; }
+        .day-btn.holiday::after { content: ''; width: 5px; height: 5px; background: #ef4444; border-radius: 50%; position: absolute; bottom: 5px; }
+        .day-empty { width: 100%; aspect-ratio: 1; }
+
+        .calendar-legend { display: flex; gap: 18px; margin-top: 20px; padding-top: 15px; border-top: 1px solid #f1f5f9; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+        /* VISTA 2: HORAS */
+        #view-time { display: none; animation: fadeIn 0.4s ease; }
+        .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .time-btn { padding: 15px; background: white; border: 1px solid var(--brand-purple); color: var(--brand-purple); border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s; text-align: center; }
+        .time-btn:hover { background: var(--brand-purple); color: white; }
+
+        /* VISTA 3: FORMULARIO FINAL */
+        #view-form { display: none; animation: fadeIn 0.4s ease; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; box-sizing: border-box; outline: none; transition: border 0.2s; }
+        .form-control:focus { border-color: var(--brand-purple); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1); }
+        textarea.form-control { height: 80px; resize: none; }
+        .btn-confirm { width: 100%; padding: 15px; background: var(--brand-purple); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
+        .btn-confirm:hover { background: #7c3aed; }
+
+        /* HISTORIAL DE JUNTAS */
+        .history-container { width: 100%; max-width: 1000px; background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border-color); overflow: hidden; }
+        .history-header { padding: 20px 30px; background: #fafafa; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .history-header h3 { margin: 0; font-size: 16px; color: var(--brand-blue); display: flex; align-items: center; gap: 10px; }
+        .history-tabs { display: flex; background: #e2e8f0; padding: 3px; border-radius: 8px; }
+        .h-tab { border: none; background: transparent; padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--text-muted); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .h-tab.active { background: white; color: var(--brand-blue); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+        .history-table { width: 100%; border-collapse: collapse; }
+        .history-table th { text-align: left; padding: 14px 25px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); background: #f8fafc; border-bottom: 1px solid var(--border-color); }
+        .history-table td { padding: 16px 25px; font-size: 13px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        .history-table tr:last-child td { border-bottom: none; }
+        .history-table tr:hover td { background: #f8fafc; }
+
+        .badge-junta { padding: 5px 10px; border-radius: 50px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+        .badge-programada { background: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; }
+        .badge-realizada { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .btn-minuta { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: white; color: var(--brand-blue); font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+        .btn-minuta:hover { background: #f1f5f9; border-color: #cbd5e1; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TOAST */
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: white; border-left: 5px solid var(--brand-purple); padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; transform: translateX(120%); animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 4s; font-size: 13px; font-weight: 600; color: #111; }
+        .toast i { color: var(--brand-purple); font-size: 18px; }
+        @keyframes slideIn { to { transform: translateX(0); } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateX(120%); } }
+
+        @media (max-width: 850px) {
+            .booking-container { flex-direction: column; }
+            .booking-left, .booking-right { width: 100%; box-sizing: border-box; }
+            .booking-left { border-right: none; border-bottom: 1px solid var(--border-color); }
+            .history-table { display: block; overflow-x: auto; }
+        }
+
+        /* MODO IMPRESIÓN (PDF) */
+        @media print {
+            @page { size: landscape; margin: 5mm; }
+            html, body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; background: white !important; margin: 0 !important; padding: 0 !important; }
+            .header-app { position: static !important; background: white !important; color: var(--brand-blue) !important; border-bottom: 2px solid var(--brand-blue) !important; box-shadow: none !important; padding: 10px 20px !important; }
+            .header-app h1 { font-size: 16px !important; color: var(--brand-blue) !important; margin: 0 !important; }
+            .header-app h1 a, #toast-container, .month-nav, .history-tabs { display: none !important; }
+            .booking-container, .history-container { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header-app">
+        <h1>
+            <a href="cliente-dashboard.html" title="Volver al Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+            Agenda Ejecutiva - Toyota Motor Manufacturing
+        </h1>
+        <div style="font-size: 13px; font-weight: 600;">
+            <span style="background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 50px;">Portal de Clientes VIP</span>
+        </div>
+    </header>
+
+    <div class="booking-wrapper">
+        <div class="booking-container">
+            
+            <!-- PANEL IZQUIERDO: Info de la Junta -->
+            <div class="booking-left">
+                <h3>Grupo COSIAM</h3>
+                <h2>Revisión de Resultados y Auditoría Mensual</h2>
+                
+                <div class="info-item">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>45 Minutos</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-video"></i>
+                    <span>Google Meet (Videoconferencia)</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span id="resumen-fecha">Fecha y hora pendientes...</span>
+                </div>
+
+                <p class="booking-desc">
+                    Revisión ejecutiva sobre el desempeño de la póliza de mantenimiento en Toyota. Analizaremos los KPIs del mes, equipos en estado crítico, refacciones instaladas y ahorros generados.
+                </p>
+                <div style="margin-top: auto; display: flex; align-items: center; gap: 10px;">
+                    <img src="https://ui-avatars.com/api/?name=Cosiam+Direccion&background=00175F&color=fff" style="width: 40px; border-radius: 50%;">
+                    <div>
+                        <span style="display: block; font-size: 12px; color: var(--text-muted); font-weight: 700;">ANFITRIÓN</span>
+                        <span style="font-size: 13px; font-weight: 600; color: var(--brand-blue);">Dirección Comercial COSIAM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL DERECHO: Interactivo -->
+            <div class="booking-right">
+                
+                <!-- PASO 1: SELECCIONAR FECHA -->
+                <div id="view-calendar">
+                    <h3 class="step-title">Selecciona una Fecha Hábil</h3>
+                    
+                    <div class="month-header">
+                        <button class="month-nav" onclick="cambiarMes(-1)" title="Mes anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="lbl-mes-anio">Noviembre 2026</span>
+                        <button class="month-nav" onclick="cambiarMes(1)" title="Mes siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Se genera dinámicamente -->
+                    </div>
+
+                    <div class="calendar-legend">
+                        <div class="legend-item"><span class="legend-dot" style="background: var(--brand-purple);"></span> Disponible / Hoy</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: #cbd5e1;"></span> Sábado / Domingo / Pasado</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span> Día de Asueto Oficial</div>
+                    </div>
+                </div>
+
+                <!-- PASO 2: SELECCIONAR HORA -->
+                <div id="view-time">
+                    <h3 class="step-title">
+                        <button class="btn-back-step" onclick="volverPaso(1)"><i class="fa-solid fa-arrow-left"></i></button>
+                        ¿A qué hora te viene mejor?
+                    </h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+                        Mostrando horarios disponibles para el <strong id="lbl-dia-elegido" style="color:var(--brand-blue);"></strong>.
+                    </p>
+                    <div class="time-grid">
+                        <button class="time-btn" onclick="seleccionarHora('09:00 AM')">09:00 AM</button>
+                        <button class="time-btn" onclick="seleccionarHora('10:30 AM')">10:30 AM</button>
+                        <button class="time-btn" onclick="seleccionarHora('11:00 AM')">11:00 AM</button>
+                        <button class="time-btn" onclick="seleccionarHora('01:30 PM')">01:30 PM</button>
+                        <button class="time-btn" onclick="seleccionarHora('03:00 PM')">03:00 PM</button>
+                        <button class="time-btn" onclick="seleccionarHora('04:30 PM')">04:30 PM</button>
+                    </div>
+                </div>
+
+                <!-- PASO 3: FORMULARIO DE CONFIRMACIÓN -->
+                <div id="view-form">
+                    <h3 class="step-title">
+                        <button class="btn-back-step" onclick="volverPaso(2)"><i class="fa-solid fa-arrow-left"></i></button>
+                        Confirma tus datos
+                    </h3>
+                    
+                    <form onsubmit="confirmarJunta(event)">
+                        <div class="form-group">
+                            <label>Nombre del Solicitante</label>
+                            <input type="text" id="inp-solicitante" class="form-control" value="Toyota Motor Manufacturing" readonly style="background: #f1f5f9; color: var(--text-muted);">
+                        </div>
+                        <div class="form-group">
+                            <label>Invitados adicionales (Opcional)</label>
+                            <input type="text" id="inp-invitados" class="form-control" placeholder="Correos separados por coma...">
+                        </div>
+                        <div class="form-group">
+                            <label>Temas específicos a tratar (Agenda)</label>
+                            <textarea id="inp-agenda" class="form-control" placeholder="Ej. Revisar cotización del Comedor Central, dudas sobre refacciones..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-confirm"><i class="fa-solid fa-calendar-check"></i> Agendar Reunión</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- HISTORIAL DE JUNTAS -->
+        <div class="history-container">
+            <div class="history-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial de Juntas Ejecutivas</h3>
+                <div class="history-tabs">
+                    <button class="h-tab active" onclick="filtrarHistorial('todas', this)">Todas</button>
+                    <button class="h-tab" onclick="filtrarHistorial('Programada', this)">Programadas</button>
+                    <button class="h-tab" onclick="filtrarHistorial('Realizada', this)">Realizadas</button>
+                </div>
+            </div>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Agenda / Tema Principal</th>
+                        <th>Participantes</th>
+                        <th>Estatus</th>
+                    </tr>
+                </thead>
+                <tbody id="historial-body">
+                    <!-- Se llena dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // --- 1. CONFIGURACIÓN DE FECHAS Y DÍAS DE ASUETO OFICIALES (MÉXICO) ---
+        const mesesNombres = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        
+        const diasAsueto = {
+            "2026-01-01": "Año Nuevo",
+            "2026-02-02": "Día de la Constitución",
+            "2026-03-16": "Natalicio de Benito Juárez",
+            "2026-05-01": "Día del Trabajo",
+            "2026-09-16": "Día de la Independencia",
+            "2026-11-16": "Día de la Revolución Mexicana",
+            "2026-12-25": "Navidad",
+            "2027-01-01": "Año Nuevo",
+            "2027-02-01": "Día de la Constitución",
+            "2027-03-15": "Natalicio de Benito Juárez",
+            "2027-05-01": "Día del Trabajo",
+            "2027-09-16": "Día de la Independencia",
+            "2027-11-15": "Día de la Revolución Mexicana",
+            "2027-12-25": "Navidad"
+        };
+
+        const hoy = new Date();
+        hoy.setHours(0, 0, 0, 0);
+
+        let mesActual = hoy.getMonth();
+        let anioActual = hoy.getFullYear();
+
+        let reserva = { fechaISO: '', diaTexto: '', hora: '' };
+        let filtroHistorial = 'todas';
+
+        // --- 2. HISTORIAL BASE DE JUNTAS ---
+        const historialInicial = [
+            { id: 101, fecha: "10 de Noviembre 2026", hora: "10:30 AM", tema: "Cierre de auditoría de Octubre y seguimiento a equipos RATIONAL iVario Pro XL", participantes: "Dirección Comercial COSIAM, Gerencia Comedores Toyota", estatus: "Realizada" },
+            { id: 102, fecha: "08 de Octubre 2026", hora: "09:00 AM", tema: "Revisión de reportes de servicio de Septiembre y aprobación de refacciones", participantes: "Dirección Comercial COSIAM, Mantenimiento Planta", estatus: "Realizada" },
+            { id: 103, fecha: "03 de Septiembre 2026", hora: "01:30 PM", tema: "Arranque de póliza anual 2026-2027 y calendario preventivo por comedores", participantes: "Dirección Comercial COSIAM, Compras Toyota", estatus: "Realizada" }
+        ];
+
+        let historialJuntas = JSON.parse(localStorage.getItem('cosiam_historial_juntas')) || historialInicial;
+
+        // --- 3. RENDERIZAR CALENDARIO DINÁMICO ---
+        function renderizarCalendario() {
+            const grid = document.getElementById('calendar-grid');
+            document.getElementById('lbl-mes-anio').innerText = `${mesesNombres[mesActual]} ${anioActual}`;
+
+            grid.innerHTML = `
+                <div class="day-name weekend">Dom</div>
+                <div class="day-name">Lun</div>
+                <div class="day-name">Mar</div>
+                <div class="day-name">Mié</div>
+                <div class="day-name">Jue</div>
+                <div class="day-name">Vie</div>
+                <div class="day-name weekend">Sáb</div>
+            `;
+
+            const primerDiaSemana = new Date(anioActual, mesActual, 1).getDay();
+            const totalDiasMes = new Date(anioActual, mesActual + 1, 0).getDate();
+
+            // Espacios vacíos iniciales
+            for (let i = 0; i < primerDiaSemana; i++) {
+                grid.innerHTML += `<div class="day-empty"></div>`;
+            }
+
+            // Días del mes
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const fechaObj = new Date(anioActual, mesActual, dia);
+                const diaSemana = fechaObj.getDay(); // 0 = Dom, 6 = Sáb
+                const mm = String(mesActual + 1).padStart(2, '0');
+                const dd = String(dia).padStart(2, '0');
+                const fechaISO = `${anioActual}-${mm}-${dd}`;
+
+                const esFinDeSemana = (diaSemana === 0 || diaSemana === 6);
+                const nombreAsueto = diasAsueto[fechaISO];
+                const esPasado = fechaObj < hoy;
+                const esHoy = fechaObj.getTime() === hoy.getTime();
+
+                let clases = 'day-btn';
+                let disabled = '';
+                let title = 'Disponible';
+
+                if (nombreAsueto) {
+                    clases += ' holiday';
+                    disabled = 'disabled';
+                    title = `Día de asueto: ${nombreAsueto}`;
+                } else if (esFinDeSemana) {
+                    disabled = 'disabled';
+                    title = 'Fin de semana no disponible';
+                } else if (esPasado) {
+                    disabled = 'disabled';
+                    title = 'Fecha pasada';
+                }
+
+                if (esHoy && !disabled) clases += ' today';
+                if (reserva.fechaISO === fechaISO) clases += ' active';
+
+                const onclickAttr = disabled ? '' : `onclick="seleccionarDia(${dia}, '${fechaISO}')"`;
+                grid.innerHTML += `<button class="${clases}" ${disabled} title="${title}" ${onclickAttr}>${dia}</button>`;
+            }
+        }
+
+        function cambiarMes(delta) {
+            mesActual += delta;
+            if (mesActual < 0) { mesActual = 11; anioActual--; }
+            if (mesActual > 11) { mesActual = 0; anioActual++; }
+            renderizarCalendario();
+        }
+
+        // --- 4. FLUJO DE AGENDADO ---
+        function seleccionarDia(dia, fechaISO) {
+            reserva.fechaISO = fechaISO;
+            reserva.diaTexto = `${dia} de ${mesesNombres[mesActual]} ${anioActual}`;
+            document.getElementById('lbl-dia-elegido').innerText = reserva.diaTexto;
+            
+            document.getElementById('view-calendar').style.display = 'none';
+            document.getElementById('view-time').style.display = 'block';
+        }
+
+        function seleccionarHora(hora) {
+            reserva.hora = hora;
+            document.getElementById('resumen-fecha').innerHTML = `<strong style="color: var(--brand-purple);">${reserva.hora}</strong> - ${reserva.diaTexto}`;
+            
+            document.getElementById('view-time').style.display = 'none';
+            document.getElementById('view-form').style.display = 'block';
+        }
+
+        function volverPaso(paso) {
+            if (paso === 1) {
+                document.getElementById('view-time').style.display = 'none';
+                document.getElementById('view-calendar').style.display = 'block';
+                document.getElementById('resumen-fecha').innerText = 'Fecha y hora pendientes...';
+                renderizarCalendario();
+            } else if (paso === 2) {
+                document.getElementById('view-form').style.display = 'none';
+                document.getElementById('view-time').style.display = 'block';
+                document.getElementById('resumen-fecha').innerText = 'Fecha y hora pendientes...';
+            }
+        }
+
+        function confirmarJunta(e) {
+            e.preventDefault();
+            const invitados = document.getElementById('inp-invitados').value.trim();
+            const agenda = document.getElementById('inp-agenda').value.trim();
+            const btn = document.querySelector('.btn-confirm');
+
+            mostrarToast('Generando enlace de Google Meet y enviando invitaciones...');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Procesando...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Guardar en el historial
+                const nuevaJunta = {
+                    id: Date.now(),
+                    fecha: reserva.diaTexto,
+                    hora: reserva.hora,
+                    tema: agenda,
+                    participantes: invitados ? `Toyota, COSIAM (${invitados})` : 'Dirección Comercial COSIAM, Toyota',
+                    estatus: 'Programada'
+                };
+                historialJuntas.unshift(nuevaJunta);
+                localStorage.setItem('cosiam_historial_juntas', JSON.stringify(historialJuntas));
+                renderizarHistorial();
+
+                mostrarToast('¡Reunión agendada y registrada en el historial!');
+
+                // Resetear formulario y volver al paso 1
+                document.getElementById('inp-invitados').value = '';
+                document.getElementById('inp-agenda').value = '';
+                btn.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Agendar Reunión';
+                btn.style.opacity = '1';
+                btn.disabled = false;
+
+                document.getElementById('view-form').style.display = 'none';
+                document.getElementById('view-calendar').style.display = 'block';
+                document.getElementById('resumen-fecha').innerText = 'Fecha y hora pendientes...';
+                reserva = { fechaISO: '', diaTexto: '', hora: '' };
+                renderizarCalendario();
+            }, 1200);
+        }
+
+        // --- 5. HISTORIAL DE JUNTAS ---
+        function filtrarHistorial(estado, btn) {
+            filtroHistorial = estado;
+            document.querySelectorAll('.h-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderizarHistorial();
+        }
+
+        function renderizarHistorial() {
+            const tbody = document.getElementById('historial-body');
+            const lista = filtroHistorial === 'todas'
+                ? historialJuntas
+                : historialJuntas.filter(j => j.estatus === filtroHistorial);
+
+            if (lista.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 30px; color: var(--text-muted);">No hay juntas registradas en esta categoría.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = lista.map(j => {
+                const badge = j.estatus === 'Programada'
+                    ? `<span class="badge-junta badge-programada"><i class="fa-regular fa-calendar"></i> Programada</span>`
+                    : `<span class="badge-junta badge-realizada"><i class="fa-solid fa-check"></i> Realizada</span>`;
+
+                return `
+                    <tr>
+                        <td>
+                            <strong style="color: var(--brand-blue); display:block;">${j.fecha}</strong>
+                            <span style="font-size: 12px; color: var(--text-muted);">${j.hora}</span>
+                        </td>
+                        <td style="font-weight: 500; max-width: 320px;">${j.tema}</td>
+                        <td style="font-size: 12px; color: var(--text-muted);">${j.participantes}</td>
+                        <td>${badge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // --- 6. TOAST ---
+        function mostrarToast(mensaje) {
+            const contenedor = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${mensaje}</span>`;
+            contenedor.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 4000);
+        }
+
+        // INICIAR
+        window.onload = () => {
+            renderizarCalendario();
+            renderizarHistorial();
+        };
+    </script>
+</body>
+</html>

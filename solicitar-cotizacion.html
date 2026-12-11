@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Cotizaciones - Grupo COSIAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ESTILOS BASE Y VARIABLES */
+        :root {
+            --brand-blue: #00175F;
+            --brand-orange: #f59e0b;
+            --brand-orange-hover: #d97706;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        
+        body { background-color: var(--bg-light); margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* HEADER PRINCIPAL */
+        .header-app { background: var(--brand-blue); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 100; position: sticky; top: 0; }
+        .header-app h1 { margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 15px; }
+        .header-app h1 a { color: white; text-decoration: none; font-size: 18px; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .header-app h1 a:hover { background: rgba(255,255,255,0.1); }
+        
+        /* CONTENEDOR PRINCIPAL */
+        .quote-wrapper { display: flex; flex-direction: column; gap: 25px; padding: 30px 40px 50px 40px; max-width: 1300px; margin: 0 auto; flex: 1; width: 100%; box-sizing: border-box; }
+
+        /* TARJETAS DE RESUMEN (KPIs) */
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .kpi-card { background: white; border-radius: 14px; padding: 20px 24px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.02); display: flex; align-items: center; justify-content: space-between; }
+        .kpi-info span { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .kpi-info strong { display: block; font-size: 26px; font-weight: 800; color: var(--brand-blue); margin-top: 6px; }
+        .kpi-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+
+        /* BARRA DE FILTROS Y ACCIONES */
+        .toolbar { background: white; padding: 18px 25px; border-radius: 14px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .filters-group { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; flex: 1; }
+        .search-box { position: relative; flex: 1; min-width: 240px; max-width: 360px; }
+        .search-box input { width: 100%; padding: 10px 15px 10px 38px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; background: #f8fafc; transition: all 0.2s; }
+        .search-box input:focus { border-color: var(--brand-orange); background: white; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1); }
+        .search-box i { position: absolute; left: 13px; top: 12px; color: #94a3b8; font-size: 13px; }
+        .custom-select { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: #f8fafc; font-weight: 500; color: var(--text-main); cursor: pointer; }
+        
+        .actions-group { display: flex; gap: 10px; }
+        .btn { padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; border: none; display: flex; align-items: center; gap: 8px; }
+        .btn-pdf { background: var(--brand-blue); color: white; }
+        .btn-pdf:hover { background: #000e3d; }
+        .btn-excel { background: #10b981; color: white; }
+        .btn-excel:hover { background: #059669; }
+
+        /* TABLA DE REGISTRO DE COTIZACIONES */
+        .history-card { background: white; border-radius: 16px; padding: 25px 30px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .history-header h3 { margin: 0; font-size: 16px; color: var(--brand-blue); display: flex; align-items: center; gap: 10px; }
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th { background: #f8fafc; color: var(--text-muted); padding: 12px 15px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 11px; border-bottom: 2px solid var(--border-color); white-space: nowrap; }
+        td { padding: 15px; border-bottom: 1px solid #f1f5f9; color: var(--text-main); font-weight: 500; vertical-align: middle; }
+        tr:hover td { background: #f8fafc; }
+        
+        .badge-status { padding: 5px 10px; border-radius: 50px; font-size: 10px; font-weight: 800; text-transform: uppercase; display: inline-block; }
+        .st-completado { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .st-autorizada { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .st-espera { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+        .st-rechazada { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+        .btn-icon-action { background: white; border: 1px solid #e2e8f0; color: var(--brand-blue); width: 32px; height: 32px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .btn-icon-action:hover { background: #f1f5f9; border-color: #cbd5e1; }
+
+        /* BARRA DE CONTACTO COMERCIAL */
+        .contact-bar { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 16px 24px; background: white; border-radius: 12px; border: 1px solid var(--border-color); flex-wrap: wrap; }
+        .contact-info { display: flex; align-items: center; gap: 14px; }
+
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: white; border-left: 5px solid var(--brand-orange); padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; font-size: 13px; font-weight: 600; color: #111; animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 4s; }
+        @keyframes slideIn { from { transform: translateX(120%); } to { transform: translateX(0); } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateX(120%); } }
+
+        @media (max-width: 900px) {
+            .quote-wrapper { padding: 20px; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 550px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+        @media print {
+            body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; background: white !important; }
+            .header-app { position: static !important; background: white !important; color: var(--brand-blue) !important; border-bottom: 2px solid var(--brand-blue) !important; box-shadow: none !important; }
+            .header-app h1 a, .toolbar, #toast-container { display: none !important; }
+            .history-card, .kpi-card, .contact-bar { box-shadow: none !important; border: 1px solid #ccc !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-app">
+        <h1>
+            <a href="cliente-dashboard.html" title="Volver al Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+            Registro de Cotizaciones Extra-Póliza
+        </h1>
+        <div style="font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-regular fa-building"></i> Toyota Motor Manufacturing
+        </div>
+    </header>
+
+    <div class="quote-wrapper">
+        
+        <!-- KPIs DE RESUMEN -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span>Completado</span>
+                    <strong id="kpi-completado" style="color: #1d4ed8;">0</strong>
+                </div>
+                <div class="kpi-icon" style="background: #dbeafe; color: #1d4ed8;"><i class="fa-solid fa-flag-checkered"></i></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span>Autorizada</span>
+                    <strong id="kpi-autorizada" style="color: #15803d;">0</strong>
+                </div>
+                <div class="kpi-icon" style="background: #dcfce7; color: #15803d;"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span>En Espera de Aprobación</span>
+                    <strong id="kpi-espera" style="color: #b45309;">0</strong>
+                </div>
+                <div class="kpi-icon" style="background: #fef3c7; color: #b45309;"><i class="fa-solid fa-clock"></i></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span>Rechazada</span>
+                    <strong id="kpi-rechazada" style="color: #b91c1c;">0</strong>
+                </div>
+                <div class="kpi-icon" style="background: #fee2e2; color: #b91c1c;"><i class="fa-solid fa-circle-xmark"></i></div>
+            </div>
+        </div>
+
+        <!-- BARRA DE FILTROS -->
+        <div class="toolbar">
+            <div class="filters-group">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por folio, concepto o CECO..." onkeyup="aplicarFiltros()">
+                </div>
+
+                <select id="estatusFilter" class="custom-select" onchange="aplicarFiltros()">
+                    <option value="todos">Todos los Estatus</option>
+                    <option value="completado">Completado</option>
+                    <option value="autorizada">Autorizada</option>
+                    <option value="espera">En espera de aprobación</option>
+                    <option value="rechazada">Rechazada</option>
+                </select>
+
+                <select id="cecoFilter" class="custom-select" onchange="aplicarFiltros()">
+                    <option value="todos">Todos los CECO</option>
+                    <option value="6001 - Comedores">6001 - Comedores</option>
+                    <option value="6002 - Proyectos">6002 - Proyectos</option>
+                </select>
+
+                <select id="mesFilter" class="custom-select" onchange="aplicarFiltros()">
+                    <option value="todos">Todos los Meses</option>
+                    <option value="oct">Octubre</option>
+                    <option value="nov">Noviembre</option>
+                    <option value="dic">Diciembre</option>
+                </select>
+
+                <button class="btn" style="background: #f1f5f9; color: var(--text-main); border: 1px solid #cbd5e1;" onclick="limpiarFiltros()" title="Limpiar filtros">
+                    <i class="fa-solid fa-rotate-left"></i> Limpiar
+                </button>
+            </div>
+        </div>
+
+        <!-- TABLA DE REGISTRO DE COTIZACIONES -->
+        <div class="history-card">
+            <div class="history-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial y Estatus de Cotizaciones</h3>
+                <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Solo consulta de registros</span>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Folio</th>
+                            <th>Fecha</th>
+                            <th>CECO</th>
+                            <th>Concepto / Requerimiento</th>
+                            <th>Monto (MXN)</th>
+                            <th>Estatus</th>
+                            <th style="text-align: right;">Documento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-cotizaciones">
+                        <!-- Se llena dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- CONTACTO COMERCIAL -->
+        <div class="contact-bar">
+            <div class="contact-info">
+                <img src="https://ui-avatars.com/api/?name=Ventas+Cosiam&background=00175F&color=fff" style="width: 40px; border-radius: 50%;">
+                <div>
+                    <span style="display: block; font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Seguimiento Comercial</span>
+                    <strong style="font-size: 13px; color: var(--brand-blue);">Depto. Comercial COSIAM</strong>
+                    <span style="display: block; font-size: 12px; color: var(--text-muted);">a.comercial2.cosiam@gmail.com</span>
+                </div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">
+                <i class="fa-solid fa-circle-info" style="color: var(--brand-orange);"></i> Para nuevas cotizaciones o aclaraciones, contactar directamente al ejecutivo de cuenta.
+            </div>
+        </div>
+
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        const cotizacionesBase = [
+            { folio: "REQ-8889", fecha: "02/Nov/2026", ceco: "6001 - Comedores", concepto: "Motor Extractor Comedor Central", monto: "$15,081.64", estatus: "completado", estatusTexto: "Completado" },
+            { folio: "REQ-8890", fecha: "06/Nov/2026", ceco: "6001 - Comedores", concepto: "Tarjetas Lógicas Horno Rational", monto: "$9,151.97", estatus: "autorizada", estatusTexto: "Autorizada" },
+            { folio: "REQ-8891", fecha: "18/Nov/2026", ceco: "6002 - Proyectos", concepto: "Reubicación de Cámara Fría", monto: "$48,500.00", estatus: "espera", estatusTexto: "En espera de aprobación" },
+            { folio: "REQ-8892", fecha: "20/Nov/2026", ceco: "6001 - Comedores", concepto: "Kit de Relevadores SSR y Arnés iVario Pro XL (NS 1510)", monto: "$21,400.00", estatus: "rechazada", estatusTexto: "Rechazada" }
+        ];
+
+        let cotizacionesActuales = [...cotizacionesBase];
+
+        function renderizarTabla(datos) {
+            const tbody = document.getElementById('tabla-cotizaciones');
+
+            document.getElementById('kpi-completado').innerText = datos.filter(c => c.estatus === 'completado').length;
+            document.getElementById('kpi-autorizada').innerText = datos.filter(c => c.estatus === 'autorizada').length;
+            document.getElementById('kpi-espera').innerText = datos.filter(c => c.estatus === 'espera').length;
+            document.getElementById('kpi-rechazada').innerText = datos.filter(c => c.estatus === 'rechazada').length;
+
+            if (datos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 40px; color: var(--text-muted);">No se encontraron cotizaciones con estos filtros.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = datos.map(c => {
+                const accion = c.estatus === 'proceso'
+                    ? `<i class="fa-solid fa-ellipsis" style="color:#cbd5e1;" title="En elaboración"></i>`
+                    : `<button class="btn-icon-action" title="Descargar Cotización PDF" onclick="mostrarToast('Descargando cotización ${c.folio}.pdf')"><i class="fa-solid fa-file-pdf"></i></button>`;
+
+                return `
+                    <tr>
+                        <td style="font-weight: 800; color: var(--brand-blue);">${c.folio}</td>
+                        <td>${c.fecha}</td>
+                        <td style="font-size: 12px; color: var(--text-muted);">${c.ceco}</td>
+                        <td>${c.concepto}</td>
+                        <td style="font-weight: 700; ${c.monto === 'Por definir' ? 'color: var(--text-muted); font-weight: 500;' : ''}">${c.monto}</td>
+                        <td><span class="badge-status st-${c.estatus}">${c.estatusTexto}</span></td>
+                        <td style="text-align: right;">${accion}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function aplicarFiltros() {
+            const texto = document.getElementById('searchInput').value.toLowerCase();
+            const estatus = document.getElementById('estatusFilter').value;
+            const ceco = document.getElementById('cecoFilter').value;
+            const mes = document.getElementById('mesFilter').value;
+
+            cotizacionesActuales = cotizacionesBase.filter(c => {
+                const matchTexto = c.folio.toLowerCase().includes(texto) || c.concepto.toLowerCase().includes(texto) || c.ceco.toLowerCase().includes(texto);
+                const matchEstatus = estatus === 'todos' || c.estatus === estatus;
+                const matchCeco = ceco === 'todos' || c.ceco === ceco;
+                const matchMes = mes === 'todos' || c.fecha.toLowerCase().includes(mes);
+                return matchTexto && matchEstatus && matchCeco && matchMes;
+            });
+
+            renderizarTabla(cotizacionesActuales);
+        }
+
+        function descargarCSV() {
+            mostrarToast('Exportando registro de cotizaciones a CSV...');
+            let csv = "data:text/csv;charset=utf-8,Folio,Fecha,CECO,Concepto,Monto_MXN,Estatus\n";
+            cotizacionesActuales.forEach(c => {
+                csv += `${c.folio},${c.fecha},"${c.ceco}","${c.concepto}","${c.monto}","${c.estatusTexto}"\n`;
+            });
+            const link = document.createElement("a");
+            link.href = encodeURI(csv);
+            link.download = "Registro_Cotizaciones_Toyota.csv";
+            link.click();
+        }
+
+        function mostrarToast(mensaje) {
+            const contenedor = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--brand-orange); font-size: 16px;"></i> <span>${mensaje}</span>`;
+            contenedor.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 4000);
+        }
+
+        function limpiarFiltros() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('estatusFilter').value = 'todos';
+            document.getElementById('cecoFilter').value = 'todos';
+            document.getElementById('mesFilter').value = 'todos';
+            aplicarFiltros();
+        }
+
+        window.onload = () => renderizarTabla(cotizacionesActuales);
+    </script>
+</body>
+</html>

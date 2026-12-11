@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Tickets - Grupo COSIAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --brand-blue: #00175F;
+            --brand-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        
+        body { background-color: var(--bg-light); margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* HEADER PRINCIPAL */
+        .header-app { background: var(--brand-blue); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; }
+        .header-app h1 { margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 15px; }
+        .header-app h1 a { color: white; text-decoration: none; font-size: 18px; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .header-app h1 a:hover { background: rgba(255,255,255,0.1); }
+
+        /* BARRA DE HERRAMIENTAS */
+        .toolbar { padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; background: white; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 15px; }
+        .toolbar-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; flex: 1; }
+        .search-box { position: relative; min-width: 240px; max-width: 340px; flex: 1; }
+        .search-box input { width: 100%; padding: 10px 14px 10px 36px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; background: #f8fafc; }
+        .search-box input:focus { border-color: var(--brand-blue); background: white; }
+        .search-box i { position: absolute; left: 12px; top: 12px; color: #94a3b8; font-size: 13px; }
+
+        .filter-pills { display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; gap: 4px; }
+        .pill-btn { border: none; background: transparent; padding: 7px 14px; font-size: 12px; font-weight: 600; color: var(--text-muted); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .pill-btn.active { background: white; color: var(--brand-blue); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+
+        .btn-new { background: var(--brand-orange); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2); transition: all 0.2s; }
+        .btn-new:hover { background: #d97706; transform: translateY(-1px); }
+
+        /* CONTENEDOR DE LISTA */
+        .list-wrapper { max-width: 1150px; width: 100%; margin: 28px auto 50px auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; }
+
+        /* TARJETA DE TICKET EN LISTA */
+        .ticket-row { background: white; border-radius: 14px; border: 1px solid var(--border-color); border-left: 5px solid #cbd5e1; box-shadow: 0 2px 10px rgba(0,0,0,0.03); overflow: hidden; transition: box-shadow 0.2s; }
+        .ticket-row:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+        .ticket-row.prio-alta { border-left-color: #ef4444; }
+        .ticket-row.prio-media { border-left-color: #f59e0b; }
+        .ticket-row.prio-baja { border-left-color: #3b82f6; }
+
+        .ticket-main { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+        /* CABECERA DEL TICKET */
+        .ticket-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; flex-wrap: wrap; }
+        .ticket-id-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .tc-id { font-size: 13px; font-weight: 800; color: var(--brand-blue); background: #eff6ff; padding: 4px 10px; border-radius: 6px; }
+        .tc-title { font-size: 15px; font-weight: 700; margin: 0; color: var(--text-main); }
+        .tc-meta { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--text-muted); margin-top: 6px; flex-wrap: wrap; }
+        .tc-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+        .ticket-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .status-badge { font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .st-abierto { background: #fee2e2; color: #b91c1c; }
+        .st-proceso { background: #fef3c7; color: #b45309; }
+        .st-resuelto { background: #dcfce7; color: #15803d; }
+
+        .sla-badge { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; }
+        .sla-danger { background: #fee2e2; color: #b91c1c; animation: pulse 2s infinite; }
+        .sla-warning { background: #fef3c7; color: #b45309; }
+        .sla-ok { background: #dcfce7; color: #15803d; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
+        .tc-desc { margin: 0; font-size: 13px; color: var(--text-main); line-height: 1.5; }
+
+        /* LÍNEA DE TIEMPO HORIZONTAL (PROGRESO) */
+        .stepper { display: flex; align-items: center; justify-content: space-between; position: relative; padding: 10px 0 4px 0; }
+        .stepper::before { content: ''; position: absolute; top: 22px; left: 40px; right: 40px; height: 3px; background: #e2e8f0; z-index: 1; }
+        .step { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; text-align: center; }
+        .step-dot { width: 26px; height: 26px; border-radius: 50%; background: white; border: 3px solid #cbd5e1; color: #94a3b8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transition: all 0.2s; }
+        .step.done .step-dot { background: #10b981; border-color: #10b981; color: white; }
+        .step.current .step-dot { background: var(--brand-blue); border-color: var(--brand-blue); color: white; box-shadow: 0 0 0 4px rgba(0, 23, 95, 0.15); }
+        .step-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+        .step.done .step-label { color: #15803d; }
+        .step.current .step-label { color: var(--brand-blue); }
+        .step-time { font-size: 10px; color: #94a3b8; }
+
+        /* PIE DE TARJETA */
+        .ticket-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px dashed #e2e8f0; flex-wrap: wrap; gap: 10px; }
+        .technician { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--brand-blue); }
+        .technician img { width: 24px; height: 24px; border-radius: 50%; }
+
+        .footer-actions { display: flex; gap: 8px; }
+        .btn-sm { padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: white; color: var(--text-main); display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+        .btn-sm:hover { background: #f1f5f9; color: var(--brand-blue); }
+        .btn-vobo { background: #10b981; border-color: #10b981; color: white; }
+        .btn-vobo:hover { background: #059669; color: white; }
+
+        /* BITÁCORA VERTICAL DESPLEGABLE */
+        .timeline-drawer { display: none; background: #f8fafc; border-top: 1px solid var(--border-color); padding: 20px 30px; }
+        .timeline-drawer.open { display: block; }
+        .timeline-drawer h4 { margin: 0 0 15px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--brand-blue); }
+        .v-timeline { border-left: 2px solid #cbd5e1; margin-left: 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 16px; }
+        .v-item { position: relative; }
+        .v-item::before { content: ''; position: absolute; left: -27px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-blue); border: 2px solid white; box-shadow: 0 0 0 2px #cbd5e1; }
+        .v-item.latest::before { background: var(--brand-orange); box-shadow: 0 0 0 2px #fde68a; }
+        .v-date { font-size: 11px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 3px; }
+        .v-text { font-size: 13px; color: var(--text-main); margin: 0; }
+
+        /* MODAL NUEVO TICKET */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 23, 95, 0.55); backdrop-filter: blur(3px); z-index: 9998; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.25s; padding: 20px; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: white; width: 100%; max-width: 480px; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .modal-header { padding: 18px 24px; background: #f8fafc; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { margin: 0; font-size: 15px; color: var(--brand-blue); }
+        .modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; box-sizing: border-box; outline: none; }
+        .form-control:focus { border-color: var(--brand-blue); }
+        .modal-footer { padding: 14px 24px; background: #f8fafc; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px; }
+
+        /* TOAST */
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: white; border-left: 5px solid var(--brand-blue); padding: 14px 22px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: #111; animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 3.5s; }
+        @keyframes slideIn { from { transform: translateX(120%); } to { transform: translateX(0); } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateX(120%); } }
+
+        @media (max-width: 700px) {
+            .header-app, .toolbar { padding: 16px 20px; }
+            .stepper::before { left: 20px; right: 20px; }
+            .step-time { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-app">
+        <h1>
+            <a href="cliente-dashboard.html" title="Volver al Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+            Seguimiento de Tickets (Línea de Tiempo)
+        </h1>
+        <div style="font-size: 13px; font-weight: 600;">
+            <i class="fa-regular fa-building"></i> Toyota Motor Manufacturing
+        </div>
+    </header>
+
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por folio, equipo o comedor..." onkeyup="renderizarLista()">
+            </div>
+            <div class="filter-pills">
+                <button class="pill-btn active" onclick="setFiltro('todos', this)">Todos (<span id="cnt-todos">0</span>)</button>
+                <button class="pill-btn" onclick="setFiltro('abierto', this)">Abiertos (<span id="cnt-abierto">0</span>)</button>
+                <button class="pill-btn" onclick="setFiltro('proceso', this)">En Proceso (<span id="cnt-proceso">0</span>)</button>
+                <button class="pill-btn" onclick="setFiltro('resuelto', this)">Resueltos (<span id="cnt-resuelto">0</span>)</button>
+            </div>
+        </div>
+        <button class="btn-new" onclick="abrirModal()"><i class="fa-solid fa-plus"></i> Levantar Ticket</button>
+    </div>
+
+    <!-- LISTA DE TICKETS -->
+    <div class="list-wrapper" id="tickets-list">
+        <!-- Se llena dinámicamente -->
+    </div>
+
+    <!-- MODAL PARA LEVANTAR TICKET -->
+    <div class="modal-overlay" id="modalTicket">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-ticket"></i> Levantar Nuevo Ticket de Falla</h3>
+                <button onclick="cerrarModal()" style="background:none; border:none; font-size:18px; cursor:pointer; color:#64748b;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="crearTicket(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Equipo / Título de la Falla</label>
+                        <input type="text" id="tk-titulo" class="form-control" placeholder="Ej. Horno Rational no genera vapor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ubicación</label>
+                        <select id="tk-ubicacion" class="form-control">
+                            <option value="Comedor Central">Comedor Central</option>
+                            <option value="Comedor Prensas">Comedor Prensas</option>
+                            <option value="Comedor Ensamble">Comedor Ensamble</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <select id="tk-prioridad" class="form-control">
+                            <option value="alta">Alta (Equipo detenido / riesgo)</option>
+                            <option value="media" selected>Media (Opera con falla parcial)</option>
+                            <option value="baja">Baja (Ajuste menor)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción del Problema</label>
+                        <textarea id="tk-desc" class="form-control" rows="3" placeholder="Detalle el síntoma o código de error..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-new" style="padding: 8px 18px;">Crear Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        let filtroActual = 'todos';
+
+        const ticketsData = [
+            {
+                id: "#TC-8898",
+                titulo: "Marmita 1 no calienta",
+                ubicacion: "Comedor Central",
+                prioridad: "alta",
+                estatus: "abierto",
+                pasoActual: 1, // 1: Reportado, 2: Asignado, 3: En Proceso, 4: Resuelto
+                slaTexto: "SLA: 3h 45m",
+                slaClase: "sla-danger",
+                tecnico: "Pendiente de asignar",
+                avatar: "",
+                creado: "Hoy, 09:40 AM",
+                descripcion: "El equipo enciende pero los quemadores no arrancan. Huele ligeramente a gas.",
+                tiempos: ["09:40 AM", "Pendiente", "-", "-"],
+                bitacora: [
+                    { fecha: "Hoy, 09:40 AM", texto: "Ticket levantado por Supervisión de Comedor Central. Prioridad marcada como ALTA." }
+                ]
+            },
+            {
+                id: "#TC-8892",
+                titulo: "Error E51 en Horno Rational",
+                ubicacion: "Comedor Prensas",
+                prioridad: "alta",
+                estatus: "proceso",
+                pasoActual: 3,
+                slaTexto: "SLA: 1h 14m",
+                slaClase: "sla-warning",
+                tecnico: "Ing. R. Sánchez",
+                avatar: "https://ui-avatars.com/api/?name=Roberto+S&background=00175F&color=fff",
+                creado: "Ayer, 08:15 AM",
+                descripcion: "Código de error en pantalla. El técnico acudió por la mañana y fue a buscar refacción al almacén local.",
+                tiempos: ["Ayer 08:15", "Ayer 08:40", "Hoy 09:00", "-"],
+                bitacora: [
+                    { fecha: "Hoy, 09:00 AM", texto: "Técnico en planta instalando refacción y realizando pruebas de calentamiento." },
+                    { fecha: "Ayer, 11:20 AM", texto: "Diagnóstico completado: se requiere reemplazo de componente en almacén local." },
+                    { fecha: "Ayer, 08:40 AM", texto: "Asignado a Ing. R. Sánchez. Técnico en ruta a planta Toyota." },
+                    { fecha: "Ayer, 08:15 AM", texto: "Ticket reportado por error E51 en pantalla." }
+                ]
+            },
+            {
+                id: "#TC-8899",
+                titulo: "Refrigerador Baúl gotea",
+                ubicacion: "Comedor Ensamble",
+                prioridad: "media",
+                estatus: "abierto",
+                pasoActual: 2,
+                slaTexto: "SLA: 18h 10m",
+                slaClase: "sla-warning",
+                tecnico: "Tec8 COSIAM",
+                avatar: "https://ui-avatars.com/api/?name=Tec+8&background=00175F&color=fff",
+                creado: "Hoy, 07:50 AM",
+                descripcion: "Charco de agua debajo del equipo. La temperatura interior está normal (4°C).",
+                tiempos: ["07:50 AM", "08:30 AM", "-", "-"],
+                bitacora: [
+                    { fecha: "Hoy, 08:30 AM", texto: "Ticket asignado a Tec8 COSIAM para revisión de drenaje de condensados." },
+                    { fecha: "Hoy, 07:50 AM", texto: "Ticket levantado desde Comedor Ensamble." }
+                ]
+            },
+            {
+                id: "#TC-8880",
+                titulo: "Cambio de Filtros Cafetera",
+                ubicacion: "Comedor Central",
+                prioridad: "baja",
+                estatus: "resuelto",
+                pasoActual: 4,
+                slaTexto: "En Tiempo",
+                slaClase: "sla-ok",
+                tecnico: "Ing. Germán E.",
+                avatar: "https://ui-avatars.com/api/?name=German+E&background=10b981&color=fff",
+                creado: "Hace 2 días",
+                descripcion: "Se realizó descalcificación y cambio de filtros como parte del servicio correctivo solicitado.",
+                tiempos: ["24/Nov 09:00", "24/Nov 09:20", "24/Nov 11:00", "24/Nov 12:15"],
+                bitacora: [
+                    { fecha: "24/Nov, 12:15 PM", texto: "Servicio concluido. Equipo operando correctamente; pendiente firma de VoBo." },
+                    { fecha: "24/Nov, 11:00 AM", texto: "Inicio de descalcificación y sustitución de cartuchos de filtrado." },
+                    { fecha: "24/Nov, 09:20 AM", texto: "Asignado a Ing. Germán E." },
+                    { fecha: "24/Nov, 09:00 AM", texto: "Ticket levantado para cambio de filtros." }
+                ]
+            }
+        ];
+
+        function renderizarLista() {
+            const texto = document.getElementById('searchInput').value.toLowerCase();
+            const contenedor = document.getElementById('tickets-list');
+
+            // Actualizar contadores
+            document.getElementById('cnt-todos').innerText = ticketsData.length;
+            document.getElementById('cnt-abierto').innerText = ticketsData.filter(t => t.estatus === 'abierto').length;
+            document.getElementById('cnt-proceso').innerText = ticketsData.filter(t => t.estatus === 'proceso').length;
+            document.getElementById('cnt-resuelto').innerText = ticketsData.filter(t => t.estatus === 'resuelto').length;
+
+            const filtrados = ticketsData.filter(t => {
+                const matchFiltro = filtroActual === 'todos' || t.estatus === filtroActual;
+                const matchTexto = t.id.toLowerCase().includes(texto) || t.titulo.toLowerCase().includes(texto) || t.ubicacion.toLowerCase().includes(texto);
+                return matchFiltro && matchTexto;
+            });
+
+            if (filtrados.length === 0) {
+                contenedor.innerHTML = `<div style="background:white; padding:50px; text-align:center; border-radius:14px; border:1px solid var(--border-color); color:var(--text-muted);">No se encontraron tickets con estos filtros.</div>`;
+                return;
+            }
+
+            const pasosLabels = ["Reportado", "Asignado", "En Proceso", "Resuelto"];
+
+            contenedor.innerHTML = filtrados.map((t, index) => {
+                const stMap = {
+                    abierto: `<span class="status-badge st-abierto">Abierto</span>`,
+                    proceso: `<span class="status-badge st-proceso">En Proceso</span>`,
+                    resuelto: `<span class="status-badge st-resuelto">Resuelto</span>`
+                };
+
+                const stepperHtml = pasosLabels.map((label, i) => {
+                    const num = i + 1;
+                    let cls = '';
+                    let icon = num;
+                    if (num < t.pasoActual || (t.estatus === 'resuelto' && num === 4)) {
+                        cls = 'done';
+                        icon = '<i class="fa-solid fa-check"></i>';
+                    } else if (num === t.pasoActual) {
+                        cls = 'current';
+                    }
+                    return `
+                        <div class="step ${cls}">
+                            <div class="step-dot">${icon}</div>
+                            <span class="step-label">${label}</span>
+                            <span class="step-time">${t.tiempos[i]}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                const tecnicoHtml = t.avatar
+                    ? `<div class="technician"><img src="${t.avatar}" alt="${t.tecnico}"> ${t.tecnico}</div>`
+                    : `<div class="technician" style="color:#ef4444;"><i class="fa-solid fa-user-clock"></i> ${t.tecnico}</div>`;
+
+                const btnVobo = t.estatus === 'resuelto'
+                    ? `<button class="btn-sm btn-vobo" onclick="firmarVobo('${t.id}')"><i class="fa-solid fa-signature"></i> Firmar VoBo</button>`
+                    : '';
+
+                const bitacoraHtml = t.bitacora.map((b, bi) => `
+                    <div class="v-item ${bi === 0 ? 'latest' : ''}">
+                        <span class="v-date">${b.fecha}</span>
+                        <p class="v-text">${b.texto}</p>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="ticket-row prio-${t.prioridad}">
+                        <div class="ticket-main">
+                            <div class="ticket-top">
+                                <div>
+                                    <div class="ticket-id-group">
+                                        <span class="tc-id">${t.id}</span>
+                                        <h3 class="tc-title">${t.titulo}</h3>
+                                    </div>
+                                    <div class="tc-meta">
+                                        <span><i class="fa-solid fa-location-dot"></i> ${t.ubicacion}</span>
+                                        <span><i class="fa-regular fa-clock"></i> ${t.creado}</span>
+                                    </div>
+                                </div>
+                                <div class="ticket-badges">
+                                    <span class="sla-badge ${t.slaClase}"><i class="fa-solid fa-stopwatch"></i> ${t.slaTexto}</span>
+                                    ${stMap[t.estatus]}
+                                </div>
+                            </div>
+
+                            <p class="tc-desc">${t.descripcion}</p>
+
+                            <div class="stepper">${stepperHtml}</div>
+
+                            <div class="ticket-footer">
+                                ${tecnicoHtml}
+                                <div class="footer-actions">
+                                    ${btnVobo}
+                                    <button class="btn-sm" onclick="toggleBitacora(${index})">
+                                        <i class="fa-solid fa-timeline"></i> Ver Bitácora (${t.bitacora.length})
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-drawer" id="drawer-${index}">
+                            <h4><i class="fa-solid fa-clock-rotate-left"></i> Línea de Tiempo Detallada</h4>
+                            <div class="v-timeline">${bitacoraHtml}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setFiltro(estado, btn) {
+            filtroActual = estado;
+            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderizarLista();
+        }
+
+        function toggleBitacora(index) {
+            document.getElementById(`drawer-${index}`).classList.toggle('open');
+        }
+
+        function firmarVobo(id) {
+            mostrarToast(`VoBo firmado para el ticket ${id}. Cerrado satisfactoriamente.`);
+        }
+
+        function abrirModal() { document.getElementById('modalTicket').classList.add('active'); }
+        function cerrarModal() { document.getElementById('modalTicket').classList.remove('active'); }
+
+        function crearTicket(e) {
+            e.preventDefault();
+            const nuevoId = `#TC-${8900 + ticketsData.length}`;
+            const ahora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+
+            ticketsData.unshift({
+                id: nuevoId,
+                titulo: document.getElementById('tk-titulo').value.trim(),
+                ubicacion: document.getElementById('tk-ubicacion').value,
+                prioridad: document.getElementById('tk-prioridad').value,
+                estatus: "abierto",
+                pasoActual: 1,
+                slaTexto: "SLA: 4h 00m",
+                slaClase: "sla-warning",
+                tecnico: "Pendiente de asignar",
+                avatar: "",
+                creado: `Hoy, ${ahora}`,
+                descripcion: document.getElementById('tk-desc').value.trim(),
+                tiempos: [ahora, "Pendiente", "-", "-"],
+                bitacora: [
+                    { fecha: `Hoy, ${ahora}`, texto: "Ticket levantado desde el portal de clientes. En espera de asignación técnica." }
+                ]
+            });
+
+            e.target.reset();
+            cerrarModal();
+            renderizarLista();
+            mostrarToast(`Ticket ${nuevoId} creado y agregado a la línea de tiempo.`);
+        }
+
+        function mostrarToast(mensaje) {
+            const contenedor = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--brand-blue);"></i> <span>${mensaje}</span>`;
+            contenedor.appendChild(toast);
+            setTimeout(() => toast.remove(), 3800);
+        }
+
+        window.onload = renderizarLista;
+    </script>
+</body>
+</html>

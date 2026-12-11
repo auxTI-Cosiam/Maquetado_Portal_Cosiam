@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Facturación Inteligente - Grupo COSIAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* ESTILOS BASE Y VARIABLES */
+        :root {
+            --brand-blue: #00175F;
+            --brand-red: #E60000;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        
+        body { background-color: var(--bg-light); margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); }
+        
+        /* HEADER PRINCIPAL */
+        .header-app { background: var(--brand-blue); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .header-app h1 { margin: 0; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .header-app h1 a { color: white; text-decoration: none; font-size: 18px; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .header-app h1 a:hover { background: rgba(255,255,255,0.1); }
+        .header-badge { font-size: 11px; padding: 4px 12px; border-radius: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 6px; }
+        .badge-fija { background: rgba(59, 130, 246, 0.25); border: 1px solid rgba(147, 197, 253, 0.5); color: #dbeafe; }
+        .badge-variable { background: rgba(239, 68, 68, 0.25); border: 1px solid rgba(252, 165, 165, 0.5); color: #fecaca; }
+
+        /* PANEL EJECUTIVO SUPERIOR (AHORRO ROI - SOLO EN FIJA) */
+        .executive-panel { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 20px 40px 5px 40px; background: white; border-bottom: 1px solid var(--border-color); }
+        .executive-card { padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: center; margin-bottom: 15px; }
+        .roi-card { background: #f0fdf4; border-color: #bbf7d0; }
+        .roi-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+        .roi-header h4 { margin: 0; font-size: 13px; color: #166534; text-transform: uppercase; letter-spacing: 1px; }
+        .roi-header h2 { margin: 5px 0 0 0; font-size: 22px; color: #15803d; font-weight: 800; }
+        .roi-badge { background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 50px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+        .roi-bar-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; font-weight: 600; }
+        .roi-track { width: 100%; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+        .roi-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* TARJETAS FINANCIERAS (KPIs) */
+        .finance-panel { display: flex; gap: 20px; padding: 25px 40px 10px 40px; }
+        .finance-card { flex: 1; padding: 22px; border-radius: 16px; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.03); text-align: center; border: 1px solid var(--border-color); border-bottom: 4px solid transparent; transition: transform 0.2s; }
+        .finance-card:hover { transform: translateY(-3px); }
+        .finance-card h4 { margin: 0 0 10px 0; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+        .finance-card h2 { margin: 0 0 10px 0; font-size: 26px; font-weight: 800; }
+        .finance-card span { font-size: 11px; padding: 4px 12px; border-radius: 50px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+        
+        .card-total { border-bottom-color: var(--brand-blue); } .card-total h2 { color: var(--brand-blue); } .card-total span { background: #eff6ff; color: #1d4ed8; }
+        .card-pagado { border-bottom-color: #10b981; } .card-pagado h2 { color: #10b981; } .card-pagado span { background: #dcfce7; color: #15803d; }
+        .card-transito { border-bottom-color: #f59e0b; } .card-transito h2 { color: #f59e0b; } .card-transito span { background: #fef3c7; color: #b45309; }
+        .card-pendiente { border-bottom-color: var(--brand-red); } .card-pendiente h2 { color: var(--brand-red); } .card-pendiente span { background: #fee2e2; color: #b91c1c; }
+        
+        /* PANEL DE GRÁFICAS */
+        .charts-panel { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; padding: 15px 40px 25px 40px; }
+        .chart-card { border: 1px solid var(--border-color); border-radius: 16px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); background: #ffffff; }
+        .chart-title { font-size: 15px; font-weight: 700; color: var(--brand-blue); margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .chart-container { position: relative; height: 220px; width: 100%; }
+
+        /* BARRA DE HERRAMIENTAS Y FILTROS */
+        .toolbar { background: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); border-top: 1px solid var(--border-color); flex-wrap: wrap; gap: 15px; position: sticky; top: 68px; z-index: 90; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .filters-group { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; flex: 1; }
+        .search-box { position: relative; flex: 1; min-width: 240px; max-width: 320px; }
+        .search-box input { width: 100%; padding: 11px 15px 11px 38px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; transition: all 0.2s; }
+        .search-box input:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(0,23,95,0.1); }
+        .search-box i { position: absolute; left: 14px; top: 13px; color: #94a3b8; }
+        
+        .quick-filters { display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; }
+        .qf-btn { padding: 8px 14px; border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 600; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .qf-btn.active { background: white; color: var(--brand-blue); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        
+        .custom-select { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: #f8fafc; font-weight: 500; color: var(--text-main); cursor: pointer; min-width: 150px; }
+        
+        .actions-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-action { padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-vista { background: #f1f5f9; color: var(--brand-blue); border: 1px solid #cbd5e1; }
+        .btn-pdf { background: var(--brand-blue); color: white; }
+        .btn-excel { background: #10b981; color: white; }
+        .btn-zip { background: #6366f1; color: white; }
+        
+        /* CONTENEDOR DE TABLA */
+        .table-container { padding: 0 40px 40px 40px; overflow-x: auto; min-height: 400px; margin-top: 25px; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid var(--border-color); min-width: 1100px; }
+        th { background: #f8fafc; color: var(--text-muted); padding: 15px; text-align: left; font-size: 12px; font-weight: 700; cursor: pointer; border-bottom: 2px solid var(--border-color); position: sticky; top: 0; z-index: 10; white-space: nowrap; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+        th:hover { background: #f1f5f9; color: var(--brand-blue); }
+        td { padding: 16px 15px; border-bottom: 1px solid #f1f5f9; font-size: 13px; vertical-align: middle; color: var(--text-main); transition: background 0.2s; }
+        
+        tr.main-row { cursor: pointer; }
+        tr.main-row:hover td { background-color: #f8fafc; }
+        
+        .td-monto { font-weight: 700; font-family: 'Inter', monospace; font-size: 14px; letter-spacing: -0.5px; }
+        .concepto-text { color: var(--brand-blue); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .concepto-text i { font-size: 10px; color: #94a3b8; transition: transform 0.2s; }
+        tr.main-row.expanded .concepto-text i { transform: rotate(180deg); }
+        
+        .badge-status { padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.5px; }
+        .status-pagada { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .status-pendiente { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        .status-validando { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+
+        .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .btn-row { padding: 8px 14px; border-radius: 6px; border: 1px solid #e2e8f0; background: white; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+        .btn-row:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-1px); }
+        .btn-row.xml:hover { color: #f59e0b; }
+        .btn-row.pdf:hover { color: var(--brand-red); }
+
+        .detail-row { display: none; background-color: #fafafa; }
+        .detail-row.active { display: table-row; }
+        .detail-content { padding: 20px 40px !important; border-bottom: 2px solid var(--border-color) !important; display: flex; gap: 40px; }
+        .detail-group { display: flex; flex-direction: column; gap: 5px; }
+        .detail-group span { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+        .detail-group strong { font-size: 13px; color: var(--text-main); font-family: monospace; }
+
+        /* MODAL ASISTENTE DE BIENVENIDA (SELECTOR DE FACTURACIÓN) */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 23, 95, 0.65); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(5px); padding: 20px; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .welcome-modal { background: white; width: 100%; max-width: 580px; border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.25); overflow: hidden; transform: translateY(20px); transition: transform 0.3s ease; }
+        .modal-overlay.active .welcome-modal { transform: translateY(0); }
+        .wm-header { background: var(--brand-blue); color: white; padding: 28px 32px; text-align: center; }
+        .wm-header h2 { margin: 0 0 8px 0; font-size: 22px; font-weight: 800; }
+        .wm-header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+        .wm-body { padding: 28px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .wm-option { border: 2px solid var(--border-color); border-radius: 14px; padding: 24px 18px; text-align: center; cursor: pointer; transition: all 0.2s; background: #f8fafc; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .wm-option:hover { border-color: var(--brand-blue); background: white; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,23,95,0.1); }
+        .wm-icon { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .wm-option h3 { margin: 0; font-size: 16px; color: var(--brand-blue); font-weight: 800; }
+        .wm-option p { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+        /* TOAST Y LOADER */
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: white; border-left: 5px solid var(--brand-blue); padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; transform: translateX(120%); animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 4s; font-size: 13px; font-weight: 600; color: #111; }
+        .toast-success { border-color: #10b981; } .toast-success i { color: #10b981; font-size: 18px; }
+        .toast-info { border-color: #3b82f6; } .toast-info i { color: #3b82f6; font-size: 18px; }
+        @keyframes slideIn { to { transform: translateX(0); } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateX(120%); } }
+
+        .loader-container { padding: 80px; text-align: center; color: var(--brand-blue); }
+        .spinner { border: 4px solid #e2e8f0; border-top: 4px solid var(--brand-blue); border-radius: 50%; width: 45px; height: 45px; animation: spin 1s linear infinite; margin: 0 auto 15px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* RESPONSIVIDAD Y MODO IMPRESIÓN */
+        @media (max-width: 1100px) {
+            .finance-panel { flex-wrap: wrap; }
+            .finance-card { min-width: calc(50% - 30px); }
+            .charts-panel { grid-template-columns: 1fr; }
+            .toolbar, .filters-group { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: 100%; }
+            .quick-filters { flex-wrap: wrap; justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .wm-body { grid-template-columns: 1fr; }
+        }
+        
+        @media print {
+            body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; background: white !important; margin: 0; padding: 0; }
+            .header-app { position: relative !important; background: white !important; color: var(--brand-blue) !important; border-bottom: 2px solid var(--brand-blue) !important; box-shadow: none !important; padding: 15px 0 !important; margin-bottom: 15px !important; }
+            .header-app h1 { color: var(--brand-blue) !important; margin: 0 !important; }
+            .header-app h1 a, #toast-container, .detail-row, .modal-overlay, .toolbar { display: none !important; }
+            .finance-panel { padding: 0 !important; gap: 15px !important; display: flex !important; margin-bottom: 15px !important; }
+            .finance-card { border: 1px solid #ccc !important; box-shadow: none !important; padding: 15px !important; }
+            .charts-panel { padding: 0 0 15px 0 !important; gap: 15px !important; page-break-after: always; display: flex !important; }
+            .chart-card { border: 1px solid #ccc !important; box-shadow: none !important; padding: 15px !important; flex: 1; }
+            .chart-container { height: 180px !important; }
+            .table-container { padding: 0 !important; margin-top: 10px !important; }
+            table { border: 1px solid #ccc !important; box-shadow: none !important; width: 100% !important; min-width: 100% !important; }
+            th { position: static !important; background: #f8fafc !important; color: #111 !important; border-bottom: 2px solid #ccc !important; padding: 10px 5px !important; font-size: 10px !important; }
+            td { padding: 8px 5px !important; font-size: 10px !important; border-bottom: 1px solid #eee !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODAL ASISTENTE DE BIENVENIDA -->
+    <div class="modal-overlay active" id="modalSelectorVista">
+        <div class="welcome-modal">
+            <div class="wm-header">
+                <h2><i class="fa-solid fa-file-invoice-dollar"></i> Centro de Facturación COSIAM</h2>
+                <p>Selecciona qué tipo de facturación deseas consultar para Toyota Motor Manufacturing</p>
+            </div>
+            <div class="wm-body">
+                <div class="wm-option" onclick="seleccionarVista('fija')">
+                    <div class="wm-icon" style="background: #dbeafe; color: #1d4ed8;"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Facturación Fija</h3>
+                    <p>Iguala mensual de la Póliza Preventiva Anual e impacto de ahorro (ROI).</p>
+                </div>
+                <div class="wm-option" onclick="seleccionarVista('variable')">
+                    <div class="wm-icon" style="background: #fee2e2; color: #b91c1c;"><i class="fa-solid fa-wrench"></i></div>
+                    <h3>Facturación Variable</h3>
+                    <p>Mantenimientos correctivos, refacciones y cotizaciones extra-póliza.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header-app">
+        <h1>
+            <a href="cliente-dashboard.html" title="Volver al Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+            Registro de Facturas
+            <span id="header-vista-badge" class="header-badge badge-fija"><i class="fa-solid fa-shield-halved"></i> Facturación Fija (Póliza)</span>
+        </h1>
+        <div style="font-size: 13px; font-weight: 600;">
+            <span><i class="fa-regular fa-clock"></i> Cierre de Mes: Octubre 2026</span>
+        </div>
+    </header>
+
+    <!-- PANEL EJECUTIVO (AHORRO ROI - SOLO EN FIJA) -->
+    <div class="executive-panel" id="panel-roi">
+        <div class="executive-card roi-card">
+            <div class="roi-header">
+                <div>
+                    <h4>Impacto Económico de Póliza (Ahorro Logrado)</h4>
+                    <h2 id="lbl-ahorro-total">$0.00 MXN</h2>
+                </div>
+                <div class="roi-badge" id="lbl-ahorro-badge">
+                    <i class="fa-solid fa-arrow-trend-down"></i> 0% Reducción
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div>
+                    <div class="roi-bar-row">
+                        <span style="color: var(--text-muted);">Mantenimiento Correctivo (Sin Póliza)</span>
+                        <span id="lbl-sin-poliza" style="color: var(--text-muted);">$0.00</span>
+                    </div>
+                    <div class="roi-track" style="background: #fee2e2;">
+                        <div class="roi-fill" style="width: 100%; background: #ef4444;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="roi-bar-row">
+                        <span style="color: #15803d;">Con Póliza COSIAM (Costo Real)</span>
+                        <span id="lbl-con-poliza" style="color: #15803d;">$0.00</span>
+                    </div>
+                    <div class="roi-track" style="background: #dcfce7;">
+                        <div class="roi-fill" id="bar-con-poliza" style="width: 0%; background: #10b981;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TARJETAS FINANCIERAS (KPIs) -->
+    <div class="finance-panel">
+        <div class="finance-card card-total">
+            <h4 id="kpi-titulo-total">Total Facturado</h4>
+            <h2 id="kpi-total">$0.00</h2>
+            <span><i class="fa-solid fa-file-invoice-dollar"></i> <span id="kpi-count-total" style="padding:0; background:none;">0</span> facturas</span>
+        </div>
+        <div class="finance-card card-pagado">
+            <h4>Monto Pagado</h4>
+            <h2 id="kpi-pagado">$0.00</h2>
+            <span><i class="fa-solid fa-check-double"></i> Liquidado</span>
+        </div>
+        <div class="finance-card card-transito">
+            <h4>En Proceso / Pendiente</h4>
+            <h2 id="kpi-pendiente">$0.00</h2>
+            <span><i class="fa-solid fa-clock"></i> Por cobrar</span>
+        </div>
+        <div class="finance-card card-pendiente">
+            <h4>Saldo Vencido</h4>
+            <h2 id="kpi-vencido">$0.00</h2>
+            <span><i class="fa-solid fa-triangle-exclamation"></i> Requiere atención</span>
+        </div>
+    </div>
+
+    <!-- PANEL DE GRÁFICAS -->
+    <div class="charts-panel">
+        <div class="chart-card">
+            <h3 class="chart-title"><i class="fa-solid fa-chart-pie"></i> Proporción de Deuda Actual</h3>
+            <div class="chart-container"><canvas id="graficaDeuda"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3 class="chart-title"><i class="fa-solid fa-chart-column"></i> Historial de Facturación Mensual</h3>
+            <div class="chart-container"><canvas id="graficaMensual"></canvas></div>
+        </div>
+    </div>
+
+    <!-- BARRA DE HERRAMIENTAS Y FILTROS -->
+    <div class="toolbar">
+        <div class="filters-group">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por Folio, UUID o Concepto..." onkeyup="aplicarFiltros()">
+            </div>
+            
+            <div class="quick-filters" id="quickFiltersContainer">
+                <button class="qf-btn active" onclick="setQuickFilter('todos', this)">Todas</button>
+                <button class="qf-btn" onclick="setQuickFilter('Pagada', this)">Pagadas</button>
+                <button class="qf-btn" onclick="setQuickFilter('Pendiente', this)">Pendientes</button>
+                <button class="qf-btn" onclick="setQuickFilter('Vencido', this)">Vencidos</button>
+            </div>
+
+            <select id="mesFilter" class="custom-select" onchange="aplicarFiltros()">
+                <option value="todos">Cualquier Mes (Q3-Q4)</option>
+                <option value="Julio">Julio</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Septiembre">Septiembre</option>
+                <option value="Octubre">Octubre</option>
+            </select>
+        </div>
+        <div class="actions-group">
+            <button class="btn-action btn-vista" onclick="abrirSelectorVista()"><i class="fa-solid fa-sliders"></i> Cambiar Vista</button>
+            <button class="btn-action btn-pdf" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            <button class="btn-action btn-excel" onclick="descargarExcel()"><i class="fa-solid fa-file-csv"></i> CSV</button>
+            <button class="btn-action btn-zip" onclick="descargarZip()"><i class="fa-solid fa-file-zipper"></i> ZIP</button>
+        </div>
+    </div>
+
+    <!-- TABLA DE FACTURAS -->
+    <div class="table-container">
+        <table id="mainTable">
+            <thead>
+                <tr>
+                    <th onclick="ordenarTabla('fecha')">Fecha Emisión <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('folio')">Folio <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('concepto')">Concepto de Servicio <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('subtotal')" style="text-align: right;">Subtotal <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('total')" style="text-align: right;">Total MXN <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('estatus')" style="text-align: center;">Estatus <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('fechaPago')">Fecha Pago <i class="fa-solid fa-sort"></i></th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-body"></tbody>
+        </table>
+    </div>
+
+    <!-- CONTENEDOR PARA NOTIFICACIONES TOAST -->
+    <div id="toast-container"></div>
+
+    <script>
+        // 1. BASE DE DATOS UNIFICADA (FIJA + VARIABLE)
+        const facturasBase = [
+            // --- FACTURACIÓN FIJA (PÓLIZA PREVENTIVA) ---
+            { id: 1, tipo: "fija", fecha: "2026-07-22", mes: "Julio", folio: "F-2652", concepto: "Póliza Preventiva - Mes 1 (Julio)", subtotal: 53750.00, iva: 8600.00, total: 62350.00, estatus: "Pagada", fechaPago: "2026-08-10", uuid: "A1B2C3D4-E5F6", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-08-21" },
+            { id: 2, tipo: "fija", fecha: "2026-08-07", mes: "Agosto", folio: "F-2665", concepto: "Póliza Preventiva - Mes 2 (Agosto)", subtotal: 53750.00, iva: 8600.00, total: 62350.00, estatus: "Pagada", fechaPago: "2026-09-09", uuid: "B2C3D4E5-F6A1", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-09-06" },
+            { id: 3, tipo: "fija", fecha: "2026-09-01", mes: "Septiembre", folio: "F-2689", concepto: "Póliza Preventiva - Mes 3 (Septiembre)", subtotal: 53750.00, iva: 8600.00, total: 62350.00, estatus: "Pagada", fechaPago: "2026-10-05", uuid: "C3D4E5F6-A1B2", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-10-01" },
+            { id: 4, tipo: "fija", fecha: "2026-10-08", mes: "Octubre", folio: "F-2748", concepto: "Póliza Preventiva - Mes 4 (Octubre)", subtotal: 53750.00, iva: 8600.00, total: 62350.00, estatus: "Vencido", fechaPago: "Al cobro", uuid: "F6A1B2C3-D4E5", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-11-01" },
+
+            // --- FACTURACIÓN VARIABLE (CORRECTIVOS Y COTIZACIONES) ---
+            { id: 5, tipo: "variable", fecha: "2026-07-18", mes: "Julio", folio: "FC-2641", concepto: "Correctivo: Cambio de termostato y válvula de gas Marmita 1 (Central)", subtotal: 12450.00, iva: 1992.00, total: 14442.00, estatus: "Pagada", fechaPago: "2026-08-05", uuid: "C1A2B3D4-7710", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-08-17" },
+            { id: 6, tipo: "variable", fecha: "2026-08-14", mes: "Agosto", folio: "FC-2672", concepto: "Correctivo: Reemplazo de compresor Refrigerador Baúl Traulsen (Central)", subtotal: 18600.00, iva: 2976.00, total: 21576.00, estatus: "Pagada", fechaPago: "2026-09-02", uuid: "C2B3D4E5-8821", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-09-13" },
+            { id: 7, tipo: "variable", fecha: "2026-09-15", mes: "Septiembre", folio: "FC-2724", concepto: "Instalación Extra: Motor Extractor Comedor Central y ajuste eléctrico", subtotal: 15081.64, iva: 2413.06, total: 17494.70, estatus: "Pagada", fechaPago: "2026-10-15", uuid: "D4E5F6A1-B2C3", mpago: "PUE", uso: "G03 Gastos en general", vencimiento: "2026-10-15" },
+            { id: 8, tipo: "variable", fecha: "2026-09-18", mes: "Septiembre", folio: "FC-2725", concepto: "Correctivo RATIONAL: Bomba CleanJet SCCWE102G y Burletes iCombi Pro", subtotal: 24850.00, iva: 3976.00, total: 28826.00, estatus: "Pagada", fechaPago: "2026-10-18", uuid: "D5F6A1B2-9932", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-10-18" },
+            { id: 9, tipo: "variable", fecha: "2026-09-28", mes: "Septiembre", folio: "FC-2726", concepto: "Refacciones RATIONAL: Tarjetas Lógicas y Ducha de Mano iCombi Pro 201E", subtotal: 9151.97, iva: 1464.32, total: 10616.29, estatus: "Pendiente", fechaPago: "En proceso...", uuid: "E5F6A1B2-C3D4", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-11-28" },
+            { id: 10, tipo: "variable", fecha: "2026-10-09", mes: "Octubre", folio: "FC-2749", concepto: "Correctivo Mayor RATIONAL: Relevadores SSR y Arnés iVario Pro XL (NS 1510)", subtotal: 21400.00, iva: 3424.00, total: 24824.00, estatus: "Pendiente", fechaPago: "En proceso...", uuid: "F7B2C3D4-1145", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-11-30" },
+            { id: 11, tipo: "variable", fecha: "2026-10-12", mes: "Octubre", folio: "FC-2750", concepto: "Correctivo Urgente: Cafetera BUNN ICB TWIN (Prensas) - Tarjeta y Solenoide", subtotal: 8990.00, iva: 1438.40, total: 10428.40, estatus: "Vencido", fechaPago: "Al cobro", uuid: "A1B2C3D4-9999", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-10-25" },
+            { id: 12, tipo: "variable", fecha: "2026-10-16", mes: "Octubre", folio: "FC-2754", concepto: "Correctivo Mayor RATIONAL: Termopares y Resistencias iVario Pro XL (NS 1511)", subtotal: 27900.00, iva: 4464.00, total: 32364.00, estatus: "Vencido", fechaPago: "Al cobro", uuid: "F8C3D4E5-2256", mpago: "PPD", uso: "G03 Gastos en general", vencimiento: "2026-11-01" }
+        ];
+
+        let vistaActiva = 'fija'; // 'fija' | 'variable'
+        let facturasActuales = [];
+        let direccionOrden = 1;
+        let chartDeuda, chartMensual;
+        let activeQuickFilter = 'todos';
+
+        const formatter = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+
+        // 2. SELECTOR DE VISTA (ASISTENTE)
+        function abrirSelectorVista() {
+            document.getElementById('modalSelectorVista').classList.add('active');
+        }
+
+        function seleccionarVista(tipo) {
+            vistaActiva = tipo;
+            document.getElementById('modalSelectorVista').classList.remove('active');
+
+            const badge = document.getElementById('header-vista-badge');
+            const panelRoi = document.getElementById('panel-roi');
+            const kpiTitulo = document.getElementById('kpi-titulo-total');
+
+            if (tipo === 'fija') {
+                badge.className = 'header-badge badge-fija';
+                badge.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Facturación Fija (Póliza)';
+                panelRoi.style.display = 'grid';
+                kpiTitulo.innerText = 'Total Facturado (Póliza Fija)';
+            } else {
+                badge.className = 'header-badge badge-variable';
+                badge.innerHTML = '<i class="fa-solid fa-wrench"></i> Facturación Variable (Correctivos)';
+                panelRoi.style.display = 'none';
+                kpiTitulo.innerText = 'Total Facturado (Correctivos)';
+            }
+
+            aplicarFiltros(false);
+        }
+
+        // 3. PROCESAR VISTA (KPIs, ROI, Tabla y Gráficas)
+        function procesarVista(datos) {
+            let totalFacturado = 0, totalPagado = 0, totalPendiente = 0, totalVencido = 0, subtotalFija = 0;
+
+            let datosMeses = { 
+                'Julio': {pagado:0, pendiente:0}, 
+                'Agosto': {pagado:0, pendiente:0}, 
+                'Septiembre': {pagado:0, pendiente:0}, 
+                'Octubre': {pagado:0, pendiente:0} 
+            };
+
+            datos.forEach(f => {
+                totalFacturado += f.total;
+                if (f.tipo === 'fija') subtotalFija += f.subtotal;
+                
+                if (f.estatus === "Pagada") {
+                    totalPagado += f.total;
+                    if(datosMeses[f.mes]) datosMeses[f.mes].pagado += f.total;
+                } else if (f.estatus === "Pendiente") {
+                    totalPendiente += f.total;
+                    if(datosMeses[f.mes]) datosMeses[f.mes].pendiente += f.total;
+                } else {
+                    totalVencido += f.total;
+                    if(datosMeses[f.mes]) datosMeses[f.mes].pendiente += f.total;
+                }
+            });
+
+            // KPIs
+            document.getElementById('kpi-total').innerText = formatter.format(totalFacturado);
+            document.getElementById('kpi-count-total').innerText = datos.length;
+            document.getElementById('kpi-pagado').innerText = formatter.format(totalPagado);
+            document.getElementById('kpi-pendiente').innerText = formatter.format(totalPendiente);
+            document.getElementById('kpi-vencido').innerText = formatter.format(totalVencido);
+
+            // Tarjeta ROI (solo en vista fija)
+            if (vistaActiva === 'fija') {
+                let costoSinPoliza = subtotalFija * 1.55; 
+                let ahorroTotal = costoSinPoliza - subtotalFija;
+                let porcentajeAhorro = subtotalFija > 0 ? ((ahorroTotal / costoSinPoliza) * 100).toFixed(0) : 0;
+                let anchoBarraAhorro = subtotalFija > 0 ? (subtotalFija / costoSinPoliza) * 100 : 0;
+
+                document.getElementById('lbl-ahorro-total').innerText = formatter.format(ahorroTotal) + " MXN";
+                document.getElementById('lbl-ahorro-badge').innerHTML = `<i class="fa-solid fa-arrow-trend-down"></i> ${porcentajeAhorro}% Reducción`;
+                document.getElementById('lbl-sin-poliza').innerText = formatter.format(costoSinPoliza);
+                document.getElementById('lbl-con-poliza').innerText = formatter.format(subtotalFija);
+                setTimeout(() => { document.getElementById('bar-con-poliza').style.width = `${anchoBarraAhorro}%`; }, 80);
+            }
+
+            renderizarTabla(datos);
+            actualizarGraficas(totalPagado, (totalPendiente + totalVencido), datosMeses);
+        }
+
+        // 4. RENDERIZAR TABLA
+        function renderizarTabla(datos) {
+            const tbody = document.getElementById('tabla-body');
+            tbody.innerHTML = '';
+
+            if(datos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 50px; color: var(--text-muted);"><i class="fa-solid fa-magnifying-glass" style="font-size:30px; margin-bottom:15px; display:block;"></i>No se encontraron facturas con estos filtros.</td></tr>`;
+                return;
+            }
+
+            datos.forEach(f => {
+                let trMain = document.createElement('tr');
+                trMain.className = 'main-row';
+                if(f.estatus === 'Vencido') trMain.classList.add('status-pendiente');
+                if(f.estatus === 'Pendiente') trMain.classList.add('status-validando');
+                
+                let alertaVencimiento = "";
+                if ((f.estatus === 'Pendiente' || f.estatus === 'Vencido') && f.vencimiento) {
+                    let hoy = new Date('2026-11-26');
+                    let fechaVence = new Date(f.vencimiento);
+                    let diffDias = Math.floor((fechaVence - hoy) / (1000 * 60 * 60 * 24));
+                    
+                    if(diffDias < 0) {
+                        alertaVencimiento = `<span style="display:block; font-size:10px; color:#ef4444; margin-top:4px; font-weight:700;"><i class="fa-solid fa-circle-exclamation"></i> Vencida hace ${Math.abs(diffDias)} días</span>`;
+                    } else if (diffDias === 0) {
+                        alertaVencimiento = `<span style="display:block; font-size:10px; color:#f59e0b; margin-top:4px; font-weight:700;"><i class="fa-solid fa-bell"></i> Vence HOY</span>`;
+                    } else {
+                        alertaVencimiento = `<span style="display:block; font-size:10px; color:#64748b; margin-top:4px;">Vence en ${diffDias} días</span>`;
+                    }
+                }
+
+                let badge = '';
+                if (f.estatus === 'Pagada') {
+                    badge = `<span class="badge-status status-pagada"><i class="fa-solid fa-check-double"></i> Pagada</span>`;
+                } else if (f.estatus === 'Pendiente') {
+                    badge = `<span class="badge-status status-validando"><i class="fa-solid fa-clock"></i> Pendiente</span>${alertaVencimiento}`;
+                } else {
+                    badge = `<span class="badge-status status-pendiente"><i class="fa-solid fa-triangle-exclamation"></i> Vencido</span>${alertaVencimiento}`;
+                }
+
+                trMain.innerHTML = `
+                    <td>${f.fecha}</td>
+                    <td style="font-weight: 800; color: var(--brand-blue);">${f.folio}</td>
+                    <td class="concepto-text" onclick="toggleDetalle(${f.id}, this)">
+                        ${f.concepto} <i class="fa-solid fa-chevron-down"></i>
+                    </td>
+                    <td class="td-monto" style="text-align: right;">${formatter.format(f.subtotal)}</td>
+                    <td class="td-monto" style="text-align: right; color: var(--brand-blue);">${formatter.format(f.total)}</td>
+                    <td style="text-align: center;">${badge}</td>
+                    <td style="font-weight: 500;">${f.fechaPago}</td>
+                    <td class="row-actions" onclick="event.stopPropagation()">
+                        <button class="btn-row xml" title="Descargar XML" onclick="mostrarToast('Descargando archivo ${f.folio}.xml', 'info')"><i class="fa-solid fa-code"></i> XML</button>
+                        <button class="btn-row pdf" title="Descargar PDF" onclick="mostrarToast('Generando representación impresa ${f.folio}.pdf', 'success')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                    </td>
+                `;
+                
+                let botonREP = "";
+                if(f.estatus === 'Pagada' && f.mpago === 'PPD') {
+                    botonREP = `
+                        <div style="margin-left: auto; border-left: 2px solid #e2e8f0; padding-left: 25px; display: flex; flex-direction: column; justify-content: center;">
+                            <span style="font-size: 10px; color: #15803d; font-weight: 800; display:block; margin-bottom: 5px; letter-spacing: 0.5px;">COMPLEMENTO DE PAGO (REP)</span>
+                            <button class="btn-row pdf" style="background: white;" onclick="mostrarToast('Descargando Complemento de Pago (REP) de la factura ${f.folio}', 'success')">
+                                <i class="fa-solid fa-file-invoice"></i> Bajar REP SAT
+                            </button>
+                        </div>
+                    `;
+                }
+
+                let trDetail = document.createElement('tr');
+                trDetail.className = 'detail-row';
+                trDetail.id = `detail-${f.id}`;
+                trDetail.innerHTML = `
+                    <td colspan="8" style="padding: 0; border: none;">
+                        <div class="detail-content" style="align-items: center;">
+                            <div class="detail-group"><span>Folio Fiscal (UUID)</span><strong>${f.uuid}-XXXX-XXXX-XXXXXX</strong></div>
+                            <div class="detail-group"><span>Método de Pago</span><strong>${f.mpago}</strong></div>
+                            <div class="detail-group"><span>Uso de CFDI</span><strong>${f.uso}</strong></div>
+                            <div class="detail-group"><span>Desglose de IVA</span><strong>${formatter.format(f.iva)} (16%)</strong></div>
+                            ${botonREP}
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(trMain);
+                tbody.appendChild(trDetail);
+            });
+        }
+
+        function toggleDetalle(id, element) {
+            const detailRow = document.getElementById(`detail-${id}`);
+            const mainRow = element.parentElement;
+            if (detailRow.classList.contains('active')) {
+                detailRow.classList.remove('active');
+                mainRow.classList.remove('expanded');
+            } else {
+                document.querySelectorAll('.detail-row').forEach(r => r.classList.remove('active'));
+                document.querySelectorAll('.main-row').forEach(r => r.classList.remove('expanded'));
+                detailRow.classList.add('active');
+                mainRow.classList.add('expanded');
+            }
+        }
+
+        // 5. ACTUALIZAR GRÁFICAS
+        function actualizarGraficas(pagado, pendiente, datosMeses) {
+            if(chartDeuda) chartDeuda.destroy();
+            if(chartMensual) chartMensual.destroy();
+
+            const ctxDeuda = document.getElementById('graficaDeuda').getContext('2d');
+            chartDeuda = new Chart(ctxDeuda, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Al Corriente (Pagado)', 'Deuda / Pendiente'],
+                    datasets: [{ data: [pagado, pendiente], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0, hoverOffset: 5 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: {size: 11} } } } }
+            });
+
+            const meses = ['Julio', 'Agosto', 'Septiembre', 'Octubre'];
+            const ctxMensual = document.getElementById('graficaMensual').getContext('2d');
+            chartMensual = new Chart(ctxMensual, {
+                type: 'bar',
+                data: {
+                    labels: meses,
+                    datasets: [
+                        { label: 'Facturado Pagado', data: meses.map(m => datosMeses[m].pagado), backgroundColor: '#10b981', stack: 'Stack 0', borderRadius: 4 },
+                        { label: 'Facturado Pendiente', data: meses.map(m => datosMeses[m].pendiente), backgroundColor: '#ef4444', stack: 'Stack 0', borderRadius: 4 }
+                    ]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false, 
+                    scales: { x: { stacked: true, grid: {display:false} }, y: { stacked: true, beginAtZero: true } }, 
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: {size: 11} } } } 
+                }
+            });
+        }
+
+        // 6. FILTROS
+        function setQuickFilter(valor, element) {
+            document.querySelectorAll('.qf-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            activeQuickFilter = valor;
+            aplicarFiltros();
+        }
+
+        function aplicarFiltros(mostrarLoader = true) {
+            const texto = document.getElementById('searchInput').value.toLowerCase();
+            const mes = document.getElementById('mesFilter').value;
+
+            const ejecutar = () => {
+                const filtrados = facturasBase.filter(f => {
+                    const matchVista = f.tipo === vistaActiva;
+                    const matchTexto = f.folio.toLowerCase().includes(texto) || f.concepto.toLowerCase().includes(texto) || f.uuid.toLowerCase().includes(texto);
+                    const matchMes = mes === 'todos' || f.mes === mes;
+                    const matchEstatus = activeQuickFilter === 'todos' || f.estatus === activeQuickFilter;
+                    return matchVista && matchTexto && matchEstatus && matchMes;
+                });
+                facturasActuales = filtrados;
+                procesarVista(filtrados);
+            };
+
+            if (mostrarLoader) {
+                document.getElementById('tabla-body').innerHTML = `<tr><td colspan="8"><div class="loader-container"><div class="spinner"></div><strong style="font-size: 14px;">Consultando registros fiscales...</strong></div></td></tr>`;
+                setTimeout(ejecutar, 350);
+            } else {
+                ejecutar();
+            }
+        }
+
+        function ordenarTabla(columna) {
+            direccionOrden *= -1;
+            facturasActuales.sort((a, b) => {
+                let vA = typeof a[columna] === 'string' ? a[columna].toLowerCase() : a[columna];
+                let vB = typeof b[columna] === 'string' ? b[columna].toLowerCase() : b[columna];
+                if (vA < vB) return -1 * direccionOrden;
+                if (vA > vB) return 1 * direccionOrden;
+                return 0;
+            });
+            procesarVista(facturasActuales);
+        }
+
+        function mostrarToast(mensaje, tipo = 'success') {
+            const contenedor = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${tipo}`;
+            let icon = tipo === 'success' ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-info-circle"></i>';
+            toast.innerHTML = `${icon} <span>${mensaje}</span>`;
+            contenedor.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 4000);
+        }
+
+        function descargarExcel() {
+            mostrarToast('Exportando registros a CSV...', 'success');
+            setTimeout(() => {
+                let csv = "data:text/csv;charset=utf-8,Tipo,Fecha,Folio,Concepto,Subtotal,IVA,Total,Estatus,Fecha_Pago,UUID_Fiscal\n";
+                facturasActuales.forEach(f => {
+                    csv += `${f.tipo.toUpperCase()},${f.fecha},${f.folio},"${f.concepto}",${f.subtotal},${f.iva},${f.total},${f.estatus},${f.fechaPago},${f.uuid}\n`;
+                });
+                let link = document.createElement("a");
+                link.href = encodeURI(csv);
+                link.download = `Facturacion_${vistaActiva}_Toyota.csv`;
+                link.click();
+            }, 600);
+        }
+
+        function descargarZip() {
+            mostrarToast(`Empaquetando XML y PDF en Facturas_${vistaActiva}_Toyota.zip...`, 'info');
+        }
+
+        window.onload = () => aplicarFiltros(false);
+    </script>
+</body>
+</html>

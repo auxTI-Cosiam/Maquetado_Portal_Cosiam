@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cliente - Grupo COSIAM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- LIBRERÍA PARA GRÁFICAS INTERACTIVAS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ESTILOS PARA LOS NUEVOS BOTONES DE ACCESO DIRECTO (Senior-Friendly) */
+        .btn-shortcut {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .btn-shortcut i {
+            font-size: 20px;
+            color: #00175F;
+            width: 25px;
+            text-align: center;
+        }
+        .btn-shortcut:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* ESTILOS PARA LA ZONA DE CARGA DE DOCUMENTOS */
+        .upload-zone {
+            padding: 15px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8fafc;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .upload-zone:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .upload-zone i { font-size: 28px; }
+        .upload-zone .uz-title { font-size: 14px; font-weight: 800; color: #334155; }
+        .upload-zone .uz-desc { font-size: 11px; color: #64748b; font-weight: 600; }
+    </style>
+</head>
+<body class="dashboard-body" style="background-color: #f3f4f6;">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="dashboard-nav" style="background: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100;">
+        <div class="logo">
+            <img src="logo.jpg" alt="Grupo COSIAM Logo" style="height: 35px;">
+        </div>
+        <div class="user-profile" style="display: flex; gap: 20px; align-items: center;">
+            <span style="font-size: 14px; color: #333;">Panel de Cliente: <strong>Toyota Motor Manufacturing</strong></span>
+            <a href="login.html" style="color: #E60000; font-weight: bold; text-decoration: none; font-size: 14px;"><i class="fa-solid fa-power-off"></i> Cerrar sesión</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container" style="max-width: 1200px; margin: 30px auto; padding: 0 20px;">
+        
+        <!-- ENCABEZADO: VIGENCIA Y PÓLIZA -->
+        <div style="background: #00175F; color: white; padding: 20px 30px; border-radius: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,23,95,0.2);">
+            <div>
+                <span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #93c5fd;">ESTADO DEL CONTRATO</span>
+                <h3 style="margin: 5px 0 0 0; font-size: 20px;">Póliza Preventiva Anual Activa</h3>
+                <p style="margin: 5px 0 0 0; font-size: 13px; color: #cbd5e1;">Vigencia: Mes 4 de 12 (Expira: Octubre 2027)</p>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <a href="propuesta.html" target="_blank" rel="noopener noreferrer" class="btn-submit" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 20px; border-radius: 8px; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-globe"></i> Ver Propuesta Web
+                </a>
+                <a href="pdfs/POLIZA_TOYOTA.pdf" target="_blank" class="btn-submit" style="background: white; color: #00175F; padding: 10px 20px; border-radius: 8px; font-size: 13px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-file-contract"></i> Descargar Póliza (PDF)
+                </a>
+            </div>
+        </div>
+
+        <!-- SECCIÓN SUPERIOR: GRÁFICA Y ACCESOS DIRECTOS -->
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; margin-bottom: 30px;">
+            
+            <!-- 1. Gráfica de Mantenimiento -->
+            <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; align-items: center; gap: 25px;">
+                <div style="width: 150px; height: 150px; flex-shrink: 0;">
+                    <canvas id="chartMantenimiento"></canvas>
+                </div>
+                <div style="flex: 1;">
+                    <h3 style="color: #00175F; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Progreso de Mantenimiento</h3>
+                    <p style="font-size: 13px; color: #666; margin-bottom: 5px;"><strong style="color: #22c55e;">72 Equipos</strong> auditados este mes.</p>
+                    <p style="font-size: 13px; color: #666; margin-bottom: 15px;"><strong style="color: #f59e0b;">143 Equipos</strong> pendientes de revisión.</p>
+                    <div style="background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 12px; border: 1px solid #e2e8f0; font-weight: 600;">
+                        <i class="fa-solid fa-circle-check text-green"></i> Estatus General: En tiempo (98% SLA).
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Panel de Accesos Directos (Reemplaza a la gráfica económica) -->
+            <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+                <h3 style="color: #00175F; margin: 0 0 20px 0; font-size: 16px;"><i class="fa-solid fa-layer-group" style="color: #f59e0b;"></i> Menu operativo</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <button class="btn-shortcut" onclick="window.location.href='calendario-maestro.html'">
+                        <i class="fa-regular fa-calendar" style="color: #3b82f6;"></i> 
+                        Agenda y Calendario
+                    </button>
+                    <button class="btn-shortcut" onclick="window.location.href='reportes-servicio.html'">
+                        <i class="fa-solid fa-file-signature" style="color: #10b981;"></i> 
+                        Reportes de Servicio
+                    </button>
+                    <button class="btn-shortcut" onclick="window.location.href='solicitar-cotizacion.html'">
+                        <i class="fa-solid fa-cart-plus" style="color: #f59e0b;"></i> 
+                        Historial de cotizaciones
+                    </button>
+                    <button class="btn-shortcut" onclick="window.location.href='tablero-tickets.html'">
+                        <i class="fa-solid fa-clipboard-list" style="color: #8b5cf6;"></i> 
+                        Reporte de tickets
+                    </button>
+                    <button class="btn-shortcut" onclick="window.location.href='facturacion.html'">
+                        <i class="fa-solid fa-file-invoice-dollar" style="color: #64748b;"></i> 
+                        Módulo Facturación
+                    </button>
+                    
+                    <button class="btn-shortcut" onclick="window.location.href='agendar-junta.html'">
+                        <i class="fa-solid fa-handshake" style="color: #00175F;"></i> 
+                        Agendar Junta
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN INFERIOR: SOPORTE TÉCNICO DEL PORTAL -->
+        <div style="background: white; padding: 30px; border-radius: 16px; border-top: 5px solid #00175F; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
+            <h3 style="color: #00175F; margin-top: 0; margin-bottom: 5px; font-size: 20px;">
+                <i class="fa-solid fa-bug" style="color: #E60000;"></i> Reportar Problema en el Portal
+            </h3>
+            <p style="font-size: 13px; color: #666; margin-bottom: 25px;">
+                ¿Encontraste un error, un documento que no descarga o datos desactualizados en la plataforma? Repórtalo al equipo de sistemas.
+            </p>
+            
+            <form id="form-soporte-portal" onsubmit="enviarReportePortal(event)" style="display: flex; flex-direction: column; gap: 18px; flex: 1;">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label style="font-size: 13px; font-weight: 700; color: #333; margin-bottom: 8px; display: block;">1. Módulo con el problema:</label>
+                        <select id="portal-modulo" required style="width: 100%; padding: 13px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; background: #f8fafc;">
+                            <option value="" disabled selected>Seleccionar sección...</option>
+                            <option value="Agenda y Calendario">Agenda y Calendario</option>
+                            <option value="Reportes de Servicio">Reportes de Servicio (RS)</option>
+                            <option value="Historial de Cotizaciones">Historial de Cotizaciones</option>
+                            <option value="Reporte de Tickets">Reporte de Tickets</option>
+                            <option value="Módulo de Facturación">Módulo de Facturación</option>
+                            <option value="Agendar Junta">Agendar Junta</option>
+                            <option value="Acceso / Cuenta">Inicio de Sesión / Acceso</option>
+                            <option value="Otro">Otro / General</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="font-size: 13px; font-weight: 700; color: #333; margin-bottom: 8px; display: block;">2. Tipo de incidencia:</label>
+                        <select id="portal-tipo" required style="width: 100%; padding: 13px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; background: #f8fafc;">
+                            <option value="" disabled selected>Seleccionar tipo...</option>
+                            <option value="Error de carga / pantalla">Error de carga o pantalla en blanco</option>
+                            <option value="Falla en descarga">No puedo descargar PDF / XML / CSV</option>
+                            <option value="Datos incorrectos">Datos o estatus desactualizados</option>
+                            <option value="Filtros / búsqueda">Error en filtros o buscador</option>
+                            <option value="Sugerencia">Sugerencia de mejora</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size: 13px; font-weight: 700; color: #333; margin-bottom: 8px; display: block;">3. Descripción del problema:</label>
+                    <textarea id="portal-desc" required placeholder="Describe qué estabas haciendo y qué error apareció (Ej. Al filtrar por Ensamble no carga el PDF de septiembre)..." style="width: 100%; padding: 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; height: 95px; resize: none; background: #f8fafc; font-family: 'Inter', sans-serif; box-sizing: border-box;"></textarea>
+                </div>
+
+                <div>
+                    <label style="font-size: 13px; font-weight: 700; color: #333; margin-bottom: 8px; display: block;">4. Captura de pantalla (Opcional):</label>
+                    <input type="file" id="portal-evidencia" accept="image/*,.pdf" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px dashed #cbd5e1; font-size: 12px; background: #f8fafc; box-sizing: border-box; cursor: pointer;">
+                </div>
+
+                <div id="portal-alerta" style="display: none; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;">
+                    <i class="fa-solid fa-circle-check"></i> Reporte enviado al equipo de soporte TI. Folio: <strong id="portal-folio"></strong>
+                </div>
+
+                <button type="submit" class="btn-submit" style="width: 100%; padding: 15px; background: #00175F; color: white; border: none; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: auto;">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar Reporte de Soporte
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- SCRIPT ORIGINAL -->
+    <script src="portal-toyota.js"></script>
+    
+    <!-- SCRIPT ÚNICAMENTE PARA LA GRÁFICA DE PASTEL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctxMant = document.getElementById('chartMantenimiento').getContext('2d');
+            new Chart(ctxMant, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Auditados', 'Pendientes'],
+                    datasets: [{
+                        data: [72, 143],
+                        backgroundColor: ['#22c55e', '#e2e8f0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: { legend: { display: false } }
+                }
+            });
+        });
+
+        function enviarReportePortal(e) {
+            e.preventDefault();
+            const folio = 'TI-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('portal-folio').innerText = folio;
+            document.getElementById('portal-alerta').style.display = 'block';
+            document.getElementById('form-soporte-portal').reset();
+
+            setTimeout(() => {
+                document.getElementById('portal-alerta').style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

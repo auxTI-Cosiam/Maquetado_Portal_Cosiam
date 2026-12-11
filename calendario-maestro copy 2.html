@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Poliza Anual Activa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* ESTILOS BASE */
+        :root {
+            --brand-blue: #00175F;
+            --brand-red: #E60000;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        
+        body { background-color: var(--bg-light); margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); }
+        
+        /* HEADER PRINCIPAL */
+        .header-app { background: var(--brand-blue); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .header-app h1 { margin: 0; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 15px; }
+        .header-app h1 a { color: white; text-decoration: none; font-size: 18px; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .header-app h1 a:hover { background: rgba(255,255,255,0.1); }
+        
+        /* PANEL DE ESTADÍSTICAS RÁPIDAS */
+        .stats-panel { display: flex; gap: 20px; padding: 25px 40px 15px 40px; background: white; }
+        .stat-card { flex: 1; padding: 15px 20px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .stat-card .stat-info { display: flex; flex-direction: column; }
+        .stat-card .stat-info span { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-card .stat-info strong { font-size: 24px; color: var(--text-main); font-weight: 800; margin-top: 5px; }
+        .stat-icon { width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        
+        /* PANEL DE GRÁFICAS ANALÍTICAS */
+        .charts-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 0 40px 25px 40px; background: white; }
+        .chart-card { 
+            border: 1px solid var(--border-color); 
+            border-radius: 12px; 
+            padding: 15px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02); 
+            background: #ffffff; 
+            overflow: hidden; /* <--- Vital para que nada salga de la tarjeta */
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-title { font-size: 14px; font-weight: 700; color: var(--brand-blue); margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .chart-container { 
+            position: relative; 
+            height: 170px !important; /* <--- Altura controlada */
+            width: 100% !important;
+            flex: 1;
+        }
+
+        /* BARRA DE HERRAMIENTAS Y FILTROS */
+        .toolbar { background: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); border-top: 1px solid var(--border-color); flex-wrap: wrap; gap: 20px; position: sticky; top: 68px; z-index: 90; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .filters-group { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; flex: 1; }
+        .search-box { position: relative; flex: 1; min-width: 250px; max-width: 350px; }
+        .search-box input { width: 100%; padding: 10px 15px 10px 40px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; transition: all 0.2s; }
+        .search-box input:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(0,23,95,0.1); }
+        .search-box i { position: absolute; left: 15px; top: 12px; color: #94a3b8; }
+        .custom-select { padding: 10px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: #f8fafc; font-weight: 500; min-width: 170px; color: var(--text-main); cursor: pointer; }
+        
+        .actions-group { display: flex; gap: 12px; }
+        .btn-action { padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: all 0.2s; }
+        .btn-action:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-excel { background: #10b981; color: white; }
+        .btn-report { background: white; color: var(--brand-red); border: 1px solid var(--brand-red); }
+        
+        /* NOTA DE ADVERTENCIA */
+        .warning-note { background-color: #fffbeb; border-left: 5px solid #f59e0b; padding: 15px 25px; margin: 20px 40px; border-radius: 8px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .warning-note-icon { font-size: 24px; color: #f59e0b; }
+        .warning-note-title { color: #b45309; font-size: 14px; display: block; margin-bottom: 3px; font-weight: bold; }
+        .warning-note-text { color: #92400e; font-size: 13px; }
+
+        /* CONTENEDOR DE TABLA */
+        .table-container { padding: 0 40px 25px 40px; overflow-x: auto; height: 600px; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid var(--border-color); min-width: 1200px; }
+        th { background: #f1f5f9; padding: 12px 15px; text-align: left; font-size: 12px; color: var(--text-main); font-weight: 700; cursor: pointer; border-bottom: 2px solid var(--border-color); position: sticky; top: 0; z-index: 10; white-space: nowrap; user-select: none; }
+        th:hover { background: #e2e8f0; }
+        th i { margin-left: 5px; color: #94a3b8; font-size: 10px; }
+        td { padding: 12px 15px; border-bottom: 1px solid #f1f5f9; font-size: 12px; vertical-align: middle; }
+        
+        tr.row-critico { background-color: #fef2f2; }
+        tr.row-revision { background-color: #fffbeb; }
+        tr:hover td { filter: brightness(0.97); }
+        
+        .td-equipo { max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+        .td-zona { display: inline-block; background: #f1f5f9; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 600; color: var(--text-muted); }
+        
+        .badge-status { padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; text-transform: uppercase;}
+        .status-optimo { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .status-revision { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+        .status-critico { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        
+        .mes-activo { color: var(--brand-blue); font-weight: 900; font-size: 13px; text-align: center; }
+        .mes-inactivo { color: #cbd5e1; text-align: center; font-size: 11px; }
+
+        .row-actions { display: flex; gap: 5px; justify-content: flex-end; }
+        .btn-row { width: 28px; height: 28px; border-radius: 6px; border: 1px solid #e2e8f0; background: white; color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+        .btn-row:hover { background: #f1f5f9; color: var(--brand-blue); border-color: #cbd5e1; }
+
+        /* ====================================================
+           NOTIFICACIONES TOAST Y LOADER
+           ==================================================== */
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: white; border-left: 5px solid var(--brand-blue); padding: 15px 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; transform: translateX(120%); animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 4s; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: #111; }
+        .toast-success { border-color: #10b981; } .toast-success i { color: #10b981; font-size: 18px; }
+        .toast-error { border-color: #ef4444; } .toast-error i { color: #ef4444; font-size: 18px; }
+        @keyframes slideIn { to { transform: translateX(0); } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateX(120%); } }
+
+        .loader-container { padding: 80px; text-align: center; color: var(--brand-blue); }
+        .spinner { border: 4px solid #e2e8f0; border-top: 4px solid var(--brand-blue); border-radius: 50%; width: 45px; height: 45px; animation: spin 1s linear infinite; margin: 0 auto 15px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* ====================================================
+           PANEL LATERAL DE EXPEDIENTE (SLIDE-OVER)
+           ==================================================== */
+        .slide-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 23, 95, 0.4); z-index: 9997; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(3px); }
+        .slide-overlay.active { opacity: 1; visibility: visible; }
+
+        .slide-panel { position: fixed; top: 0; right: -450px; width: 450px; max-width: 100%; height: 100vh; background: white; z-index: 9998; box-shadow: -5px 0 30px rgba(0,0,0,0.1); transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+        .slide-panel.active { right: 0; }
+
+        .panel-header { padding: 25px 30px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: var(--bg-light); }
+        .panel-header h3 { margin: 0; color: var(--brand-blue); font-size: 16px; display: flex; align-items: center; gap: 10px; }
+        .btn-close-panel { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+        .btn-close-panel:hover { color: var(--brand-red); }
+
+        .panel-content { padding: 30px; overflow-y: auto; flex: 1; }
+        .timeline { border-left: 2px solid var(--border-color); margin-left: 10px; padding-left: 20px; margin-top: 20px; }
+        .timeline-item { position: relative; margin-bottom: 25px; }
+        .timeline-item::before { content: ''; position: absolute; left: -27px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--brand-blue); border: 2px solid white; }
+        .timeline-item.fallo::before { background: var(--brand-red); }
+        .timeline-date { font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px; }
+        .timeline-desc { font-size: 13px; color: var(--text-main); margin: 0; }
+
+        /* ====================================================
+           RESPONSIVIDAD Y MODO IMPRESIÓN (PDF)
+           ==================================================== */
+        @media (max-width: 1200px) {
+            .charts-panel { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 992px) {
+            .stats-panel { flex-wrap: wrap; }
+            .stat-card { min-width: calc(50% - 30px); }
+            .charts-panel { grid-template-columns: 1fr; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .filters-group { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: 100%; }
+        }
+        @media print {
+            body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; background: white !important; }
+            .header-app { position: relative; background: white !important; color: var(--brand-blue) !important; box-shadow: none; border-bottom: 2px solid var(--brand-blue); padding: 10px 0; }
+            .header-app h1 { color: var(--brand-blue) !important; font-size: 16px; }
+            .header-app h1 a { display: none; } 
+            .header-app span { color: #111 !important; }
+            .toolbar, .row-actions, #toast-container, .slide-panel, .slide-overlay, .warning-note { display: none !important; }
+            .stats-panel { padding: 10px 0; gap: 10px; }
+            .stat-card { padding: 10px; box-shadow: none; border: 1px solid #ccc; }
+            
+            /* AQUÍ ESTÁ LA MAGIA DEL ESPACIADO PARA LAS GRÁFICAS */
+            .charts-panel { 
+                padding: 10px 0 20px 0 !important; 
+                margin-bottom: 40px !important; /* <--- Esto empuja lo de abajo */
+                gap: 15px !important; 
+                grid-template-columns: repeat(2, 1fr) !important; 
+                display: grid !important; 
+            }
+            .chart-card { padding: 12px !important; }
+            .chart-container { height: 160px !important; } /* <--- Más alto para que no se corten los textos */
+            
+            .chart-container canvas {
+                max-height: 170px !important;
+            }
+
+            /* REGLA PARA LA LEYENDA QUE FALTABA EN TU CÓDIGO */
+            .legend-container {
+                margin-top: 30px !important;
+                margin-bottom: 20px !important;
+                padding: 15px 0 !important;
+                border-top: 2px dashed #cbd5e1 !important;
+                page-break-before: auto !important;
+            }
+
+            .table-container { padding: 0; height: auto !important; overflow: visible !important; margin-top: 25px !important; } /* <--- Margen extra antes de la tabla */
+            
+            table { box-shadow: none; border: 1px solid #ccc; min-width: 100% !important; width: 100% !important; }
+            th { position: static !important; background: #f1f5f9 !important; color: #000 !important; font-size: 10px !important; padding: 8px !important; }
+            td { font-size: 10px !important; padding: 6px 8px !important; }
+            tr.row-critico td { background-color: #fef2f2 !important; }
+            tr.row-revision td { background-color: #fffbeb !important; }
+            
+            /* COLORES DE SIMBOLOGÍA */
+            .badge-srv { border: 1px solid #ccc !important; box-shadow: none !important; }
+            .srv-p { background-color: #3b82f6 !important; color: white !important; }
+            .srv-c { background-color: #ef4444 !important; color: white !important; }
+            .srv-cm { background-color: #991b1b !important; color: white !important; }
+            .srv-d { background-color: #8b5cf6 !important; color: white !important; }
+            .srv-dm { background-color: #5b21b6 !important; color: white !important; }
+            .srv-cdm { background-color: #be185d !important; color: white !important; }
+            .srv-i { background-color: #10b981 !important; color: white !important; }
+            .srv-rd { background-color: #ea580c !important; color: white !important; }
+            .srv-g  { background-color: #059669 !important; color: white !important; }
+            .brand-tag { border: 1px solid #ccc !important; }
+        }
+
+        /* ====================================================
+           MODALES (TICKETS Y CÓDIGO QR)
+           ==================================================== */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 23, 95, 0.6); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(4px); }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content { background: white; width: 500px; max-width: 90%; border-radius: 16px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); transform: translateY(20px); transition: transform 0.3s ease; overflow: hidden; }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-header { background: #f8fafc; padding: 20px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { margin: 0; font-size: 16px; color: var(--brand-blue); display: flex; align-items: center; gap: 10px; }
+        .btn-close-modal { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+        .btn-close-modal:hover { color: var(--brand-red); }
+        .modal-body { padding: 25px; }
+        .modal-footer { padding: 15px 25px; background: #f8fafc; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px; }
+
+        /* Estilos del Formulario de Ticket */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 10px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; box-sizing: border-box; outline: none; transition: border 0.2s; }
+        .form-control:focus { border-color: var(--brand-blue); }
+        
+        /* Estilos de la Tarjeta QR */
+        .qr-card-container { display: flex; gap: 20px; align-items: center; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px dashed #cbd5e1; }
+        .qr-img { width: 120px; height: 120px; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .qr-info span { display: block; font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .qr-info strong { display: block; font-size: 14px; color: var(--brand-blue); margin-bottom: 12px; }
+
+        /* Resaltar Columna del Mes Actual (Noviembre es la columna 8) */
+        th:nth-child(17), td:nth-child(17) { background-color: #f0f9ff !important; border-left: 2px solid #bae6fd; border-right: 2px solid #bae6fd; }
+        th:nth-child(17) { color: #0284c7 !important; }
+
+        /* ====================================================
+           SIMBOLOGÍA DE SERVICIOS Y MARCAS
+           ==================================================== */
+        .legend-container { display: flex; flex-wrap: wrap; gap: 15px; padding: 12px 40px; background: white; border-bottom: 1px solid var(--border-color); font-size: 11px; font-weight: 600; color: var(--text-muted); align-items: center; }
+        .badge-srv { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 4px; font-size: 10px; font-weight: 800; color: white; cursor: help; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        
+        .srv-p { background: #3b82f6; }   /* Preventivo (Azul) */
+        .srv-c { background: #ef4444; }   /* Correctivo (Rojo Claro) */
+        .srv-cm { background: #991b1b; }  /* Correctivo Mayor (Rojo Oscuro) */
+        .srv-d { background: #8b5cf6; }   /* Descalcificante (Morado Claro) */
+        .srv-dm { background: #5b21b6; }  /* Descalcificante Mayor (Morado Oscuro) */
+        .srv-cdm { background: #be185d; font-size: 9px; } /* Correctivo Descalcif. Mayor (Magenta) */
+        .srv-i { background: #10b981; }   /* Instalación (Verde) */
+        .srv-g { background: #059669; } /* Garantía (Verde Esmeralda) */
+        .srv-rd { background: #ea580c; }  /* Revisión y Diagnóstico (Naranja) */
+
+        td.td-srv {
+            text-align: center;
+            padding: 22px 6px 8px 6px !important; /* Da aire entre los íconos y los badges */
+            position: relative;
+        }
+
+        .srv-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+            max-width: 74px; /* Permite 2 badges por fila (cuadrícula 2x2) */
+            margin: 0 auto;
+        }
+
+        .cell-corner-icons {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+        .cell-corner-icon {
+            font-size: 13px;
+            line-height: 1;
+            cursor: help;
+        }
+        .icon-apagada { color: #ef4444; }
+        .icon-refaccion { color: #0284c7; }
+        .icon-espera { color: #d97706; }
+
+        /* Etiquetas de Marcas Premium */
+        .brand-tag { font-size: 9px; padding: 2px 6px; background: #f1f5f9; color: #475569; border-radius: 4px; font-weight: 800; text-transform: uppercase; margin-top: 4px; display: inline-block; letter-spacing: 0.5px; }
+        .brand-rational { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        .brand-middleby { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .brand-zumex { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+        .brand-bunn { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+
+        /* ====================================================
+           ASISTENTE DE BIENVENIDA (FILTRO INICIAL)
+           ==================================================== */
+        .welcome-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 23, 95, 0.85); backdrop-filter: blur(8px);
+            z-index: 10000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; box-sizing: border-box;
+        }
+        .welcome-overlay.active { opacity: 1; visibility: visible; }
+
+        .welcome-card {
+            background: white; width: 100%; max-width: 720px; border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.35); overflow: hidden;
+            transform: scale(0.95); transition: transform 0.3s ease;
+        }
+        .welcome-overlay.active .welcome-card { transform: scale(1); }
+
+        .welcome-header { background: var(--brand-blue); color: white; padding: 25px 30px; text-align: center; }
+        .welcome-header h2 { margin: 0 0 8px 0; font-size: 22px; font-weight: 800; }
+        .welcome-header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+
+        .welcome-body { padding: 30px; }
+        .welcome-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+
+        .welcome-opt {
+            background: #f8fafc; border: 2px solid var(--border-color); border-radius: 12px;
+            padding: 18px; cursor: pointer; display: flex; align-items: center; gap: 15px;
+            transition: all 0.2s; text-align: left;
+        }
+        .welcome-opt:hover { border-color: var(--brand-blue); background: #eff6ff; transform: translateY(-2px); }
+        .welcome-opt.selected { border-color: var(--brand-blue); background: #eff6ff; box-shadow: 0 0 0 3px rgba(0,23,95,0.1); }
+        .welcome-opt i { font-size: 22px; color: var(--brand-blue); width: 30px; text-align: center; }
+        .welcome-opt strong { display: block; font-size: 14px; color: var(--text-main); margin-bottom: 2px; }
+        .welcome-opt span { font-size: 11px; color: var(--text-muted); }
+
+        /* Subpanel dinámico donde aparece el input o select */
+        .welcome-subpanel {
+            display: none; margin-top: 20px; padding: 20px; background: #f1f5f9;
+            border-radius: 12px; border: 1px solid #cbd5e1; animation: fadeIn 0.3s ease;
+        }
+        .welcome-subpanel.active { display: block; }
+        .welcome-subpanel label { display: block; font-size: 13px; font-weight: 700; color: var(--brand-blue); margin-bottom: 10px; }
+        
+        .btn-welcome-go {
+            width: 100%; margin-top: 15px; padding: 14px; background: var(--brand-blue); color: white;
+            border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: background 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .btn-welcome-go:hover { background: #000e3d; }
+
+        @media print { .welcome-overlay { display: none !important; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header-app">
+        <h1>
+            <a href="cliente-dashboard.html" title="Volver al Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+            Calendario de Poliza Anual Activa
+        </h1>
+        <div style="font-size: 13px; font-weight: 600;">
+            <span><i class="fa-regular fa-clock"></i> Cierre de Mes: Noviembre 2026</span>
+        </div>
+    </header>
+
+    <!-- PANEL DE ESTADÍSTICAS RÁPIDAS -->
+    <div class="stats-panel">
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Total de Equipos</span>
+                <strong id="stat-total">0</strong>
+            </div>
+            <div class="stat-icon" style="background: #eff6ff; color: #3b82f6;"><i class="fa-solid fa-server"></i></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Operación Óptima (SLA)</span>
+                <strong id="stat-optimo" style="color: #10b981;">0</strong>
+            </div>
+            <div class="stat-icon" style="background: #dcfce7; color: #10b981;"><i class="fa-solid fa-check-double"></i></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Mantenimiento Correctivo</span>
+                <strong id="stat-atencion" style="color: #f59e0b;">0</strong>
+            </div>
+            <div class="stat-icon" style="background: #fef3c7; color: #f59e0b;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        </div>
+        <div class="stat-card" style="border-color: #fecaca; background: #fff5f5;">
+            <div class="stat-info">
+                <span style="color: #ef4444;">Equipos Inactivos</span>
+                <strong id="stat-critico" style="color: #ef4444;">0</strong>
+            </div>
+            <div class="stat-icon" style="background: #fee2e2; color: #ef4444;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        </div>
+    </div>
+
+    <!-- PANEL DE GRÁFICAS ANALÍTICAS -->
+    <div class="charts-panel">
+        <div class="chart-card">
+            <h3 class="chart-title"><i class="fa-solid fa-chart-pie"></i> % Estado de la Infraestructura <span id="porcentajeOptimo" style="color: #10b981; font-size: 16px;">0%</span></h3>
+            <div class="chart-container"><canvas id="graficaProporcion"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3 class="chart-title"><i class="fa-solid fa-chart-column"></i> Salud Operativa por Zonas <i class="fa-solid fa-map-location-dot" style="color: #94a3b8;"></i></h3>
+            <div class="chart-container"><canvas id="graficaZonas"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3 class="chart-title"><i class="fa-solid fa-arrow-trend-up"></i> Equipos Optimos vs Mes Pasado <i class="fa-solid fa-clock-rotate-left" style="color: #94a3b8;"></i></h3>
+            <div class="chart-container"><canvas id="graficaTendencia"></canvas></div>
+        </div>
+        <!-- Gráfica 4 (NUEVA): Por Categoría de Equipo -->
+        <div class="chart-card">
+            <h3 class="chart-title"><i class="fa-solid fa-list-check"></i> Estado por Categoría de Equipo <i class="fa-solid fa-filter" style="color: #94a3b8;"></i></h3>
+            <div class="chart-container"><canvas id="graficaCategorias"></canvas></div>
+        </div>
+    </div>
+
+    <!-- NOTA DE ADVERTENCIA LEGAL / GARANTÍA -->
+    <div class="warning-note">
+        <div class="warning-note-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+            <span class="warning-note-title">Aviso de Garantía y Seguimiento Operativo</span>
+            <span class="warning-note-text">Si los equipos son manipulados, desarmados o intervenidos por personal ajeno a Grupo COSIAM, <strong>no aplicara garantia en el equipo manipulado, en mano de obra ni refacciones.</strong></span>
+        </div>
+    </div>
+
+    <!-- BARRA DE HERRAMIENTAS Y FILTROS -->
+    <div class="toolbar">
+        <div class="filters-group">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Búsqueda por modelo, marca o ID..." onkeyup="aplicarFiltros()">
+            </div>
+            
+            <!-- FILTRO POR TIPO DE SERVICIO AMPLIADO -->
+            <select id="tipoServicioFilter" class="custom-select" onchange="aplicarFiltros()">
+                <option value="todos">Todos los Servicios</option>
+                <option value="P">Preventivos (P)</option>
+                <option value="C">Correctivos (C / CM)</option>
+                <option value="D">Descalcificaciones (D / DM / CDM)</option>
+                <option value="I">Instalaciones (I)</option>
+                <option value="RD">Revisión y Diagnóstico (RD)</option>
+                <option value="G">Garantía (G)</option>
+            </select>
+
+            <select id="zonaFilter" class="custom-select" onchange="aplicarFiltros()">
+                <option value="todos">Toda la Planta (Toyota)</option>
+                <option value="central">Comedor Central</option>
+                <option value="prensas">Comedor Prensas</option>
+                <option value="ensamble">Comedor Ensamble</option>
+            </select>
+            <select id="estadoFilter" class="custom-select" onchange="aplicarFiltros()">
+                <option value="todos">Cualquier Estado</option>
+                <option value="optimo">Operación Óptima (SLA)</option>
+                <option value="revision">Mantenimiento Correctivo</option>
+                <option value="critico">Equipos Inactivos</option>
+            </select>
+        </div>
+        <div class="actions-group">
+            <!-- AQUÍ VA EL NUEVO BOTÓN -->
+            <button class="btn-action" style="background: #f1f5f9; color: #00175F; border: 1px solid #cbd5e1;" onclick="document.getElementById('modalBienvenida').classList.add('active')">
+                <i class="fa-solid fa-sliders"></i> Cambiar Vista
+            </button>
+
+            <button class="btn-action" style="background: #00175F; color: white;" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button>
+            <button class="btn-action btn-excel" onclick="descargarExcel()"><i class="fa-solid fa-file-csv"></i> Excel</button>
+        </div>
+    </div>
+
+    <!-- LEYENDA VISUAL DE SERVICIOS -->
+    <div class="legend-container">
+        <span><i class="fa-solid fa-tags"></i> <strong>Simbología:</strong></span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-p">P</div> Preventivo</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-c">C</div> Correctivo</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-cm">CM</div> Correc. Mayor</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-d">D</div> Descalcificante</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-dm">DM</div> Descalc. Mayor</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-cdm">CDM</div> Corr. Descalc. Mayor</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-i">I</div> Instalación</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-rd">RD</div> Revisión y Diagnóstico</span>
+        <span style="display:flex; align-items:center; gap:4px;"><div class="badge-srv srv-g">G</div> Garantía</span>
+        <span style="border-left: 1px solid #cbd5e1; padding-left: 12px; display:flex; align-items:center; gap:5px;">
+            <i class="fa-solid fa-power-off icon-apagada"></i> Equipo apagado
+        </span>
+        <span style="display:flex; align-items:center; gap:5px;">
+            <i class="fa-solid fa-gear icon-refaccion"></i> Refacciones pendientes
+        </span>
+    </div>
+
+    <!-- TABLA DE DATOS -->
+    <div class="table-container">
+        <table id="mainTable">
+            <thead>
+                <tr>
+                    <th onclick="ordenarTabla('id')">ID <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('equipo')">Descripción del Activo <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('tipo')">Categoría <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('ubicacion')">Ubicación <i class="fa-solid fa-sort"></i></th>
+                    <th onclick="ordenarTabla('estado')">Estado Operativo <i class="fa-solid fa-sort"></i></th>
+                    <th>Ene 26</th><th>Feb 26</th><th>Mar 26</th><th>Abr 26</th><th>May 26</th><th>Jun 26</th><th>Jul 26</th><th>Ago 26</th><th>Sep 26</th><th>Oct 26</th><th>Nov 26</th><th>Dic 26</th><th>Ene 27</th><th>Feb 27</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-body">
+                <!-- Se llena dinámicamente -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CONTENEDOR PARA NOTIFICACIONES TOAST -->
+    <div id="toast-container"></div>
+
+    <!-- PANEL LATERAL DE EXPEDIENTE -->
+    <div class="slide-overlay" id="panelOverlay" onclick="cerrarPanel()"></div>
+    <!-- PANEL LATERAL DE EXPEDIENTE -->
+    <div class="slide-overlay" id="panelOverlay" onclick="cerrarPanel()"></div>
+    <div class="slide-panel" id="panelExpediente">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-file-signature text-blue"></i> Expediente de Activo</h3>
+            <button class="btn-close-panel" onclick="cerrarPanel()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="panel-content">
+            <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                <span style="font-size: 11px; color: #64748b; font-weight: bold; text-transform: uppercase;">ID y Equipo</span>
+                <strong id="panel-nombre" style="display: block; font-size: 14px; color: #00175F; margin-top: 5px;">Cargando...</strong>
+            </div>
+            
+            <h4 style="font-size: 14px; color: #333; margin-bottom: 15px;">
+                <i class="fa-solid fa-clock-rotate-left"></i> Historial de Visitas (12 Meses)
+            </h4>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-date">NOVIEMBRE 2026</span>
+                    <p class="timeline-desc">Mantenimiento preventivo mensual completado. Revisión de parámetros operativos y limpieza general. Técnico: Germán E.</p>
+                </div>
+                <div class="timeline-item fallo">
+                    <span class="timeline-date">SEPTIEMBRE 2026</span>
+                    <p class="timeline-desc"><strong>Ticket Correctivo:</strong> Detección de falla. Cambio de termostato y empaques autorizado (FTF).</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">AGOSTO 2026</span>
+                    <p class="timeline-desc">Auditoría inicial y levantamiento de inventario. Alta en plataforma.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">JULIO 2026</span>
+                    <p class="timeline-desc">Limpieza profunda de componentes internos y validación de parámetros eléctricos. Técnico: Roberto S.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">JUNIO 2026</span>
+                    <p class="timeline-desc">Descalcificación programada y revisión de líneas de suministro. Sin anomalías. Técnico: Luis F.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">MAYO 2026</span>
+                    <p class="timeline-desc">Mantenimiento preventivo general. Ajuste de sensores de temperatura y pruebas de operación.</p>
+                </div>
+                <div class="timeline-item fallo">
+                    <span class="timeline-date">ABRIL 2026</span>
+                    <p class="timeline-desc"><strong>Ticket Correctivo:</strong> Ajuste de válvula de presión por variación térmica. Equipo restablecido.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">MARZO 2026</span>
+                    <p class="timeline-desc">Revisión trimestral de seguridad, calibración de controles y limpieza de filtros. Técnico: Germán E.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">FEBRERO 2026</span>
+                    <p class="timeline-desc">Mantenimiento preventivo mensual completado. Verificación de sellos y empaques.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">ENERO 2026</span>
+                    <p class="timeline-desc">Arranque anual de póliza. Diagnóstico general de arranque y limpieza de tarjetas electrónicas.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">DICIEMBRE 2025</span>
+                    <p class="timeline-desc">Descalcificación mayor de cierre de año y revisión de sistema de drenaje. Técnico: Roberto S.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">NOVIEMBRE 2025</span>
+                    <p class="timeline-desc">Mantenimiento preventivo mensual y actualización de bitácora operativa en planta.</p>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 30px;">
+                <button class="btn-action" style="width: 100%; justify-content: center; background: #f59e0b; color: white;" onclick="window.location.href='reportes-servicio.html'">
+                    <i class="fa-solid fa-file-invoice"></i> Historial de Ventas / Reporte de Servicio
+                </button>
+                <button class="btn-action" style="width: 100%; justify-content: center; background: #00175F; color: white;" onclick="mostrarToast('Descargando Reportes (RS) en PDF...', 'success')">
+                    <i class="fa-solid fa-download"></i> Descargar Reportes (RS)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASISTENTE DE CONSULTA INICIAL -->
+    <div class="welcome-overlay active" id="modalBienvenida">
+        <div class="welcome-card">
+            <div class="welcome-header">
+                <h2><i class="fa-solid fa-sliders"></i> ¿Qué información desea consultar hoy?</h2>
+                <p>Seleccione una vista rápida para filtrar la matriz y las gráficas automáticamente.</p>
+            </div>
+            <div class="welcome-body">
+                <div class="welcome-grid">
+                    <!-- 1. Toda la info -->
+                    <div class="welcome-opt" onclick="entrarTodo()">
+                        <i class="fa-solid fa-table-list" style="color: #10b981;"></i>
+                        <div>
+                            <strong>Toda la información</strong>
+                            <span>Ver los 215 equipos y gráficas completas</span>
+                        </div>
+                    </div>
+                    <!-- 2. Máquina específica -->
+                    <div class="welcome-opt" onclick="seleccionarOpcion('maquina', this)">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <div>
+                            <strong>Buscar una máquina</strong>
+                            <span>Por nombre, marca, modelo o serie</span>
+                        </div>
+                    </div>
+                    <!-- 3. Categoría -->
+                    <div class="welcome-opt" onclick="seleccionarOpcion('categoria', this)">
+                        <i class="fa-solid fa-layer-group" style="color: #8b5cf6;"></i>
+                        <div>
+                            <strong>Categoría en específico</strong>
+                            <span>Hornos, cocción, refrigeración, etc.</span>
+                        </div>
+                    </div>
+                    <!-- 4. Ubicación -->
+                    <div class="welcome-opt" onclick="seleccionarOpcion('ubicacion', this)">
+                        <i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i>
+                        <div>
+                            <strong>Ubicación específica</strong>
+                            <span>Comedor Central, Prensas o Ensamble</span>
+                        </div>
+                    </div>
+                    <!-- 5. Estado Operativo -->
+                    <div class="welcome-opt" onclick="seleccionarOpcion('estado', this)">
+                        <i class="fa-solid fa-heart-pulse" style="color: #ef4444;"></i>
+                        <div>
+                            <strong>Estado operativo</strong>
+                            <span>Óptimos, con mantenimiento correctivo o equipo inactivo</span>
+                        </div>
+                    </div>
+                    <!-- 6. Mantenimiento -->
+                    <div class="welcome-opt" onclick="seleccionarOpcion('mantenimiento', this)">
+                        <i class="fa-solid fa-wrench" style="color: #3b82f6;"></i>
+                        <div>
+                            <strong>Tipo de mantenimiento</strong>
+                            <span>Preventivo, correctivo, descalcificante...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBPANEL DINÁMICO -->
+                <div class="welcome-subpanel" id="welcomeSubpanel">
+                    <label id="subpanelLabel">Seleccione una opción:</label>
+                    <div id="subpanelInputContainer"></div>
+                    <button class="btn-welcome-go" onclick="aplicarDesdeAsistente()">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Mostrar Resultados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        let todosLosEquipos = [];
+        let direccionOrden = 1;
+        let categoriaFiltroGlobal = 'todos';
+        let opcionAsistenteActiva = '';
+        
+        // ¡ESTO ES LO QUE FALTABA! Las variables para Chart.js
+        let chartProporcion = null;
+        let chartZonas = null;
+        let chartTendencia = null;
+        let chartCategorias = null; // NUEVA VARIABLE
+
+        function mostrarToast(mensaje, tipo = 'success') {
+            const contenedor = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${tipo}`;
+            let icon = tipo === 'success' ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-triangle-exclamation"></i>';
+            toast.innerHTML = `${icon} <span>${mensaje}</span>`;
+            contenedor.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 4300);
+        }
+
+        function abrirPanel(nombreEquipo) {
+            document.getElementById('panel-nombre').innerText = nombreEquipo;
+            const eq = todosLosEquipos.find(e => e.equipo.replace(/'/g, "") === nombreEquipo);
+            const timeline = document.querySelector('#panelExpediente .timeline');
+            if (eq && eq.historial && timeline) {
+                timeline.innerHTML = eq.historial.map(h => `
+                    <div class="timeline-item ${h.fallo ? 'fallo' : ''}">
+                        <span class="timeline-date">${h.fecha}</span>
+                        <p class="timeline-desc">${h.desc}</p>
+                        ${h.pdf ? `
+                            <a href="${h.pdf}" download target="_blank" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 12px; background: #eff6ff; color: #00175F; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 11px; font-weight: 700; text-decoration: none;">
+                                <i class="fa-solid fa-file-pdf" style="color: #E60000;"></i> Descargar RS (PDF)
+                            </a>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+            document.getElementById('panelOverlay').classList.add('active');
+            document.getElementById('panelExpediente').classList.add('active');
+        }
+
+        function cerrarPanel() {
+            document.getElementById('panelOverlay').classList.remove('active');
+            document.getElementById('panelExpediente').classList.remove('active');
+        }
+
+        const datosCalendarioComedores = {
+            'ensamble': [
+                {
+                    id: 1,
+                    equipo: "RATIONAL iVario Pro XL, Serie: E31PK22028061511",
+                    ubicacion: "ENSAMBLE",
+                    estado: "critico",
+                    //            Ene26                Feb26                Mar26                Abr26  May26  Jun26  Jul26  Ago26        Sep26                Oct26  Nov26  Dic26  Ene27  Feb27
+                    mesesSrv:    ["RD",  "C",   "C,C",    "",  "C",  "",  "",  "P", "RD,C", "", "", "P", "P", "P"],
+                    mesesIconos: ["apagada,refaccion", "apagada,refaccion", "apagada,refaccion", "",    "",    "",    "",    "refaccion", "apagada,refaccion", "",    "",    "",    "",    ""],
+                    historial: [
+                        {
+                            fecha: "15/09/2026 — Tarea #5078464 (Tec8 COSIAM)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1411 150926 (1).pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Se instala cubierta para la instalación de la presión. Equipo apagado y fuera de servicio por refacciones pendientes de VoBo del cliente."
+                        },
+                        {
+                            fecha: "08/09/2026 — Tarea #5050328 (Julian Moreno Aviña)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1511 080926 (1).pdf",
+                            desc: "<strong>Revisión y Diagnóstico:</strong> Fusible del transformador toroidal dañado por fuga de vapor y mala intervención. Más de 10 errores en pantalla (termopares y resistencias). Queda fuera de servicio."
+                        },
+                        {
+                            fecha: "29/08/2026 — Tarea #4975424 (Tec8 COSIAM)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1511 290826 (1).pdf",
+                            desc: "<strong>Mantenimiento Preventivo:</strong> Limpieza de filtros, rejilla y comprobación de funciones. Chasis, aislamiento y rejilla de vapor dañados; queda operando incorrectamente y requiere refacciones."
+                        },
+                        {
+                            fecha: "09/05/2026 — Tarea #4298560 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1511 090526.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Sustitución de 5 kits de adaptación de calentado y tornillería. Equipo entregado sin errores y operando adecuadamente."
+                        },
+                        {
+                            fecha: "11/03/2026 — Tarea #3975525 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1511 110326.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de 3 termopares y 1 relevador de estado sólido. Se detectan 5 resistencias dañadas y falta de tornillería; equipo queda sin operar."
+                        },
+                        {
+                            fecha: "04/03/2026 — Tarea #3935409 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1511 040326.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Sustitución de 1 relevador. Equipo con candado (no se pudo encender); faltan 3 termopares y 1 relevador para operar."
+                        },
+                        {
+                            fecha: "06/02/2026 — Tarea #3792521 (Julian Moreno Aviña)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT 1511 060226.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Recableado; se detectan 3 térmicos dañados por cotizar y siguen pendientes 2 relevadores de estado sólido por VoBo. Equipo fuera de servicio."
+                        },
+                        {
+                            fecha: "20/01/2026 — Tarea #3684018 (Julian Moreno Aviña)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1511 200126.pdf",
+                            desc: "<strong>Revisión y Diagnóstico:</strong> 3 resistencias directas y 2 relevadores de estado sólido pendientes por llegar; requiere regestión de cableado y terminales. Equipo fuera de servicio."
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    equipo: "RATIONAL iVario Pro XL, Serie: E31PK22028061510",
+                    ubicacion: "ENSAMBLE",
+                    estado: "critico",
+                    //            Ene26  Feb26                Mar26        Abr26  May26        Jun26  Jul26  Ago26  Sep26                Oct26  Nov26  Dic26  Ene27  Feb27
+                    mesesSrv:    ["RD",  "C",   "C,C,RD", "C", "RD", "C", "C", "P", "RD",   "", "", "P", "P", "P"],
+                    mesesIconos: ["",    "apagada,refaccion", "refaccion", "",    "refaccion", "",    "",    "",    "apagada,refaccion", "",    "",    "",    "",    ""],
+                    historial: [
+                        {
+                            fecha: "08/09/2026 — Tarea #5034974 (Julian Moreno Aviña)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RSTOYOTA GUANAJUATO RAT NS 1510 080926 (1).pdf",
+                            desc: "<strong>Revisión y Diagnóstico:</strong> Apagado tras variaciones de voltaje; tarjeta I/O desconectada. Se detectan 4 de 5 relevadores de estado sólido dañados y arnés de control. Queda fuera de servicio (no calienta)."
+                        },
+                        {
+                            fecha: "29/08/2026 — Tarea #4975419 (Tec8 COSIAM)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1510 290826 (1).pdf",
+                            desc: "<strong>Mantenimiento Preventivo:</strong> Revisión de componentes, calentamiento, motor y agua; lavado de filtros y rejillas de aire. Equipo operando correctamente en todas sus funciones."
+                        },
+                        {
+                            fecha: "09/07/2026 — Tarea #4622215 (Germán Enciso Solano)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1510 090726.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Sustitución de manguera de silicona conductora con sus seguros y pruebas de funcionamiento. Equipo operando correctamente."
+                        },
+                        {
+                            fecha: "01/06/2026 — Tarea #4432394 (Germán Enciso Solano)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO 010626.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de módulo de presión y sensor de presión P1. Se elimina error en pantalla; equipo operando correctamente en todos sus modos."
+                        },
+                        {
+                            fecha: "09/05/2026 — Tarea #4298620 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1510 090526.pdf",
+                            desc: "<strong>Revisión y Diagnóstico:</strong> Presostatos intervenidos por personal ajeno a COSIAM y manguera de vapor dañada. Se libera la cuba para operar sin modo a presión; requiere sustitución de refacciones."
+                        },
+                        {
+                            fecha: "20/04/2026 — Tarea #4196723 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1510 200426.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de Placa PCB de réle/E/S, 3 kits de adaptación de calentado y cubierta de presión. Equipo sin errores (flanco golpeado al mover cuba)."
+                        },
+                        {
+                            fecha: "13/03/2026 — Tarea #3994592 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1510 130326 .pdf",
+                            desc: "<strong>Revisión y Diagnóstico:</strong> Equipo alarmado con entrada de voltaje superior a 440V (472V). Tras pruebas por sectores se confirma tarjeta I/O dañada; requiere sustitución."
+                        },
+                        {
+                            fecha: "05/03/2026 — Tarea #3947328 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1510 050326.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Cambio de flanco antes de cuba con aislamiento. Alarmas desactivadas; equipo verificado y entregado al chef operando."
+                        },
+                        {
+                            fecha: "04/03/2026 — Tarea #3935372 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 1510 040326.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Sustitución de 20 termopares de resistencia y conexión a tarjeta I/O. Equipo autocomprobado y operando sin errores en display."
+                        },
+                        {
+                            fecha: "06/02/2026 — Tarea #3792517 (Julian Moreno Aviña)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT 1510 060226.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Recableado; se detectan 20 térmicos de resistencias dañados (marcan 615°C) por cotizar. Equipo queda fuera de servicio."
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    equipo: "RATIONAL iCombi Pro 201E, Serie: E21SJ22032955677",
+                    ubicacion: "ENSAMBLE",
+                    estado: "revision",
+                    //            Ene26  Feb26  Mar26                Abr26  May26  Jun26  Jul26  Ago26        Sep26        Oct26  Nov26  Dic26  Ene27  Feb27
+                    mesesSrv:    ["",    "",    "D,C",               "C",   "",    "",    "",    "D",         "C",         "",    "",    "D",   "P",   "P"],
+                    mesesIconos: ["",    "",    "apagada,refaccion", "",    "",    "",    "",    "refaccion", "refaccion", "",    "",    "",    "",    ""],
+                    historial: [
+                        {
+                            fecha: "15/09/2026 — Tarea #5078433 (Tec8 COSIAM)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5677 150926 (1).pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Se instala burlete de puerta nuevo. Equipo operando; queda pendiente reemplazar junta de carro dañada y dar seguimiento a sonda núcleo."
+                        },
+                        {
+                            fecha: "29/08/2026 — Tarea #4975383 (tec9 COSIAM Qro.)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5677 290826 (1).pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Limpieza de filtro de aire, charola de goteo y cajón Care; descalcificación aplicada. Se detecta sarro por agua y burlete quemado. Operando correctamente."
+                        },
+                        {
+                            fecha: "20/04/2026 — Tarea #4196640 (Julian Moreno Aviña)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5677 200426.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Cambio de empaque de puerta, sonda núcleo, filtro de aire, rueda para carro, kit de instalación y cables bus. Equipo operando correctamente (revisar tierra física y tubería de 1\")."
+                        },
+                        {
+                            fecha: "11/03/2026 — Tarea #3975605 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5677 110326.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Cambio de motor ventilador y sello mecánico. Conectores de bus de datos dañados (no reconoce motor); queda sin operar por falta de 3 cables bus y burlete de puerta."
+                        },
+                        {
+                            fecha: "04/03/2026 — Tarea #3935486 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5677 040326.pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Equipo descalcificado, pero queda sin operar por motor descompuesto, burlete de puerta roto, empaque de carro y kit de instalación dañados."
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    equipo: "RATIONAL iCombi Pro 201E, Serie: E21SJ22032955678",
+                    ubicacion: "ENSAMBLE",
+                    estado: "revision",
+                    //            Ene26  Feb26  Mar26        Abr26        May26  Jun26  Jul26  Ago26        Sep26        Oct26  Nov26  Dic26  Ene27  Feb27
+                    mesesSrv:    ["",    "",    "D",         "C",         "C",   "",    "",    "P",         "C",         "",    "",    "D",   "P",   "P"],
+                    mesesIconos: ["",    "",    "refaccion", "refaccion", "",    "",    "",    "refaccion", "refaccion", "",    "",    "",    "",    ""],
+                    historial: [
+                        {
+                            fecha: "15/09/2026 — Tarea #5078441 (Tec8 COSIAM)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5678 150926 (1).pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Se instalan burlete de puerta y ducha de mano nuevos. Equipo operando; queda pendiente reemplazar junta de puerta de carro y tapa de válvula de control de clima."
+                        },
+                        {
+                            fecha: "29/08/2026 — Tarea #4975388 (tec9 COSIAM Qro.)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5678  200826 (1).pdf",
+                            desc: "<strong>Mantenimiento Preventivo y Descalcificante:</strong> Limpieza de filtro de aire y descalcificación aplicada. Se detecta ducha de mano dañada, junta de carro dañada y muestras de calcio."
+                        },
+                        {
+                            fecha: "09/05/2026 — Tarea #4298517 (Julian Moreno Aviña)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5678 090526.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de sonda núcleo nueva (y kit de instalación en 5677). Equipo operando correctamente en todos sus modos de cocción y limpieza."
+                        },
+                        {
+                            fecha: "20/04/2026 — Tarea #4196716 (Julian Moreno Aviña)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5678 200426.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Se instala empaque de puerta nuevo. Equipo operando en todos sus modos; queda pendiente la llegada e instalación de la sonda núcleo."
+                        },
+                        {
+                            fecha: "04/03/2026 — Tarea #3935504 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5678 040326.pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Verificación de bombas, agua y calentamiento; descalcificación aplicada. Queda operando incorrectamente por empaque de puerta y empaque de carro dañados."
+                        }
+                    ]
+                }
+            ],
+            'central': [
+                {
+                    id: 5,
+                    equipo: "RATIONAL SCCWE102G, Serie: G12SI19052747483",
+                    ubicacion: "COMEDOR CENTRAL",
+                    estado: "revision",
+                    //            Ene26  Feb26  Mar26        Abr26  May26  Jun26  Jul26  Ago26        Sep26        Oct26  Nov26  Dic26  Ene27  Feb27
+                    mesesSrv:    ["",    "",    "P,C,C",     "C",   "",    "",    "G",   "D",         "C",         "",    "",    "D",   "P",   "P"],
+                    mesesIconos: ["",    "",    "refaccion", "",    "",    "",    "",    "refaccion", "refaccion", "",    "",    "",    "",    ""],
+                    historial: [
+                        {
+                            fecha: "15/09/2026 — Tarea #5078450 (Tec8 COSIAM)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 7483 150926 (1).pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Se instala bomba de limpieza CleanJet nueva. Equipo operando; presenta fuga por drenaje mal conectado, gozne de retención y burlete de puerta dañados pendientes de cambio."
+                        },
+                        {
+                            fecha: "29/08/2026 — Tarea #4975375 (Tec8 COSIAM)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 7483 290626 (1).pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Arroja Service 42 y Service 25; bomba CleanJet dañada. Se aplica descalcificante y limpieza de filtro; queda pendiente lavado y cambio de bomba."
+                        },
+                        {
+                            fecha: "09/07/2026 — Tarea #4622254 (Germán Enciso Solano)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 7483 090726.pdf",
+                            desc: "<strong>Garantía:</strong> Cambio de motor turbina en garantía, fibra de vidrio y sello mecánico. Pruebas de giro y funcionamiento exitosas; equipo operando correctamente."
+                        },
+                        {
+                            fecha: "20/04/2026 — Tarea #4196674 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 7483 200426.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de bandeja colectora de goteo, clips recogegotas y bastidores nuevos. Equipo operando correctamente."
+                        },
+                        {
+                            fecha: "11/03/2026 — Tarea #3975504 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 7483 110326.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de transformador de dona y cambio de burlete de puerta. Queda operando incorrectamente; faltan luz interior de cabina y sustitución de bastidores."
+                        },
+                        {
+                            fecha: "09/03/2026 — Tarea #3960266 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO 090326.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Cambio de motor turbina y sello mecánico. Queda operando incorrectamente; pendientes empaque de puerta, grapas recogegotas, luz interior, bastidores y sonda núcleo."
+                        },
+                        {
+                            fecha: "04/03/2026 — Tarea #3935467 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 7483 040326.pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Filtro de aire muy sucio; durante el servicio el motor pierde comunicación (Service 34-1) y queda sin operar. Se reportan bastidores doblados."
+                        }
+                    ]
+                },
+                {
+                    id: 6,
+                    equipo: "RATIONAL SCC101G, Serie: G11SI19012725391",
+                    ubicacion: "COMEDOR CENTRAL",
+                    estado: "optimo",
+                    //            Ene26  Feb26  Mar26   Abr26        May26  Jun26  Jul26  Ago26        Sep26  Oct26  Nov26  Dic26  Ene27  Feb27
+                    mesesSrv:    ["",    "",    "RD,C",   "C", "",   "",  "",  "D", "C",    "", "", "D", "D", "D"],
+                    mesesIconos: ["",    "",    "",    "refaccion", "",    "",    "",    "refaccion", "",    "",    "",    "",    "",    ""],
+                    historial: [
+                        {
+                            fecha: "15/09/2026 — Tarea #5078461 (Tec8 COSIAM)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS OYOTA GUANAJUATO RAT NS 5391 150926 (1).pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Se instala pin de tornillo (perno). Equipo operando correctamente en todos sus modos de lavado y cocción."
+                        },
+                        {
+                            fecha: "29/08/2026 — Tarea #4975396 (Tec8 COSIAM)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5391  290826 (1).pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Limpieza de filtro de aire, comprobación de funciones y descalcificación completa. Se detecta faltante de perno en cabina. Operando."
+                        },
+                        {
+                            fecha: "09/05/2026 — Tarea #4298495 (Saúl G. Andrade López)",
+                            fallo: true,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5391 090526.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de regulador de gas no efectuada debido a que el cliente reportó que la refacción se extravió dentro de sus instalaciones."
+                        },
+                        {
+                            fecha: "20/04/2026 — Tarea #4196701 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5391 202426.pdf",
+                            desc: "<strong>Mantenimiento Correctivo:</strong> Instalación de burlete de puerta, kit de pin de tornillo y bastidores. Queda pendiente la instalación del regulador de gas por acceso en línea."
+                        },
+                        {
+                            fecha: "04/03/2026 — Tarea #3935522 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 5391 040326.pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Descalcificación aplicada en cocina principal; filtro de aire sucio. Equipo operando correctamente."
+                        }
+                    ]
+                }
+            ],
+            'prensas': [
+                {
+                    id: 7,
+                    equipo: "RATIONAL iCombi Classic LM200DE, Serie: E11MJ21122940312",
+                    ubicacion: "PRENSAS",
+                    estado: "optimo",
+                    //            Ene26  Feb26  Mar26  Abr26  May26  Jun26  Jul26  Ago26  Sep26  Oct26  Nov26  Dic26  Ene27  Feb27
+                    mesesSrv:    ["",    "",    "RD",     "",  "",   "",  "",  "D", "",     "", "", "D",  "D",  "D"],
+                    mesesIconos: ["",    "",    "",    "",    "",    "",    "",    "",    "",    "",    "",    "",    "",    ""],
+                    historial: [
+                        {
+                            fecha: "29/08/2026 — Tarea #4975404 (Julian Moreno Aviña)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO RAT NS 0312 290826 (1).pdf",
+                            desc: "<strong>Mantenimiento Descalcificante:</strong> Revisión general en menú técnico, limpieza de filtro de aire y descalcificación manual de caldera. Falta un clip negro en la zona del filtro. Queda operando correctamente."
+                        },
+                        {
+                            fecha: "19/03/2026 — Tarea #4023876 (Saúl G. Andrade López)",
+                            fallo: false,
+                            pdf: "PDFs/RATIONAL/RS TOYOTA GUANAJUATO 190326.pdf",
+                            desc: "<strong>Revisión y Diagnóstico:</strong> Inspección del equipo en comedor de Prensas; se encontró en ciclo de lavado, en muy buenas condiciones y operando adecuadamente."
+                        }
+                    ]
+                }
+            ]
+        };
+
+        function inicializarDatos() {
+            todosLosEquipos = [];
+            for (const zona in datosCalendarioComedores) {
+                datosCalendarioComedores[zona].forEach(equipo => {
+                    todosLosEquipos.push({
+                        ...equipo,
+                        zonaFiltro: zona,
+                        tipo: equipo.equipo.toLowerCase().includes("ivario") ? "iVario Pro XL" : "Hornos Combi",
+                        marca: "RATIONAL",
+                        claseMarca: "brand-rational"
+                    });
+                });
+            }
+
+            todosLosEquipos.sort((a, b) => {
+                const p = { 'critico': 1, 'revision': 2, 'optimo': 3 };
+                return p[a.estado] - p[b.estado];
+            });
+            procesarVista(todosLosEquipos);
+        }
+
+        // --- 4. PROCESAR VISTA (Ahora recolecta datos por Categoría) ---
+        function procesarVista(datos) {
+            let counts = { total: datos.length, optimo: 0, revision: 0, critico: 0 };
+            let zonaCounts = {
+                'central': { optimo: 0, revision: 0, critico: 0 },
+                'prensas': { optimo: 0, revision: 0, critico: 0 },
+                'ensamble': { optimo: 0, revision: 0, critico: 0 }
+            };
+            let catCounts = {};
+
+            datos.forEach(eq => {
+                counts[eq.estado]++;
+                if(zonaCounts[eq.zonaFiltro]) zonaCounts[eq.zonaFiltro][eq.estado]++;
+                if(!catCounts[eq.tipo]) catCounts[eq.tipo] = { optimo: 0, revision: 0, critico: 0 };
+                catCounts[eq.tipo][eq.estado]++;
+            });
+
+            // Solo actualiza tarjetas y gráficas si existen en el HTML
+            if (document.getElementById('stat-total')) {
+                document.getElementById('stat-total').innerText = counts.total;
+                document.getElementById('stat-optimo').innerText = counts.optimo;
+                document.getElementById('stat-atencion').innerText = counts.revision;
+                document.getElementById('stat-critico').innerText = counts.critico;
+                let porcentajeOptimo = counts.total === 0 ? 0 : Math.round((counts.optimo / counts.total) * 100);
+                document.getElementById('porcentajeOptimo').innerText = porcentajeOptimo + "% Saludable";
+            }
+
+            renderizarTabla(datos);
+
+            if (document.getElementById('graficaProporcion')) {
+                actualizarGraficas(counts, zonaCounts, catCounts);
+            }
+        }
+
+        // --- 4. RENDERIZAR TABLA (CON BADGES MÚLTIPLES, MARCAS E ÍCONOS DE ESQUINA) ---
+        function renderizarTabla(datos) {
+            const tbody = document.getElementById('tabla-body');
+            tbody.innerHTML = '';
+
+            if(datos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="18" style="text-align:center; padding: 50px; color: var(--text-muted);"><i class="fa-solid fa-magnifying-glass" style="font-size:30px; margin-bottom:15px; display:block;"></i>No se encontraron equipos con estos filtros.</td></tr>`;
+                return;
+            }
+
+            const mapaBadges = {
+                "P":   `<div class="badge-srv srv-p" title="Preventivo">P</div>`,
+                "C":   `<div class="badge-srv srv-c" title="Correctivo">C</div>`,
+                "CM":  `<div class="badge-srv srv-cm" title="Correctivo Mayor">CM</div>`,
+                "D":   `<div class="badge-srv srv-d" title="Descalcificante">D</div>`,
+                "DM":  `<div class="badge-srv srv-dm" title="Descalcificante Mayor">DM</div>`,
+                "CDM": `<div class="badge-srv srv-cdm" title="Correctivo Descalcificante Mayor">CDM</div>`,
+                "I":   `<div class="badge-srv srv-i" title="Instalación">I</div>`,
+                "RD": `<div class="badge-srv srv-rd" title="Revisión y Diagnóstico">RD</div>`,
+                "G": `<div class="badge-srv srv-g" title="Garantía">G</div>`
+            };
+
+            const mapaIconos = {
+                "apagada":   `<i class="fa-solid fa-power-off cell-corner-icon icon-apagada" title="Equipo quedó apagado tras el mantenimiento"></i>`,
+                "refaccion": `<i class="fa-solid fa-gear cell-corner-icon icon-refaccion" title="Refacciones pendientes / Instalación de refacciones"></i>`
+            };
+
+            datos.forEach(row => {
+                let tr = document.createElement('tr');
+                tr.className = `row-${row.estado}`;
+                
+                let celdasMeses = row.mesesSrv.map((m, idx) => {
+                    if (!m) return `<td class="mes-inactivo">-</td>`;
+                    let badges = m.split(',').map(code => mapaBadges[code] || '').join('');
+                    let iconos = row.mesesIconos && row.mesesIconos[idx]
+                        ? `<div class="cell-corner-icons">${row.mesesIconos[idx].split(',').map(ic => mapaIconos[ic] || '').join('')}</div>`
+                        : '';
+                    return `<td class="td-srv">${iconos}<div class="srv-group">${badges}</div></td>`;
+                }).join('');
+                
+                let badgeStatus = '';
+                if(row.estado === 'optimo') badgeStatus = `<span class="badge-status status-optimo"><i class="fa-solid fa-check"></i> Operación Óptima</span>`;
+                if(row.estado === 'revision') badgeStatus = `<span class="badge-status status-revision"><i class="fa-solid fa-wrench"></i> Mant. Correctivo</span>`;
+                if(row.estado === 'critico') badgeStatus = `<span class="badge-status status-critico"><i class="fa-solid fa-triangle-exclamation"></i> Equipo Inactivo</span>`;
+
+                let badgeMarca = row.marca !== "Genérica" ? `<span class="brand-tag ${row.claseMarca}">${row.marca}</span>` : '';
+
+                tr.innerHTML = `
+                    <td style="font-weight: 700;">${row.id}</td>
+                    <td class="td-equipo" title="${row.equipo}">
+                        ${row.equipo}<br>${badgeMarca}
+                    </td>
+                    <td style="font-weight: 600; color: var(--brand-blue);">${row.tipo}</td>
+                    <td><span class="td-zona">${row.ubicacion}</span></td>
+                    <td>${badgeStatus}</td>
+                    ${celdasMeses}
+                    <td class="row-actions">
+                        <button class="btn-row" title="Ver Historial" onclick="abrirPanel('${row.equipo.replace(/'/g, "")}')"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                        <button class="btn-row" title="Ver Credencial QR" onclick="abrirModalQR('${row.id}', '${row.equipo.replace(/'/g, "")}')"><i class="fa-solid fa-qrcode"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- 6. GRÁFICAS (Chart.js Actualizado con la 4ta Gráfica) ---
+        function actualizarGraficas(counts, zonaCounts, catCounts) {
+            if(chartProporcion) chartProporcion.destroy();
+            if(chartZonas) chartZonas.destroy();
+            if(chartTendencia) chartTendencia.destroy();
+            if(chartCategorias) chartCategorias.destroy(); // Destruir la nueva al filtrar
+
+            // 1. Pastel
+            const ctx1 = document.getElementById('graficaProporcion').getContext('2d');
+            chartProporcion = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Operación Óptima', 'Correctivo', 'Equipos Inactivos'],
+                    datasets: [{ data: [counts.optimo, counts.revision, counts.critico], backgroundColor: ['#10b981', '#f59e0b', '#ef4444'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: {size: 10} } } } }
+            });
+
+            // 2. Barras (Zonas)
+            const ctx2 = document.getElementById('graficaZonas').getContext('2d');
+            chartZonas = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Central', 'Prensas', 'Ensamble'],
+                    datasets: [
+                        { label: 'Óptimo', data: [zonaCounts.central.optimo, zonaCounts.prensas.optimo, zonaCounts.ensamble.optimo], backgroundColor: '#10b981', stack: 'Stack 0' },
+                        { label: 'Atención', data: [zonaCounts.central.revision, zonaCounts.prensas.revision, zonaCounts.ensamble.revision], backgroundColor: '#f59e0b', stack: 'Stack 0' },
+                        { label: 'Crítico', data: [zonaCounts.central.critico, zonaCounts.prensas.critico, zonaCounts.ensamble.critico], backgroundColor: '#ef4444', stack: 'Stack 0' }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, display: false } }, plugins: { legend: { display: false } } }
+            });
+
+            // 3. Línea (Tendencia)
+            let optimosMesPasado = Math.max(0, counts.optimo - Math.floor(counts.total * 0.15));
+            const ctx3 = document.getElementById('graficaTendencia').getContext('2d');
+            chartTendencia = new Chart(ctx3, {
+                type: 'line',
+                data: {
+                    labels: ['Visita Anterior', 'Mes Actual'],
+                    datasets: [{ label: 'Óptimos', data: [optimosMesPasado, counts.optimo], borderColor: '#00175F', backgroundColor: 'rgba(0, 23, 95, 0.1)', borderWidth: 3, pointBackgroundColor: '#E60000', pointRadius: 4, fill: true, tension: 0.3 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, suggestedMax: counts.total } }, plugins: { legend: { display: false } } }
+            });
+
+            // 4. NUEVA: Barras Horizontales Apiladas (Categorías)
+            const ctx4 = document.getElementById('graficaCategorias').getContext('2d');
+            // Extraer nombres de las categorías y sus datos
+            const labelsCat = Object.keys(catCounts);
+            const dataCatOptimo = labelsCat.map(k => catCounts[k].optimo);
+            const dataCatRevision = labelsCat.map(k => catCounts[k].revision);
+            const dataCatCritico = labelsCat.map(k => catCounts[k].critico);
+
+            chartCategorias = new Chart(ctx4, {
+                type: 'bar',
+                data: {
+                    labels: labelsCat,
+                    datasets: [
+                        { label: 'Crítico', data: dataCatCritico, backgroundColor: '#ef4444', stack: 'Stack 0' },
+                        { label: 'Atención', data: dataCatRevision, backgroundColor: '#f59e0b', stack: 'Stack 0' },
+                        { label: 'Óptimo', data: dataCatOptimo, backgroundColor: '#10b981', stack: 'Stack 0' }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y', // La convierte en barras horizontales
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { 
+                        x: { stacked: true, display: false }, 
+                        y: { stacked: true, ticks: { font: { size: 9 } } } 
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // --- LÓGICA DEL ASISTENTE INICIAL ---
+        function entrarTodo() {
+            categoriaFiltroGlobal = 'todos';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('zonaFilter').value = 'todos';
+            document.getElementById('estadoFilter').value = 'todos';
+            document.getElementById('tipoServicioFilter').value = 'todos';
+            document.getElementById('modalBienvenida').classList.remove('active');
+            aplicarFiltros();
+        }
+
+        function seleccionarOpcion(tipo, elemento) {
+            opcionAsistenteActiva = tipo;
+            document.querySelectorAll('.welcome-opt').forEach(el => el.classList.remove('selected'));
+            elemento.classList.add('selected');
+
+            const subpanel = document.getElementById('welcomeSubpanel');
+            const label = document.getElementById('subpanelLabel');
+            const container = document.getElementById('subpanelInputContainer');
+            subpanel.classList.add('active');
+
+            if (tipo === 'maquina') {
+                label.innerText = "Escriba el nombre, marca o modelo de la máquina:";
+                container.innerHTML = `<input type="text" id="wizInput" class="form-control" placeholder="Ej. Horno Rational, Marmita, Bunn..." autofocus>`;
+            } else if (tipo === 'categoria') {
+                label.innerText = "Seleccione la categoría de equipo:";
+                container.innerHTML = `
+                    <select id="wizInput" class="form-control">
+                        <option value="Equipos de cocción">Equipos de cocción</option>
+                        <option value="Refrigerador y fabricadores de Hielo">Refrigerador y fabricadores de Hielo</option>
+                        <option value="Cafeteras y maquinas de expreso">Cafeteras y máquinas de expreso</option>
+                        <option value="Dispensadores de bebidas y Granitas">Dispensadores de bebidas y Granitas</option>
+                        <option value="Equipos de conservación caliente">Equipos de conservación caliente</option>
+                        <option value="Hornos y Microondas">Hornos y Microondas</option>
+                        <option value="Equipos de lavaloza">Equipos de lavaloza</option>
+                        <option value="Rebanadoras, Básculas, Licuadoras y Batidoras">Rebanadoras, Básculas, Licuadoras y Batidoras</option>
+                        <option value="Tarjas y Lavamanos">Tarjas y Lavamanos</option>
+                    </select>`;
+            } else if (tipo === 'ubicacion') {
+                label.innerText = "Seleccione el comedor a consultar:";
+                container.innerHTML = `
+                    <select id="wizInput" class="form-control">
+                        <option value="central">Comedor Central</option>
+                        <option value="prensas">Comedor Prensas</option>
+                        <option value="ensamble">Comedor Ensamble</option>
+                    </select>`;
+            } else if (tipo === 'estado') {
+                label.innerText = "Seleccione el estado operativo:";
+                container.innerHTML = `
+                    <select id="wizInput" class="form-control">
+                        <option value="optimo">Operación Óptima (SLA)</option>
+                        <option value="revision">Mantenimiento Correctivo</option>
+                        <option value="critico">Equipos Inactivos</option>
+                    </select>`;
+            } else if (tipo === 'mantenimiento') {
+                label.innerText = "Seleccione el tipo de mantenimiento:";
+                container.innerHTML = `
+                    <select id="wizInput" class="form-control">
+                        <option value="P">Preventivos (P)</option>
+                        <option value="C">Correctivos (C / CM)</option>
+                        <option value="D">Descalcificaciones (D / DM / CDM)</option>
+                        <option value="I">Instalaciones (I)</option>
+                    </select>`;
+            }
+        }
+
+        function aplicarDesdeAsistente() {
+            const valor = document.getElementById('wizInput').value;
+            
+            // Limpiar filtros previos
+            categoriaFiltroGlobal = 'todos';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('zonaFilter').value = 'todos';
+            document.getElementById('estadoFilter').value = 'todos';
+            document.getElementById('tipoServicioFilter').value = 'todos';
+
+            // Aplicar el filtro elegido
+            if (opcionAsistenteActiva === 'maquina') document.getElementById('searchInput').value = valor;
+            if (opcionAsistenteActiva === 'categoria') categoriaFiltroGlobal = valor;
+            if (opcionAsistenteActiva === 'ubicacion') document.getElementById('zonaFilter').value = valor;
+            if (opcionAsistenteActiva === 'estado') document.getElementById('estadoFilter').value = valor;
+            if (opcionAsistenteActiva === 'mantenimiento') document.getElementById('tipoServicioFilter').value = valor;
+
+            document.getElementById('modalBienvenida').classList.remove('active');
+            aplicarFiltros();
+        }
+
+        // --- 7. FILTROS EN TIEMPO REAL (CORREGIDO Y CON CATEGORÍA) ---
+        function aplicarFiltros() {
+            const texto = document.getElementById('searchInput').value.toLowerCase();
+            const zona = document.getElementById('zonaFilter').value;
+            const estado = document.getElementById('estadoFilter').value;
+            const tipoSrvElement = document.getElementById('tipoServicioFilter');
+            const tipoSrv = tipoSrvElement ? tipoSrvElement.value : 'todos';
+            
+            const tbody = document.getElementById('tabla-body');
+
+            tbody.innerHTML = `<tr><td colspan="19">
+                <div class="loader-container">
+                    <div class="spinner"></div>
+                    <strong style="font-size: 14px;">Consultando base de datos segura...</strong>
+                </div>
+            </td></tr>`;
+
+            setTimeout(() => {
+                const filtrados = todosLosEquipos.filter(eq => {
+                    const checkTexto = eq.equipo.toLowerCase().includes(texto) || eq.tipo.toLowerCase().includes(texto) || eq.marca.toLowerCase().includes(texto);
+                    const checkZona = zona === 'todos' || eq.zonaFiltro === zona;
+                    const checkEstado = estado === 'todos' || eq.estado === estado;
+                    const checkCat = categoriaFiltroGlobal === 'todos' || eq.tipo === categoriaFiltroGlobal;
+                    const checkTipoSrv = tipoSrv === 'todos' || eq.mesesSrv.some(servicio => servicio.includes(tipoSrv));
+                    
+                    return checkTexto && checkZona && checkEstado && checkCat && checkTipoSrv;
+                });
+                procesarVista(filtrados);
+            }, 300);
+        }
+
+        function ordenarTabla(columna) {
+            direccionOrden *= -1;
+            const texto = document.getElementById('searchInput').value.toLowerCase();
+            const zona = document.getElementById('zonaFilter').value;
+            const estado = document.getElementById('estadoFilter').value;
+            const tipoSrvElement = document.getElementById('tipoServicioFilter');
+            const tipoSrv = tipoSrvElement ? tipoSrvElement.value : 'todos';
+            
+            let datos = todosLosEquipos.filter(eq => {
+                return (eq.equipo.toLowerCase().includes(texto) || eq.tipo.toLowerCase().includes(texto)) &&
+                       (zona === 'todos' || eq.zonaFiltro === zona) &&
+                       (estado === 'todos' || eq.estado === estado) &&
+                       (tipoSrv === 'todos' || eq.mesesSrv.includes(tipoSrv));
+            });
+
+            datos.sort((a, b) => {
+                let vA = typeof a[columna] === 'string' ? a[columna].toLowerCase() : a[columna];
+                let vB = typeof b[columna] === 'string' ? b[columna].toLowerCase() : b[columna];
+                if (vA < vB) return -1 * direccionOrden;
+                if (vA > vB) return 1 * direccionOrden;
+                return 0;
+            });
+            procesarVista(datos);
+        }
+
+        function descargarExcel() {
+            mostrarToast('Generando reporte CSV. La descarga iniciará en breve...', 'success');
+            setTimeout(() => {
+                let csv = "data:text/csv;charset=utf-8,ID,Equipo/Modelo,Categoria,Zona,Estado,Ene 26,Feb 26,Mar 26,Abr 26,May 26,Jun 26,Jul 26,Ago 26,Sep 26,Oct 26,Nov 26,Dic 26,Ene 27,Feb 27\n";
+                document.querySelectorAll("#tabla-body tr").forEach(fila => {
+                    let data = [];
+                    let celdas = Array.from(fila.querySelectorAll("td")).slice(0, -1);
+                    celdas.forEach(c => data.push(`"${c.innerText.replace(/"/g, '""')}"`));
+                    csv += data.join(",") + "\n";
+                });
+                let link = document.createElement("a");
+                link.href = encodeURI(csv);
+                link.download = "Auditoria_Equipos_Toyota.csv";
+                link.click();
+            }, 800);
+        }
+
+        // --- 8. LÓGICA DE NUEVOS MODALES (TICKETS Y QR) ---
+        function reportarError() {
+            // Reemplaza el prompt viejo por el Modal
+            document.getElementById('modalTicket').classList.add('active');
+        }
+
+        function enviarTicket() {
+            cerrarModales();
+            mostrarToast('Ticket correctivo #TC-8892 generado. Se ha notificado a supervisión COSIAM.', 'error');
+        }
+
+        function abrirModalQR(idActivo, descripcion) {
+            document.getElementById('qr-id').innerText = `COSIAM-A${idActivo}`;
+            document.getElementById('qr-desc').innerText = descripcion;
+            
+            // Generar QR dinámico
+            let datosQR = encodeURIComponent(`Activo: ${idActivo} - ${descripcion} | Propiedad: COSIAM Toyota`);
+            document.getElementById('qr-image-dinamico').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${datosQR}`;
+            
+            document.getElementById('modalQR').classList.add('active');
+        }
+
+        function cerrarModales() {
+            let mt = document.getElementById('modalTicket');
+            let mqr = document.getElementById('modalQR');
+            if (mt) mt.classList.remove('active');
+            if (mqr) mqr.classList.remove('active');
+        }
+
+        // INICIAR
+        window.onload = inicializarDatos;
+    </script>
+</body>
+</html>

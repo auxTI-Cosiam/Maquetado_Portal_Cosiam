@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- ESTA ES LA ETIQUETA QUE HACE LA MAGIA EN CELULARES -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Propuesta Comercial - Toyota & Grupo Cosiam</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- ... tus demás links (font-awesome, google fonts) ... -->
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="contenedor-header">
+        <header>
+            <div class="logo">
+                <a href="#inicio" onclick="seleccionar()" style="display: flex; align-items: center;">
+                    <img src="img/logo.jpg" alt="Logo Cosiam" class="logo-header">
+                    <span class="text-red" style="margin: 0 15px; font-family: 'Righteous', cursive; font-size: 20px;">X</span>
+                    <img src="img/logo-Toyota.png" alt="Logo Toyota" class="logo-header">
+                </a>
+            </div>
+            <div class="menu-toggle" onclick="mostrarOcultarMenu()">☰</div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#economica" onclick="seleccionar()">INVERSIÓN</a></li>
+                    <li><a href="#resumen" onclick="seleccionar()">RESUMEN</a></li>
+                    <li><a href="#actividades" onclick="seleccionar()">ACTIVIDADES</a></li>
+                    <li><a href="#condiciones" onclick="seleccionar()">CONDICIONES</a></li>
+                    <li><a href="#calendario" onclick="seleccionar()">CALENDARIO</a></li>
+                    <li><a href="#turnos" onclick="seleccionar()">TURNOS</a></li>
+                    <li><a href="#contacto" onclick="seleccionar()">CONTACTO</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+
+    <!-- 1. PRESENTACIÓN -->
+    <section id="inicio" class="inicio">
+        <div class="contenido-banner">
+            
+            <!-- Contenedor de Logos Alianza -->
+            <div class="alianza-logos">
+                <img src="img/logo.jpg" alt="Grupo Cosiam" class="logo-banner">
+                <img src="img/logo-Toyota.png" alt="Toyota" class="logo-banner toyota-ajuste">
+            </div>
+
+            <h1>Póliza de mantenimiento preventivo 2026-2027 Toyota</h1>
+            <h2>Propuesta Comercial para Comedores TMMGT</h2>
+            <a href="#economica" class="btn-azul">Ver Propuesta <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <!-- 2. PROPUESTA ECONÓMICA -->
+    <section id="economica" class="seccion-clara portafolio">
+        <div class="contenido-seccion">
+            <h2>Propuesta Económica</h2>
+            <p style="text-align:center; margin-bottom:40px; color: var(--text-muted);">Tres escenarios diseñados a la medida. Seleccione una propuesta para visualizar el impacto financiero anual y descargar los desgloses.</p>
+            
+            <div class="galeria pricing-galeria">
+                <!-- Propuesta A -->
+                <div class="proyecto price-card" data-plan="A" data-price="5450999.97" data-discount="0">
+                    <div class="overlay-price">
+                        <h3>Propuesta A</h3>
+                        <p class="subtitle-price">Tarifa Base</p>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Cobertura total sin compromiso a largo plazo.</p>
+                        
+                        <!-- Botones Controlados por JS -->
+                        <div class="pdf-links">
+                            <p class="pdf-title">Visualizar Cotizaciones:</p>
+                            <button onclick="abrirPDF(event, 'pdfs/COT_D28082601-A_CENTRAL.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Central</button>
+                            <button onclick="abrirPDF(event, 'pdfs/01_COT_D28082603-ENSAMBLE_A.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Ensamble</button>
+                            <button onclick="abrirPDF(event, 'pdfs/01_D28082602-A_PRENSAS.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Prensas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Propuesta B -->
+                <div class="proyecto price-card active-price" data-plan="B" data-price="4633349.97" data-discount="817650">
+                    <div class="badge-recomendado">RECOMENDADA</div>
+                    <div class="overlay-price">
+                        <h3>Propuesta B</h3>
+                        <p class="subtitle-price text-red">-15% Descuento</p>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Ahorro directo en póliza anual. Máxima flexibilidad.</p>
+                        
+                        <div class="pdf-links">
+                            <p class="pdf-title">Visualizar Cotizaciones:</p>
+                            <button onclick="abrirPDF(event, 'pdfs/COT_D28082601-B_CENTRAL.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Central</button>
+                            <button onclick="abrirPDF(event, 'pdfs/02_COT_D28082603-B_COMEDOR_ENSAMBLE.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Ensamble</button>
+                            <button onclick="abrirPDF(event, 'pdfs/02_D28082602-B_COMEDOR_PRENSAS.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Prensas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Propuesta C -->
+                <div class="proyecto price-card" data-plan="C" data-price="4469819.98" data-discount="981179.99">
+                    <div class="overlay-price">
+                        <h3>Propuesta C</h3>
+                        <p class="subtitle-price">-18% Descuento</p>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Contrato forzoso mínimo 2 años. Ajuste por INEGI.</p>
+                        
+                        <div class="pdf-links">
+                            <p class="pdf-title">Visualizar Cotizaciones:</p>
+                            <button onclick="abrirPDF(event, 'pdfs/COT_D28082601-C_COMEDOR_CENTRAL.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Central</button>
+                            <button onclick="abrirPDF(event, 'pdfs/03_COT_D28082603-C_COMEDOR_ENSAMBLE.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Ensamble</button>
+                            <button onclick="abrirPDF(event, 'pdfs/03_D28082602-C_COMEDOR_PRENSAS.pdf')" class="pdf-btn"><i class="fa-solid fa-file-pdf"></i> Prensas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard de Resultados -->
+            <div class="results-dashboard" style="margin-top: 50px;">
+                <div class="result-box info">
+                    <h4>Inversión Anual (Subtotal)</h4>
+                    <h2 id="display-price" class="text-blue">$4,633,349.97 MXN</h2>
+                </div>
+                <div class="result-box highlight">
+                    <h4>Ahorro Directo vs Base</h4>
+                    <h2 id="display-savings" class="text-red">$817,650.00 MXN</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. RESUMEN GENERAL -->
+    <section id="resumen" class="seccion-oscura sobremi">
+        <div class="contenido-seccion">
+            <h2>Resumen General</h2>
+            <p style="text-align:center;">Visión global del proyecto: 3 comedores, 215 equipos y prevención absoluta.</p>
+            
+            <div class="grid-3" style="margin-top: 40px; margin-bottom: 40px;">
+                <div class="kpi-card interes">
+                    <i class="fa-solid fa-map-location-dot text-blue"></i>
+                    <h3>3 Comedores</h3>
+                    <span style="color:var(--text-muted);">Central, Prensas y Ensamble bajo cobertura total.</span>
+                </div>
+                <div class="kpi-card interes">
+                    <i class="fa-solid fa-layer-group text-blue"></i>
+                    <h3>215 Equipos</h3>
+                    <span style="color:var(--text-muted);">Intervención en todo el inventario.</span>
+                </div>
+                <div class="kpi-card interes">
+                    <i class="fa-solid fa-screwdriver-wrench text-blue"></i>
+                    <h3>Cobertura de mantenimiento preventivo</h3>
+                    <span style="color:var(--text-muted);">Conforme a calendario establecido.</span>
+                </div>
+            </div>
+
+            <!-- Acordeón Inventario -->
+            <div class="acordeon-contenedor">
+                <div class="acordeon-item">
+                    <button class="acordeon-cabecera">
+                        <span><i class="fa-solid fa-utensils text-blue" style="margin-right:10px;"></i> Comedor Central | 91 Equipos</span>
+                        <i class="fa-solid fa-chevron-down icono-giro"></i>
+                    </button>
+                    <div class="acordeon-contenido">
+                        <div class="desglose-grid">
+                            <ul>
+                                <li><strong class="text-dark">Alta Gama:</strong> Rational (SCCWE102G, SCC101G) y Unox (XESW-03HS).</li>
+                                <li><strong class="text-dark">Refrigeración:</strong> Cámaras y Mesas Traulsen, Vitrinas Federal.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="acordeon-item">
+                    <button class="acordeon-cabecera">
+                        <span><i class="fa-solid fa-cogs text-blue" style="margin-right:10px;"></i> Comedor Ensamble | 73 Equipos</span>
+                        <i class="fa-solid fa-chevron-down icono-giro"></i>
+                    </button>
+                    <div class="acordeon-contenido">
+                        <div class="desglose-grid">
+                            <ul>
+                                <li><strong class="text-dark">Inteligentes:</strong> Rational iCombi Pro 201E e iVario Pro XL.</li>
+                                <li><strong class="text-dark">Líneas de Servicio:</strong> Módulos eléctricos resistivos HWBI-5.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="acordeon-item">
+                    <button class="acordeon-cabecera">
+                        <span><i class="fa-solid fa-industry text-blue" style="margin-right:10px;"></i> Comedor Prensas | 51 Equipos</span>
+                        <i class="fa-solid fa-chevron-down icono-giro"></i>
+                    </button>
+                    <div class="acordeon-contenido">
+                        <div class="desglose-grid">
+                            <ul>
+                                <li><strong class="text-dark">Cocción:</strong> Horno Rational iCombi Classic y Unox Dely.<span style="display:none;"></span></li>
+                                <li><strong class="text-dark">Refrigeración:</strong> Equipos Euroquip, Asber y Parker.<span style="display:none;"></span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ACTIVIDADES A REALIZAR -->
+    <section id="actividades" class="seccion-clara curriculum">
+        <div class="contenido-seccion">
+            <h2>Actividades a Realizar</h2>
+            <p style="text-align:center; margin-bottom:40px; color: var(--text-muted);">Alcance técnico considerado para los mantenimientos preventivos y protocolización de entregables.</p>
+            
+            <div class="fila">
+                <!-- Columna Izquierda: Ejecución Técnica -->
+                <div class="col" style="margin-bottom: 20px;">
+                    <div class="info-panel" style="padding: 30px; height: 100%; background-color: #ffffff;">
+                        <h3 style="color: var(--brand-blue-dark); margin-bottom: 25px; font-family: 'Righteous', cursive; font-size: 22px;">
+                            <i class="fa-solid fa-screwdriver-wrench text-blue" style="margin-right: 10px;"></i> Ejecución Técnica
+                        </h3>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check text-red" style="margin-top: 4px; margin-right: 12px;"></i> 
+                                <span style="color: var(--text-muted);"><strong>Inspección visual y funcional</strong> del equipo.</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check text-red" style="margin-top: 4px; margin-right: 12px;"></i> 
+                                <span style="color: var(--text-muted);"><strong>Limpieza técnica</strong> de componentes y áreas de trabajo.</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check text-red" style="margin-top: 4px; margin-right: 12px;"></i> 
+                                <span style="color: var(--text-muted);"><strong>Revisión y ajuste</strong> de conexiones eléctricas, mecánicas, hidráulicas y/o de gas, según corresponda.</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check text-red" style="margin-top: 4px; margin-right: 12px;"></i> 
+                                <span style="color: var(--text-muted);"><strong>Verificación del funcionamiento</strong> de componentes principales y dispositivos de seguridad.</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check text-red" style="margin-top: 4px; margin-right: 12px;"></i> 
+                                <span style="color: var(--text-muted);"><strong>Revisión de desgaste</strong>, fugas, ruidos o condiciones anormales de operación de acuerdo al equipo.</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check text-red" style="margin-top: 4px; margin-right: 12px;"></i> 
+                                <span style="color: var(--text-muted);"><strong>Ajuste y lubricación</strong> de componentes cuando sea requerido.</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa-solid fa-check text-red" style="margin-top: 4px; margin-right: 12px;"></i> 
+                                <span style="color: var(--text-muted);"><strong>Pruebas de funcionamiento</strong> y operación del equipo.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Columna Derecha: Documentación y PDF -->
+                <div class="col" style="margin-bottom: 20px;">
+                    <div class="info-panel" style="padding: 30px; height: 100%; border-left-color: var(--accent-red); background-color: #ffffff;">
+                        <h3 style="color: var(--brand-blue-dark); margin-bottom: 25px; font-family: 'Righteous', cursive; font-size: 22px;">
+                            <i class="fa-solid fa-file-signature text-red" style="margin-right: 10px;"></i> Reporte de Servicio
+                        </h3>
+                        
+                        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 15px;">
+                            Durante la ejecución de los mantenimientos preventivos se generará un reporte de servicio en el que se documentarán las actividades realizadas y las observaciones correspondientes.
+                        </p>
+                        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 35px;">
+                            Al finalizar cada servicio, se solicitará la <strong>firma del personal designado por Toyota</strong> como evidencia de conformidad con las actividades realizadas. Posteriormente, el reporte será enviado vía correo electrónico para su seguimiento y control.
+                        </p>
+                        
+                        <!-- Botón para abrir el PDF del ejemplo -->
+                        <div style="text-align: center; margin-top: auto;">
+                            <button onclick="abrirPDF(event, 'pdfs/REPORTE DE SERVICIO EJEMPLO .pdf')" class="pdf-btn">
+                                <i class="fa-solid fa-file-pdf"></i> Ver Ejemplo de Reporte
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ALCANCE Y BENEFICIOS DEL SERVICIO -->
+    <section id="condiciones" class="seccion-clara sobremi">
+        <div class="contenido-seccion">
+            <h2>Alcance de Servicio</h2>
+            <p style="text-align:center; margin-bottom:50px; color: var(--text-muted);">Lineamientos operativos y cobertura integral de la Póliza de Mantenimiento.</p>
+            
+            <div class="fila" style="margin-bottom: 50px; gap: 30px;">
+                <!-- Columna 1: Cobertura Operativa -->
+                <div class="col">
+                    <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; margin-bottom: 20px; font-size: 24px;">
+                        <i class="fa-solid fa-gears text-blue" style="margin-right: 10px;"></i> Cobertura y Refacciones
+                    </h3>
+                    <ul class="lista-alcance">
+                        <li><strong>Mantenimiento Preventivo:</strong> Servicios realizados conforme a la frecuencia y calendario acordados.</li>
+                        <li><strong>Mano de Obra Incluida:</strong> Instalación de refacciones sin costo adicional durante la vigencia de la póliza.</li>
+                        <li><strong>Insumos Incluidos:</strong> Líquidos y consumibles menores necesarios para los mantenimientos estándar.</li>
+                        <li><strong>Refacciones:</strong> Se cotizan por separado para autorización previa.</li>
+                    </ul>
+                </div>
+                
+                <!-- Columna 2: Logística y Tiempos -->
+                <div class="col">
+                    <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; margin-bottom: 20px; font-size: 24px;">
+                        <i class="fa-solid fa-stopwatch text-blue" style="margin-right: 10px;"></i> Logística y Tiempos
+                    </h3>
+                    <ul class="lista-alcance">
+                        <li><strong>Atención de Correctivos:</strong> Cuando sea posible, las fallas detectadas durante una visita se atienden en el mismo servicio.</li>
+                        <li><strong>Tiempo de Respuesta:</strong> Atención a reportes en un máximo de 12 horas hábiles.</li>
+                        <li><strong>Reportes Técnicos:</strong> Entrega de reporte con actividades realizadas, estado de los equipos y recomendaciones.</li>
+                        <li><strong>Programación Flexible:</strong> Mantenimientos coordinados de común acuerdo, procurando no afectar la operación.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tarjetas Inferiores Estilo Clean -->
+            <div class="grid-3">
+                <div class="card-beneficio-clean">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h4>Maximización</h4>
+                    <p>Mayor vida útil y conservación del rendimiento original.</p>
+                </div>
+                <div class="card-beneficio-clean">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <h4>Trazabilidad</h4>
+                    <p>Historial de servicio y bitácoras de limpieza actualizadas.</p>
+                </div>
+                <div class="card-beneficio-clean">
+                    <i class="fa-solid fa-headset"></i>
+                    <h4>Garantía Operativa</h4>
+                    <p>Prohibición estricta de canibalización de piezas entre equipos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. BENEFICIOS DE LA PÓLIZA -->
+    <section id="beneficios" class="seccion-oscura portafolio">
+        <div class="contenido-seccion">
+            <h2>Beneficios de la Póliza</h2>
+            <p style="text-align:center; margin-bottom:50px; color: var(--text-muted);">Impacto directo en la eficiencia, seguridad y durabilidad de las cocinas industriales de TMMGT.</p>
+            
+            <div class="grid-4">
+                <!-- 1 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h4 style="font-size: 18px;">Atención prioritaria</h4>
+                    <p style="font-size: 13px;">Respuesta preferente ante reportes e incidencias operativas.</p>
+                </div>
+                
+                <!-- 2 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-industry"></i>
+                    <h4 style="font-size: 18px;">Continuidad operativa</h4>
+                    <p style="font-size: 13px;">Reducción de tiempos de paro mediante atención oportuna de fallas.</p>
+                </div>
+
+                <!-- 3 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4 style="font-size: 18px;">Prevención de fallas</h4>
+                    <p style="font-size: 13px;">Identificación anticipada de condiciones que puedan afectar la operación.</p>
+                </div>
+
+                <!-- 4 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    <h4 style="font-size: 18px;">Mayor vida útil</h4>
+                    <p style="font-size: 13px;">Conservación del desempeño y funcionamiento adecuado de los equipos.</p>
+                </div>
+
+                <!-- 5 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h4 style="font-size: 18px;">Planeación y control</h4>
+                    <p style="font-size: 13px;">Programación de mantenimientos durante el año, facilitando la organización.</p>
+                </div>
+
+                <!-- 6 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <h4 style="font-size: 18px;">Seguimiento por equipo</h4>
+                    <p style="font-size: 13px;">Historial de servicios, hallazgos y recomendaciones para toma de decisiones.</p>
+                </div>
+
+                <!-- 7 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <h4 style="font-size: 18px;">Respaldo especializado</h4>
+                    <p style="font-size: 13px;">Asesoría para la correcta operación, cuidado y conservación de los equipos.</p>
+                </div>
+
+                <!-- 8 -->
+                <div class="card-beneficio-clean" style="padding: 30px 15px;">
+                    <i class="fa-solid fa-toolbox"></i>
+                    <h4 style="font-size: 18px;">Atención integral en sitio</h4>
+                    <p style="font-size: 13px;">Aprovechamiento de las visitas programadas para revisar y atender incidencias.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CERTIFICACIONES Y SEGURIDAD -->
+    <section id="certificaciones" class="seccion-clara curriculum">
+        <div class="contenido-seccion">
+            <h2>Certificaciones Oficiales</h2>
+            <p style="text-align:center; margin-bottom:50px; color: var(--text-muted);">Respaldo técnico directo de los fabricantes líderes en la industria gastronómica.</p>
+            
+            <!-- Cuadrícula de 4 Certificaciones -->
+            <div class="grid-4" style="margin-bottom: 40px;">
+                
+                <!-- Certificación 1 -->
+                <div class="card-beneficio-clean" style="padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; font-size: 20px; margin-bottom: 15px;">Winterhalter</h3>
+                        <p style="font-size: 14px; margin-bottom: 25px;">Centro de servicio autorizado. Distribución, soporte y refacciones originales.</p>
+                    </div>
+                    <!-- Botón para abrir PDF -->
+                    <button onclick="abrirPDF(event, 'pdfs/winterhalter.pdf')" class="pdf-btn" style="margin-top: auto;">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Certificado
+                    </button>
+                </div>
+                
+                <!-- Certificación 2 -->
+                <div class="card-beneficio-clean" style="padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; font-size: 20px; margin-bottom: 15px;">Rational</h3>
+                        <p style="font-size: 14px; margin-bottom: 25px;">Service Partner calificado para reparaciones y servicios en garantía.</p>
+                    </div>
+                    <button onclick="abrirPDF(event, 'pdfs/Rational.pdf')" class="pdf-btn" style="margin-top: auto;">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Certificado
+                    </button>
+                </div>
+
+                <!-- Certificación 3 -->
+                <div class="card-beneficio-clean" style="padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; font-size: 20px; margin-bottom: 15px;">Zumex</h3>
+                        <p style="font-size: 14px; margin-bottom: 25px;">Soporte y mantenimiento profesional bajo políticas rigurosas de la marca.</p>
+                    </div>
+                    <button onclick="abrirPDF(event, 'pdfs/ZUMEX.pdf')" class="pdf-btn" style="margin-top: auto;">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Certificado
+                    </button>
+                </div>
+
+                <!-- Certificación 4 -->
+                <div class="card-beneficio-clean" style="padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; font-size: 20px; margin-bottom: 15px;">Middleby</h3>
+                        <p style="font-size: 14px; margin-bottom: 25px;">Distribuidor autorizado para servicio y validación de garantías (Pitco, Blodgett, TurboChef, etc.).</p>
+                    </div>
+                    <button onclick="abrirPDF(event, 'pdfs/MIDDLEBY.pdf')" class="pdf-btn" style="margin-top: auto;">
+                        <i class="fa-solid fa-file-pdf"></i> Ver Certificado
+                    </button>
+                </div>
+                
+            </div>
+
+            <!-- Nota de Capacitación Constante y DC3 (Rediseñada estilo imagen) -->
+            <div class="info-panel" style="text-align: center; border: none; border-bottom: 6px solid var(--brand-blue-dark); border-radius: 8px; padding: 40px; background-color: #ffffff; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <strong style="color: var(--brand-blue-dark); font-size: 22px; display: block; margin-bottom: 15px; font-family: 'Righteous', cursive;">
+                    <i class="fa-solid fa-user-shield text-blue" style="margin-right: 8px;"></i> Competencias y Seguridad DC3
+                </strong> 
+                <p style="font-size: 16px; color: #111111; line-height: 1.6; margin: 0; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Nuestro equipo técnico cuenta con certificaciones DC3 y se mantiene en capacitación constante, fortaleciendo continuamente sus conocimientos y habilidades para brindar servicios seguros, profesionales y de calidad.
+                </p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- 7.5 CUMPLIMIENTO LEGAL REPSE -->
+    <section id="repse" class="seccion-clara">
+        <div class="contenido-seccion">
+            <h2>Cumplimiento Legal y REPSE</h2>
+            <p style="text-align:center; margin-bottom:50px; color: var(--text-muted); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Alineación total con las reformas de subcontratación laboral (Art. 13 al 15 de la LFT) garantizando servicios especializados seguros y transparentes.
+            </p>
+            
+            <div class="fila" style="align-items: center;">
+                
+                
+                <!-- Tarjeta con Botones de PDF -->
+                <div class="col">
+                    <div style="background-color: #ffffff; padding: 40px 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 5px solid var(--accent-red); text-align: center;">
+                        <img src="./img/logo.jpg" alt="Logo Cosiam" style="height: 50px; width: auto; margin-bottom: 25px;">
+                        <h4 style="color: var(--brand-blue-dark); font-size: 18px; margin-bottom: 25px; font-weight: 700;">Documentación Legal Probatoria</h4>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <!-- Botón 1 -->
+                            <button onclick="abrirPDF(event, 'pdfs/CARTA REPSE TOYOTA.pdf')" class="pdf-btn" style="width: 100%; padding: 14px; background-color: #f8f9fa; color: #333; border: 1px solid #dee2e6;">
+                                <i class="fa-solid fa-file-pdf" style="color: var(--accent-red);"></i> Carta Descriptiva REPSE - Toyota
+                            </button>
+                            
+                            <!-- Botón 2 -->
+                            <button onclick="abrirPDF(event, 'pdfs/REGISTRO REPSE - SEP 2024.pdf')" class="pdf-btn" style="width: 100%; padding: 14px; background-color: var(--brand-blue-dark); color: #fff; border: none;">
+                                <i class="fa-solid fa-file-contract" style="color: #fff;"></i> Registro Oficial STPS (Vigente)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CALENDARIO ANUAL -->
+    <section id="calendario" class="seccion-clara" style="position: relative; overflow: hidden;">
+        <!-- Elemento decorativo superior de fondo -->
+        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 4px; background: linear-gradient(90deg, var(--brand-blue), var(--accent-red)); border-radius: 2px;"></div>
+
+        <div class="contenido-seccion" style="padding-top: 50px; padding-bottom: 50px;">
+            <h2>Calendario Anual</h2>
+            
+            <!-- Contenedor con marco decorativo y acento rojo -->
+            <div style="max-width: 650px; margin: 30px auto 0 auto; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border-top: 5px solid var(--accent-red); text-align: center; position: relative;">
+                
+                <!-- Icono decorativo superior flotante -->
+                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background-color: var(--accent-red); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 10px rgba(230, 0, 18, 0.3);">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; font-size: 24px; margin-top: 15px; margin-bottom: 10px;">Póliza Anual de Mantenimiento 2026-2027</h3>
+                <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 30px;">Programación detallada de servicios preventivos por comedor y activo técnico.</p>
+
+                <!-- Botón Rojo Grande e Interactivo -->
+                <button onclick="abrirCalendarioModal()" class="btn-calendario-rojo">
+                    <i class="fa-solid fa-table-cells" style="font-size: 20px;"></i> Ver Calendario en Pantalla
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. PROGRAMACIÓN Y TURNOS -->
+    <section id="turnos" class="seccion-clara skills">
+        <div class="contenido-seccion">
+            <h2>Turnos Técnicos</h2>
+            <p style="text-align:center; margin-bottom:40px; color: var(--text-muted);">Adaptación a ventanas de inactividad (14:00 a 16:00 hrs) sin afectar producción.</p>
+            
+            <div class="fila">
+                <div class="col">
+                    <h3 style="color: var(--brand-blue-dark);">Técnico 1</h3>
+                    <div class="skill">
+                        <span style="color: #111; font-weight: bold;">Lunes / Miércoles (Descanso)</span>
+                        <div class="barra-skill">
+                            <!-- Forzamos el ancho a 0% -->
+                            <div class="progreso" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <span style="color: #111; font-weight: bold;">Martes / Jueves / Viernes (13:00 - 17:00)</span>
+                        <div class="barra-skill">
+                            <!-- Forzamos el ancho a 33% -->
+                            <div class="progreso" style="width: 33%;"><span>4h</span></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <span style="color: #111; font-weight: bold;">Sábado (14:00 - 02:00) / Domingo (08:00 - 20:00)</span>
+                        <div class="barra-skill">
+                            <!-- Forzamos el ancho a 100% -->
+                            <div class="progreso" style="width: 100%;"><span>12h</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <h3 style="color: var(--brand-blue-dark);">Técnico 2</h3>
+                    <div class="skill">
+                        <span style="color: #111; font-weight: bold;">Martes / Jueves (Descanso)</span>
+                        <div class="barra-skill">
+                            <div class="progreso" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <span style="color: #111; font-weight: bold;">Lunes / Miércoles / Viernes (13:00 - 17:00)</span>
+                        <div class="barra-skill">
+                            <div class="progreso" style="width: 33%;"><span>4h</span></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <span style="color: #111; font-weight: bold;">Sábado (14:00 - 02:00) / Domingo (08:00 - 20:00)</span>
+                        <div class="barra-skill">
+                            <div class="progreso" style="width: 100%;"><span>12h</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel Escuadrón de Respaldo Ampliado -->
+            <div class="info-panel" style="margin-top: 50px; text-align: center; border: 1.5px solid var(--accent-red); border-top: 5px solid var(--accent-red); border-radius: 8px; padding: 25px; background-color: #ffffff; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <p style="font-size: 19px; color: #333333; line-height: 1.6; margin: 0;">
+                    <strong style="color: var(--brand-blue-dark); font-size: 21px;">
+                        <i class="fa-solid fa-users text-red" style="margin-right: 8px;"></i> Escuadrón de Respaldo (Técnicos 3 al 6):
+                    </strong> 
+                    Personal técnico en reserva para la atención oportuna de eventualidades y requerimientos extraordinarios, brindando apoyo al equipo técnico fijo cuando sea necesario.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. ORGANIGRAMA -->
+    <section id="organigrama" class="seccion-clara">
+        <div class="contenido-seccion">
+            <h2>Estructura Organizacional</h2>
+            <p style="text-align:center; margin-bottom:40px; color: var(--text-muted);">Organigrama general de Grupo Cosiam y plantilla operativa dedicada exclusivamente a las instalaciones de Toyota.</p>
+            
+            <div class="fila" style="align-items: flex-start; gap: 40px;">
+                
+                <!-- Columna 1: Organigrama General (Cosiam) -->
+                <div class="col" style="flex: 1.5; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: center;">
+                    <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; font-size: 22px; margin-bottom: 20px; border-bottom: 3px solid var(--accent-red); display: inline-block; padding-bottom: 5px;">
+                        <i class="fa-solid fa-sitemap" style="color: var(--accent-red);"></i> Estructura Grupo Cosiam
+                    </h3>
+                    <!-- Imagen del organigrama general -->
+                    <img src="./img/organigrama-cosiam.png" alt="Organigrama General Grupo Cosiam" style="width: 100%; height: auto; max-width: 800px; display: block; margin: 0 auto; border-radius: 8px;">
+                </div>
+
+                <!-- Columna 2: Organigrama Proyecto Toyota -->
+                <div class="col" style="flex: 1; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); text-align: center;">
+                    <h3 style="color: var(--brand-blue-dark); font-family: 'Righteous', cursive; font-size: 22px; margin-bottom: 20px; border-bottom: 3px solid var(--accent-red); display: inline-block; padding-bottom: 5px;">
+                        <i class="fa-solid fa-people-group" style="color: var(--accent-red);"></i> Proyecto Toyota
+                    </h3>
+                    <!-- Imagen del organigrama específico -->
+                    <img src="./img/organigrama-toyota.png" alt="Organigrama Proyecto Toyota" style="width: 100%; height: auto; max-width: 400px; display: block; margin: 0 auto; border-radius: 8px;">
+                </div>
+
+            </div>
+
+            <!-- Botón para ver/descargar el PDF con los Organigramas -->
+            <div style="text-align: center; margin-top: 50px;">
+                <button onclick="abrirPDF(event, 'pdfs/Organigrama_Cosiam.pdf')" class="pdf-btn" style="padding: 14px 25px; background-color: var(--brand-blue-dark); color: #ffffff; border: none; font-size: 16px;">
+                    <i class="fa-solid fa-file-pdf" style="color: var(--accent-red); margin-right: 8px; font-size: 18px;"></i> Ver y Descargar Organigramas (PDF)
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- 10. ESLOGAN -->
+    <section id="eslogan" class="eslogan-banner">
+        <div class="contenido-seccion" style="text-align: center;">
+            <h2 style="color: #fff; margin: 0; font-size: 38px;">"En Grupo COSIAM somos una empresa mexicana especializada en mantenimiento de equipos, comprometida con brindar soluciones confiables y atención técnica especializada para asegurar la continuidad de sus operaciones, maximizar la vida útil de sus equipos y disminuir costos de operación."</h2>
+        </div>
+    </section>
+
+    <!-- 11. CONTACTO Y DIRECTORIO -->
+    <section id="contacto" class="seccion-clara contacto">
+        <div class="contenido-seccion">
+            <h2>Directorio de Contacto</h2>
+            <p style="text-align:center; margin-bottom:50px; color: var(--text-muted);">Equipo estratégico a su entera disposición para la gestión y seguimiento del proyecto.</p>
+            
+            <div class="contenedor-tarjetas-contacto">
+                
+                <!-- Contacto 1: Director Operativo -->
+                <div class="card-contacto">
+                    <img src="./img/logo.jpg" alt="Logo Cosiam" class="logo-contacto-card">
+                    <h3 style="font-size: 19px;">German Enciso</h3>
+                    <h4>Director Operativo</h4>
+                    <div class="contacto-datos">
+                        <p><i class="fa-solid fa-mobile-screen text-blue"></i> 477 241 7744</p>
+                        <p><i class="fa-solid fa-envelope text-blue"></i> d.operativo@grupocosiam.com</p>
+                    </div>
+                </div>
+
+                <!-- Contacto 2: Directora Comercial -->
+                <div class="card-contacto">
+                    <img src="./img/logo.jpg" alt="Logo Cosiam" class="logo-contacto-card">
+                    <h3 style="font-size: 19px;">Araceli Osorno</h3>
+                    <h4>Directora Comercial</h4>
+                    <div class="contacto-datos">
+                        <p><i class="fa-solid fa-mobile-screen text-blue"></i> 477 241 7743</p>
+                        <p><i class="fa-solid fa-envelope text-blue"></i> d.comercial@grupocosiam.com</p>
+                    </div>
+                </div>
+
+                <!-- Contacto 3: Ventas (Diana) -->
+                <div class="card-contacto">
+                    <img src="./img/logo.jpg" alt="Logo Cosiam" class="logo-contacto-card">
+                    <h3 style="font-size: 19px;">Diana Paola López</h3>
+                    <h4>Ventas y Atención</h4>
+                    <div class="contacto-datos">
+                        <p><i class="fa-solid fa-mobile-screen text-blue"></i> 479 241 7740</p>
+                        <p><i class="fa-solid fa-envelope text-blue"></i> a.comercial2@grupocosiam.com</p>
+                    </div>
+                </div>
+
+                <!-- Contacto 4: Gerente Administrativo y Finanzas -->
+                <div class="card-contacto">
+                    <img src="./img/logo.jpg" alt="Logo Cosiam" class="logo-contacto-card">
+                    <h3 style="font-size: 19px;">German Fernando Enciso</h3>
+                    <h4>Gerente Administrativo y Finanzas</h4>
+                    <div class="contacto-datos">
+                        <p><i class="fa-solid fa-mobile-screen text-blue"></i> 477 367 8671</p>
+                        <p><i class="fa-solid fa-envelope text-blue"></i> it@grupocosiam.com</p>
+                    </div>
+                </div>
+
+                <!-- Contacto 5: Gerente Operativo -->
+                <div class="card-contacto">
+                    <img src="./img/logo.jpg" alt="Logo Cosiam" class="logo-contacto-card">
+                    <h3 style="font-size: 19px;">Christian Andree Enciso</h3>
+                    <h4>Gerente Operativo</h4>
+                    <div class="contacto-datos">
+                        <p><i class="fa-solid fa-mobile-screen text-blue"></i> 477 432 1255</p>
+                        <p><i class="fa-solid fa-envelope text-blue"></i> admon.operativa@grupocosiam.com</p>
+                    </div>
+                </div>
+
+                <!-- Contacto 6: Recursos Humanos -->
+                <div class="card-contacto">
+                    <img src="./img/logo.jpg" alt="Logo Cosiam" class="logo-contacto-card">
+                    <h3 style="font-size: 19px;">Yessica Monserrat Barrios</h3>
+                    <h4>Recursos Humanos</h4>
+                    <div class="contacto-datos">
+                        <p><i class="fa-solid fa-mobile-screen text-blue"></i> 477 890 1157</p>
+                        <p><i class="fa-solid fa-envelope text-blue"></i> rh@grupocosiam.com</p>
+                    </div>
+                </div>
+
+                <!-- Contacto 7: TI (Fabricio) -->
+                <div class="card-contacto">
+                    <img src="./img/logo.jpg" alt="Logo Cosiam" class="logo-contacto-card">
+                    <h3 style="font-size: 19px;">Ing. Fabricio Cárdenas</h3>
+                    <h4>TI y Soporte Técnico</h4>
+                    <div class="contacto-datos">
+                        <p><i class="fa-solid fa-mobile-screen text-blue"></i> 477 138 7230</p>
+                        <p><i class="fa-solid fa-envelope text-blue"></i> auxti@grupocosiam.com</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#inicio" class="arriba">
+            <i class="fa-solid fa-angles-up"></i>
+        </a>
+        <p style="margin-top:20px;">Cosiam x Toyota - Mantenimiento Preventivo 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Ventana Modal para Mostrar el Calendario en el Navegador -->
+    <div id="modal-calendario" class="modal-overlay" onclick="cerrarCalendarioModal(event)">
+        <div class="modal-contenido" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calendar-days text-red"></i> Calendario Anual de Servicios 2026-2027</h3>
+                <button onclick="cerrarCalendarioModal()" class="modal-cerrar">&times;</button>
+            </div>
+            
+            <!-- Pestañas para cambiar entre comedores -->
+            <div class="modal-tabs">
+                <button class="tab-btn active" onclick="cambiarComedorModal('central')">Comedor Central</button>
+                <button class="tab-btn" onclick="cambiarComedorModal('prensas')">Comedor Prensas</button>
+                <button class="tab-btn" onclick="cambiarComedorModal('ensamble')">Comedor Ensamble</button>
+            </div>
+
+            <!-- Contenedor de la Tabla -->
+            <div class="modal-body-table">
+                <table id="tabla-calendario-datos">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Modelo, Serie y Marca del Equipo</th>
+                            <th>Ubicación</th>
+                            <th>Frecuencia</th>
+                            <th>Oct</th>
+                            <th>Nov</th>
+                            <th>Dic</th>
+                            <th>Ene</th>
+                            <th>Feb</th>
+                            <th>Mar</th>
+                            <th>Abr</th>
+                            <th>May</th>
+                            <th>Jun</th>
+                            <th>Jul</th>
+                            <th>Ago</th>
+                            <th>Sep</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-calendario">
+                        <!-- Los datos se cargan dinámicamente con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <style>
+            /** 1--Base y variables Premium (Light/Blue Mode) */
+    @import url('https://fonts.googleapis.com/css2?family=Righteous&family=Work+Sans:wght@100;300;400;500;600;800&display=swap');
+
+    :root {
+        /* Paleta Corporativa Blanca/Azul con Rojo Terciario */
+        --bg-main: #ffffff; 
+        --bg-panel: #ffffff;
+        --bg-panel-alt: #f4f7f6;
+        --brand-blue: #0056b3; 
+        --brand-blue-dark: #003d82; 
+        --accent-red: #EB0A1E; /* Rojo Toyota como acento terciario */
+        --text-main: #222222; 
+        --text-muted: #555555; 
+        --border-color: #e0e0e0; 
+    }
+
+    * {
+        box-sizing: border-box;
+        font-family: 'Work Sans', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        background-color: var(--bg-main);
+        /* Patrón de puntos grises sobre fondo blanco/degradado */
+        background-image: 
+            radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, #ffffff 0%, #eef1f5 100%);
+        background-size: 30px 30px, 100% 100%;
+        background-attachment: fixed;
+        color: var(--text-main);
+    }
+
+    .text-blue { color: var(--brand-blue); }
+    .text-dark { color: #111111; }
+    .text-red { color: var(--accent-red) !important; }
+
+    /* Secciones con contraste limpio y luminoso */
+    .seccion-oscura { 
+        /* Degradado gris muy claro (reemplaza al negro antiguo) */
+        background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+        padding: 90px 20px; 
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .seccion-clara { 
+        /* Blanco puro con sombra interna sutil */
+        background: #ffffff;
+        padding: 90px 20px; 
+        box-shadow: inset 0 15px 40px rgba(0, 0, 0, 0.02); 
+    }
+
+    .contenido-seccion { max-width: 1100px; margin: auto; }
+    .contenido-seccion h2 { 
+        font-family: 'Righteous', cursive; 
+        text-align: center; 
+        padding: 0 0 20px 0; 
+        font-size: 42px; 
+        letter-spacing: 1px;
+        color: var(--brand-blue-dark);
+    }
+
+    /** 2-Header (Glassmorphism Claro) */
+    .contenedor-header {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        border-top: 4px solid var(--accent-red); /* Acento terciario */
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .contenedor-header header {
+        max-width: 1100px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 20px;
+    }
+
+    /* Ajuste para el enlace del logo en el header */
+    .logo a {
+        display: flex;
+        align-items: center;
+        gap: 15px; /* Espacio entre el logo y "x TOYOTA" */
+        font-family: 'Righteous', cursive;
+        font-size: 26px;
+        color: var(--text-main);
+        text-decoration: none;
+        letter-spacing: 1px;
+    }
+
+    /* Control de tamaño para el Logo en el Menú Superior */
+    .logo-header {
+        height: 45px; 
+        width: auto;
+        object-fit: contain;
+    }
+
+    /* Control de tamaño y placa para el Logo en el Banner Principal */
+    .logo-banner {
+        height: 90px;
+        width: auto;
+        margin-bottom: 25px;
+        border-radius: 8px; /* Suaviza las esquinas del JPG */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Efecto de placa flotante sobre el fondo oscuro */
+        background-color: #fff; /* Asegura un blanco puro de fondo */
+        padding: 5px; /* Crea un marco limpio alrededor del logo */
+    }
+
+    /* Ajuste móvil para el logo del banner */
+    @media screen and (max-width: 700px) {
+        .logo-banner {
+            height: 60px;
+        }
+    }
+
+    nav ul { display: flex; align-items: center; }
+    nav ul li { list-style: none; }
+    nav ul li a {
+        color: #444444; /* Letras oscuras */
+        text-decoration: none;
+        font-weight: 600;
+        margin: 5px 12px;
+        padding: 5px 0;
+        transition: .3s;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    nav ul li a:hover, nav ul li a.active { 
+        color: var(--brand-blue); 
+    }
+
+    .menu-toggle { display: none; font-size: 28px; color: var(--text-main); cursor: pointer; }
+
+    /** 3-Inicio (Banner con imagen y degradado corporativo) */
+    .inicio {
+        /* Degradado con menor intensidad y mayor transparencia */
+        background: linear-gradient(135deg, rgba(10, 25, 47, 0.45) 0%, rgba(200, 0, 15, 0.35) 100%), url('./img/fondo.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .inicio .contenido-banner {
+        padding: 40px;
+        margin: auto;
+        text-align: center;
+        max-width: 900px; /* Un poco más ancho para que quepa bien el nuevo título */
+    }
+
+    .inicio .contenido-banner h1 { 
+        font-size: 55px; /* Ligeramente más pequeño para el título largo */
+        font-family: 'Righteous', cursive; 
+        margin-bottom: 20px; 
+        color: #ffffff; /* Texto blanco puro */
+        text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.5); /* Sombra para legibilidad impecable */
+        line-height: 1.2;
+    }
+
+    .inicio .contenido-banner h2 { 
+        font-size: 22px; 
+        font-weight: 500; 
+        margin-bottom: 50px; 
+        color: #f0f0f0;
+        text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-azul {
+        background-color: var(--brand-blue);
+        border: 2px solid var(--brand-blue);
+        padding: 15px 30px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 600;
+        transition: .3s;
+        border-radius: 5px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-azul:hover { 
+        background-color: transparent; 
+        color: #ffffff;
+        border-color: #ffffff;
+    }
+
+    /** Utilidades Grid y Tarjetas */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+    /* Tarjetas Blancas con sombra suave */
+    .kpi-card, .info-panel, .item, .acordeon-item { 
+        background: var(--bg-panel); 
+        border: 1px solid var(--border-color); 
+        border-radius: 10px; 
+        box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+    }
+
+    .kpi-card { text-align: center; padding: 30px; border-bottom: 4px solid var(--brand-blue);}
+    .kpi-card i { font-size: 40px; color: var(--brand-blue); margin-bottom: 15px; }
+    .kpi-card h3, .kpi-card h4 { font-family: 'Righteous'; font-size: 24px; margin-bottom: 10px; color: var(--brand-blue-dark);}
+    .kpi-card p { color: var(--text-muted); }
+
+    .info-panel { padding: 25px; border-left: 4px solid var(--brand-blue); }
+    .info-panel h4 { color: var(--brand-blue-dark); margin-bottom: 10px; font-size: 18px; }
+    .info-panel p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+
+    /** SOW (Estilos CV adaptados a Light Mode) */
+    .fila { display:flex; justify-content: space-between; }
+    .fila .col { width: 50%; padding: 0 20px; }
+    .fila .col h3 { font-size: 26px; font-family: 'Righteous'; margin-bottom: 25px; color:var(--brand-blue-dark);}
+    .item { padding: 25px; margin-bottom: 30px; }
+    .item h4 { font-size: 20px; margin-bottom: 5px; color: var(--brand-blue-dark);}
+    .item .lugar { display: block; color: var(--brand-blue); font-weight: bold; margin-bottom: 10px;}
+    .item p { color: var(--text-muted); }
+
+    /** Acordeón de Inventario */
+    .acordeon-contenedor { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+    .acordeon-cabecera {
+        width: 100%; padding: 20px 25px; background-color: var(--bg-panel); border: none;
+        color: var(--text-main); font-size: 18px; font-weight: 600; text-align: left;
+        display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.3s;
+    }
+    .acordeon-cabecera:hover { background-color: #f4f7f6; }
+    .icono-giro { transition: transform 0.3s ease; color: var(--text-muted); }
+    .acordeon-cabecera.activa .icono-giro { transform: rotate(180deg); color: var(--brand-blue); }
+    .acordeon-contenido { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background-color: #fafbfc; border-top: 1px solid var(--border-color);}
+    .desglose-grid { padding: 25px; }
+    .desglose-grid ul { list-style: none; }
+    .desglose-grid ul li { margin-bottom: 15px; font-size: 15px; color: var(--text-muted); line-height: 1.5; position: relative; padding-left: 20px; }
+    .desglose-grid ul li::before { content: '►'; position: absolute; left: 0; color: var(--brand-blue); font-size: 12px; top: 4px; }
+
+    /** Personal (Barras de Horario) */
+    .skill > span { font-weight: 600; display: block; margin-bottom: 10px; color: var(--text-main); }
+    .barra-skill { height: 10px; width: 100%; background-color: #e0e0e0; position: relative; margin-bottom: 30px; border-radius: 5px;}
+    .progreso { background-color: var(--brand-blue); position: absolute; top: 0; left: 0; height: 10px; width: 0; transition: width 1.5s ease; border-radius: 5px; animation: llenarBarra 1.5s ease-in-out forwards;}
+    @keyframes llenarBarra {
+        from {
+            max-width: 0%;
+        }
+        to {
+            max-width: 100%; /* Permite que crezca hasta el ancho (width) definido en el estilo inline del HTML */
+        }
+    }
+    .barra-skill span {
+        position: absolute; height: 35px; width: 35px; background-color: var(--brand-blue); color: #fff;
+        border-radius: 50px; line-height: 35px; text-align: center; top: -12px; right: -15px; font-size: 12px; font-weight: bold;
+    }
+
+    /** Propuesta de Inversión */
+    .pricing-galeria { display:flex; justify-content:center; gap: 20px; margin-bottom: 40px;}
+    .price-card {
+        background: #ffffff; border: 2px solid var(--border-color); border-radius: 10px; padding: 40px 20px;
+        text-align: center; cursor: pointer; transition: 0.3s; width: 30%; position: relative;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .price-card:hover { transform: translateY(-5px); border-color: #999;}
+    .active-price { 
+        border-color: var(--brand-blue); 
+        box-shadow: 0 15px 35px rgba(0, 86, 179, 0.15); 
+        transform: scale(1.02);
+    }
+    .badge-recomendado {
+        position:absolute; top:-15px; left:50%; transform:translateX(-50%);
+        background: var(--accent-red); 
+        padding: 5px 15px; 
+        border-radius: 20px; 
+        font-size: 12px; 
+        font-weight:bold; 
+        color: #fff;
+        box-shadow: 0 5px 15px rgba(235, 10, 30, 0.3);
+    }
+    .overlay-price h3 { font-family: 'Righteous'; font-size: 28px; margin-bottom: 5px; color: var(--brand-blue-dark);}
+    .subtitle-price { color: var(--brand-blue); font-weight: bold; margin-bottom: 20px;}
+
+    .results-dashboard { display:flex; gap:30px; justify-content: center;}
+    .result-box { background: #ffffff; padding: 30px; border-radius: 10px; text-align: center; flex:1; max-width:400px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.03);}
+    .result-box h4 { margin-bottom: 15px; font-size: 14px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;}
+    .result-box.highlight { border-color: var(--brand-blue); background: rgba(0, 86, 179, 0.05); }
+    #display-price, #display-savings { font-family: 'Righteous'; font-size: 40px; color: var(--brand-blue-dark);}
+
+    /** Contacto */
+    .info-contacto-card {
+        background: #ffffff; padding: 50px; border-radius: 15px; text-align: center;
+        border: 1px solid var(--border-color); box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+    .profile-initials {
+        width: 100px; height: 100px; border-radius: 50%; background: var(--brand-blue);
+        margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 20px rgba(0, 86, 179, 0.2);
+    }
+    .profile-initials span { font-family:'Righteous'; font-size: 40px; color:#fff;}
+    .info-contacto-card ul li { color: var(--text-muted); }
+
+    /** Footer */
+    footer { background-color: #111111; color: #fff; padding: 50px 0 30px 0; text-align: center; position: relative; width: 100%; border-top: 4px solid var(--brand-blue);}
+    footer .arriba {
+        display: block; width: 50px; height: 50px; background-color: var(--brand-blue);
+        color: #fff; position: absolute; left: 50%; transform: translateX(-50%); top: -25px;
+        border-radius: 50%; line-height: 50px; font-size: 18px; box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+    }
+
+    /** Responsiva */
+    @media screen and (max-width: 980px) {
+        .menu-toggle { display: block; color: var(--text-main);}
+        nav { display: none; position: absolute; top: 70px; right: 0; width: 100%; background-color: #ffffff; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-bottom: 1px solid var(--border-color);}
+        nav.active { display: block; }
+        nav ul { flex-direction: column; align-items: center; }
+        nav ul li { width: 100%; text-align: center; border-bottom: 1px solid #eee; margin:0;}
+        nav ul li a { display:block; padding: 15px; margin:0;}
+        
+        .fila { display:block; }
+        .fila .col { width: 100%; padding: 0; margin-bottom: 30px;}
+        .grid-3, .grid-2, .pricing-galeria, .results-dashboard { display: block;}
+        .kpi-card, .info-panel, .price-card, .result-box { margin-bottom: 20px; width: 100%; max-width:100%;}
+    }
+
+    /** Sección Calendario (Grid 12 meses) */
+    .calendario-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .mes-badge {
+        background-color: var(--bg-main);
+        border: 1px solid var(--border-color);
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 600;
+        color: var(--brand-blue-dark);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    @media screen and (max-width: 700px) {
+        .calendario-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /** Sección Eslogan */
+    .eslogan-banner {
+        background: linear-gradient(135deg, var(--brand-blue-dark) 0%, var(--brand-blue) 100%);
+        padding: 100px 20px;
+        box-shadow: inset 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /** Botones PDF para sección de Inversión */
+    .pdf-links {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .pdf-title {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    /** Botones PDF idénticos a la referencia */
+    .pdf-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px; 
+        width: 100%;
+        padding: 12px 15px; /* Más altura, igual a la imagen */
+        background-color: #f8f9fa; /* Fondo gris muy claro */
+        color: var(--brand-blue-dark); /* Texto azul oscuro */
+        text-decoration: none;
+        font-size: 15px; 
+        font-weight: 700; /* Letra un poco más gruesa */
+        border-radius: 8px; /* Bordes ligeramente más redondeados */
+        border: 1px solid #dcdcdc; /* Borde sutil gris */
+        transition: all 0.3s ease;
+        cursor: pointer; 
+        font-family: 'Work Sans', sans-serif;
+    }
+
+    .pdf-btn i {
+        color: var(--accent-red); /* Icono en rojo Toyota */
+        font-size: 18px; 
+    }
+
+    /* Efecto Hover (Cuando pasas el ratón) */
+    .pdf-btn:hover {
+        background-color: var(--brand-blue); /* Fondo azul sólido */
+        color: #ffffff; /* Texto blanco */
+        border-color: var(--brand-blue);
+    }
+
+    .pdf-btn:hover i {
+        color: #ffffff; /* El icono también se vuelve blanco */
+    }
+
+    /** Estilos para Listas de Alcance (Forzar color oscuro) */
+    .lista-alcance {
+        list-style-type: disc;
+        padding-left: 20px;
+        color: #111111 !important; 
+        line-height: 1.6;
+    }
+
+    .lista-alcance li {
+        margin-bottom: 12px;
+        font-size: 15px;
+    }
+
+    .lista-alcance strong {
+        color: #000000 !important; /* Negro puro */
+    }
+
+    /** Tarjetas de Beneficios (Forzar color oscuro) */
+    .card-beneficio-clean p {
+        font-size: 14px;
+        color: #111111 !important; 
+        line-height: 1.5;
+        padding: 0 10px;
+    }
+
+    /** Tarjetas de Beneficios (Estilo Clean borders) */
+    .card-beneficio-clean {
+        background: #ffffff;
+        border: 1px solid #eaeaea; /* Borde gris muy suave */
+        border-radius: 12px;
+        padding: 40px 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-beneficio-clean:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-beneficio-clean i {
+        font-size: 38px;
+        margin-bottom: 15px;
+        color: var(--accent-red); /* Icono Rojo */
+    }
+
+    .card-beneficio-clean h4 {
+        font-family: 'Righteous', cursive;
+        font-size: 22px;
+        color: var(--brand-blue-dark); /* Título Azul */
+        margin-bottom: 10px;
+    }
+
+    .card-beneficio-clean p {
+        font-size: 14px;
+        color: #b0b0b0; /* Texto gris claro como en la imagen de referencia */
+        line-height: 1.5;
+        padding: 0 10px;
+    }
+
+    /** Cuadrícula de 4 columnas para los beneficios */
+    .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    /* Responsividad para tablets y móviles */
+    @media screen and (max-width: 980px) {
+        .grid-4 {
+            grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablet */
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        .grid-4 {
+            grid-template-columns: 1fr; /* 1 columna en celulares */
+        }
+    }
+
+    /** Estilos para la Ventana Modal del Calendario Excel */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .modal-contenido {
+        background-color: #ffffff;
+        width: 95%;
+        max-width: 1200px;
+        height: 85vh;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        overflow: hidden;
+        animation: fadeInModal 0.3s ease;
+    }
+
+    @keyframes fadeInModal {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+        background-color: var(--brand-blue-dark);
+        color: #ffffff;
+        padding: 20px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        font-family: 'Righteous', cursive;
+        font-size: 20px;
+    }
+
+    .modal-cerrar {
+        background: none;
+        border: none;
+        color: #ffffff;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .modal-tabs {
+        display: flex;
+        background-color: #f1f3f5;
+        padding: 10px 20px;
+        gap: 10px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .tab-btn {
+        padding: 8px 20px;
+        border: none;
+        background-color: transparent;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: 6px;
+        color: var(--text-muted);
+        transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+        background-color: var(--brand-blue);
+        color: #ffffff;
+    }
+
+    .modal-body-table {
+        flex: 1;
+        overflow-y: auto; /* Scroll vertical automático */
+        overflow-x: auto; /* Scroll horizontal para los meses */
+        padding: 20px;
+        background-color: #fff;
+    }
+
+    #tabla-calendario-datos {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    #tabla-calendario-datos th, #tabla-calendario-datos td {
+        border: 1px solid #e9ecef;
+        padding: 10px;
+        text-align: center;
+    }
+
+    /* Fijar la cabecera de la tabla al hacer scroll hacia abajo */
+    #tabla-calendario-datos th {
+        background-color: #f8f9fa;
+        color: var(--brand-blue-dark);
+        font-weight: 700;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    #tabla-calendario-datos tr:nth-child(even) {
+        background-color: #fcfcfc;
+    }
+
+    /* Botón Rojo Destacado para el Calendario */
+    .btn-calendario-rojo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 420px;
+        padding: 16px 25px;
+        background-color: var(--accent-red);
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 700;
+        font-family: 'Work Sans', sans-serif;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(230, 0, 18, 0.35);
+        transition: all 0.3s ease;
+    }
+
+    .btn-calendario-rojo:hover {
+        background-color: #c5000f;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(230, 0, 18, 0.5);
+    }
+
+    /* =========================================
+    DISEÑO DIRECTORIO DE CONTACTOS MÚLTIPLES
+    ========================================= */
+
+    .contenedor-tarjetas-contacto {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card-contacto {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 30px 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        border-top: 4px solid var(--accent-red);
+        width: 100%;
+        max-width: 320px; /* Tamaño ideal para que entren varias por fila */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-contacto:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .logo-contacto-card {
+        height: 45px;
+        width: auto;
+        object-fit: contain;
+        margin-bottom: 20px;
+    }
+
+    .card-contacto h3 {
+        color: var(--brand-blue-dark);
+        font-family: 'Righteous', cursive;
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .card-contacto h4 {
+        color: var(--accent-red);
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    .contacto-datos {
+        border-top: 1px solid #eaeaea;
+        padding-top: 20px;
+        text-align: left;
+    }
+
+    .contacto-datos p {
+        font-size: 14px;
+        color: #444444;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+    }
+
+    .contacto-datos p i {
+        width: 25px;
+        font-size: 16px;
+        text-align: center;
+        margin-right: 10px;
+    }
+
+    /* =========================================
+    DISEÑO RESPONSIVO (TELÉFONOS Y TABLETS)
+    ========================================= */
+    @media screen and (max-width: 768px) {
+        
+        /* Tipografía y espacios generales */
+        h1 { font-size: 32px !important; }
+        h2 { font-size: 26px !important; }
+        .contenido-seccion { padding: 40px 20px !important; }
+
+        /* Convertir TODO a una sola columna (Aplica para Alcances y REPSE) */
+        .fila {
+            flex-direction: column !important;
+            gap: 30px;
+        }
+        
+        .col {
+            width: 100% !important;
+            padding-right: 0 !important;
+            padding-left: 0 !important;
+        }
+
+        /* Portada (Banner) */
+        .inicio {
+            height: auto !important;
+            min-height: 100vh;
+            padding-top: 120px !important;
+            padding-bottom: 50px !important;
+            text-align: center;
+        }
+
+        /* Ventana Modal del Calendario (Scroll horizontal) */
+        .modal-contenido {
+            width: 95% !important;
+            height: 85vh !important;
+        }
+        
+        .modal-tabs {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            flex: 1 1 100%;
+            margin-bottom: 5px;
+        }
+
+        /* Directorio de Contactos (7 tarjetas alineadas) */
+        .contenedor-tarjetas-contacto {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-contacto {
+            width: 100% !important;
+            max-width: 350px !important;
+            margin-bottom: 15px;
+        }
+
+        /* Botones 100% de ancho */
+        .pdf-btn, .btn-calendario-rojo {
+            width: 100% !important;
+            max-width: 100% !important;
+            font-size: 15px !important;
+            padding: 15px !important;
+            justify-content: center;
+        }
+    }
+
+    /* =========================================
+    ORGANIGRAMA (EQUIPO TOYOTA)
+    ========================================= */
+    .contenedor-organigrama {
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 20px 0;
+    }
+
+    .nodo-principal {
+        display: inline-block;
+        background-color: var(--brand-blue-dark);
+        color: white;
+        padding: 15px 40px;
+        border-radius: 8px;
+        font-size: 20px;
+        font-family: 'Righteous', cursive;
+        border-bottom: 4px solid var(--accent-red);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Dibujo de líneas conectoras para PC */
+    .lineas-conexion {
+        position: relative;
+        height: 30px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .linea-vertical-central {
+        width: 2px;
+        height: 30px;
+        background-color: var(--brand-blue);
+        margin: 0 auto;
+    }
+
+    .linea-horizontal {
+        width: 65%; /* Conecta visualmente las 3 cajas */
+        height: 2px;
+        background-color: var(--brand-blue);
+        margin: 0 auto;
+    }
+
+    /* Fila de los roles */
+    .rama-operativa {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .nodo-hijo {
+        flex: 1;
+        background: #ffffff;
+        padding: 25px 15px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        border-top: 4px solid var(--brand-blue);
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nodo-hijo.rojo {
+        border-top: 4px solid var(--accent-red);
+    }
+
+    .nodo-hijo:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .linea-vertical-hijo {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 30px;
+        background-color: var(--brand-blue);
+    }
+
+    .nodo-hijo i {
+        font-size: 28px;
+        color: var(--accent-red);
+        margin-bottom: 12px;
+    }
+
+    .nodo-hijo h4 {
+        color: var(--brand-blue-dark);
+        font-size: 17px;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    /* Adaptación para Celulares */
+    @media screen and (max-width: 768px) {
+        .linea-horizontal { display: none; }
+        .linea-vertical-hijo { display: none; }
+        .linea-vertical-central { height: 20px; }
+        
+        .rama-operativa {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .nodo-hijo {
+            border-left: 4px solid var(--brand-blue);
+            border-top: none;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+        
+        .nodo-hijo.rojo {
+            border-left: 4px solid var(--accent-red);
+            border-top: none;
+        }
+        
+        .nodo-hijo i {
+            margin-bottom: 0;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+    }
+    </style>
+
+    <script>
+    let menuVisible = false;
+
+    // Función que oculta o muestra el menu (responsivo)
+    function mostrarOcultarMenu() {
+        const nav = document.getElementById("nav");
+        nav.classList.toggle("active");
+    }
+
+    function seleccionar() {
+        document.getElementById("nav").classList.remove("active");
+        menuVisible = false;
+    }
+
+    // Función que aplica las animaciones de las barras de horario (Técnicos)
+    function efectoHabilidades() {
+        var skills = document.getElementById("personal");
+        if(skills) {
+            var distancia_skills = window.innerHeight - skills.getBoundingClientRect().top;
+            if (distancia_skills >= 300) {
+                let habilidades = document.getElementsByClassName("progreso");
+                for (let i = 0; i < habilidades.length; i++) {
+                    const porcentaje = habilidades[i].dataset.width;
+                    if (porcentaje) {
+                        habilidades[i].style.width = porcentaje + "%";
+                    }
+                }
+            }
+        }
+    }
+
+    // Evento Scroll
+    window.onscroll = function() {
+        efectoHabilidades();
+    }
+
+    // Lógica que requiere que el DOM esté cargado (Comparador de Precios y Acordeón)
+    document.addEventListener("DOMContentLoaded", () => {
+        
+        // --- 1. Lógica del Comparador de Inversión ---
+        const priceCards = document.querySelectorAll('.price-card');
+        const displayPrice = document.getElementById('display-price');
+        const displaySavings = document.getElementById('display-savings');
+
+        const formatter = new Intl.NumberFormat('es-MX', {
+            style: 'currency',
+            currency: 'MXN',
+            minimumFractionDigits: 2
+        });
+
+        // Evitamos errores si los elementos no existen en la página
+        if(displayPrice && displaySavings) {
+            displayPrice.style.transition = "opacity 0.2s ease";
+            displaySavings.style.transition = "opacity 0.2s ease";
+        }
+
+        priceCards.forEach(card => {
+            card.addEventListener('click', () => {
+                priceCards.forEach(c => c.classList.remove('active-price'));
+                card.classList.add('active-price');
+
+                const price = parseFloat(card.getAttribute('data-price'));
+                const discount = parseFloat(card.getAttribute('data-discount'));
+
+                displayPrice.style.opacity = 0;
+                displaySavings.style.opacity = 0;
+
+                setTimeout(() => {
+                    displayPrice.textContent = formatter.format(price) + ' MXN';
+                    displaySavings.textContent = discount > 0 ? formatter.format(discount) + ' MXN' : '$0.00 MXN';
+                    
+                    displayPrice.style.opacity = 1;
+                    displaySavings.style.opacity = 1;
+                }, 150);
+            });
+        });
+
+        // --- 2. Lógica del Acordeón de Inventario ---
+        const acordeones = document.querySelectorAll(".acordeon-cabecera");
+
+        acordeones.forEach(acordeon => {
+            acordeon.addEventListener("click", function() {
+                // Alternar clase activa para girar la flecha
+                this.classList.toggle("activa");
+
+                // Obtener el div de contenido asociado
+                const contenido = this.nextElementSibling;
+
+                // Animación de abrir/cerrar
+                if (contenido.style.maxHeight) {
+                    contenido.style.maxHeight = null;
+                } else {
+                    contenido.style.maxHeight = contenido.scrollHeight + "px";
+                }
+            });
+        });
+
+    }); // <-- Aquí cerramos correctamente el DOMContentLoaded
+
+    // Función para abrir PDFs desde las tarjetas sin disparar la selección de la propuesta
+    function abrirPDF(event, rutaArchivo) {
+        // Detiene la propagación del clic para que no seleccione la tarjeta de fondo
+        event.stopPropagation();
+        
+        // Abre el PDF en una pestaña nueva
+        window.open(rutaArchivo, '_blank');
+    }
+
+    const datosCalendarioComedores = {
+    'central': [
+        {id:1, equipo:"Bascula de Plataforma Torrey, Modelo: EQM-400/800, Serie: L21-004255", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:2, equipo:"Bascula Gramera 1, Modelo: S/M, Serie: AAR7.8675-1499", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:3, equipo:"Bascula Gramera 2, Modelo: S/M, Serie: BAR7-9675-1125", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:4, equipo:"Bascula Gramera 3, Modelo: S/M, Serle: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:5, equipo:"Batidora Hobart, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:6, equipo:"Cafetera Simonelli Dely, Modelo:AURELIA, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:7, equipo:"Extractor de Jugo 1 International, Modelo: S/M Serle: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:8, equipo:"Extractor de Jugo 2 International, Modelo: S/M Serle: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:9, equipo:"Horno de Microondas 1 Menu Master, Modelo: MMS10TS, Serle: 1908131205", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:10, equipo:"Horno de Microondas 2 Menu Master, Modelo: MMS10TS, Serie: 1903400022", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:11, equipo:"Horno de Microondas 3 Menu Master, Modelo: MMS10TS, Serie: 1907131214", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:12, equipo:"Horno de Microondas 4 Migsa, Modelo: MC12D, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:13, equipo:"Horno de Microondas 5 Sharp, Modelo: R-21LVF, Serie: 105130", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:14, equipo:"Horno de Microondas 6 Amana, Modelo: RMS10TS, Serie: 1808402567", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:15, equipo:"Horno de Microondas 7 Amana, Modelo: RMS10TS, Serie: 1808402704", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:16, equipo:"Horno de Microondas 8 Amana, Modelo: RMS10TS, Serie: 1808402643", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:17, equipo:"Lava Loza Hobar, Modelo: CLPS86EN, Serie: 85-1105768", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:18, equipo:"Lava Manos 1, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:19, equipo:"Lava Manos 2, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:20, equipo:"Lava Manos 3, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:21, equipo:"Lava Manos 4, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:22, equipo:"Lava Manos 5, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:23, equipo:"Lava Manos 6, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:24, equipo:"Licuadora 1 Internacional, Modelo:S/M, Serle: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:25, equipo:"Licuadora 2 Internacional, Modelo:S/M, Serle: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:26, equipo:"Licuadora Blendtec, Modelo: ICB5CONNOISSEUR825, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:27, equipo:"Maquina de agua Crathco 1, Modelo:CS-3L-16, Serle: T476363", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:28, equipo:"Maquina de agua Crathco 2, Modelo:CS-3L-16, Serie: T4764407", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:29, equipo:"Maquina de agua Crathco 3, Modelo:CS-3L-16, Serle: T476361", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:30, equipo:"Maquina de agua Crathco 4, Modelo:CS-3L-16, Serie: T476370", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:31, equipo:"Pela Papas Hobart, Modelo:S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:32, equipo:"Plancha Para Tortas Migsa, Modelo: PS-1220-15, Serie: 196100803", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:33, equipo:"Procesador de Alimentos Migsa, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:34, equipo:"Procesador de Alimertos Hobar, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:35, equipo:"Tarja 1 dos Tinas una Mescladora, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:36, equipo:"Tarja 2 dos Tinas una Mescladora, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:37, equipo:"Tarja 3 tinas 2 Mescladoras, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:38, equipo:"Tarja de Almacen tres Mezclado, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:39, equipo:"Tarja de Quimicos, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:40, equipo:"Tarja Deli una Mescladora, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:41, equipo:"Tarja dos Tinas Tres Mescladoras, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:42, equipo:"Tarja una tina una mescladora, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:43, equipo:"Tren de arrastre Lava Loza, Modelo: S/M, Serle: 1213603", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:44, equipo:"Turbo Licuador 1 Dynamic, Modelo:S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:45, equipo:"Turbo Licuador 2 Torrey, Modelo:S/M, Serle: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:46, equipo:"Calentador de Agua a Gas Calorex, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:47, equipo:"Conservador Termico 1, Modelo: PS-1220-15, Serie: 196100804", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:48, equipo:"Conservador Termico 3, Modelo: PS-1220-17, Serle: 196100802", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:49, equipo:"Estufa Vulcan S/M, Modelo:S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:50, equipo:"Estufon Coritat 6 Quemadores, Modelo:S/M, Serle: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:51, equipo:"Freidora Frymaster dos tinas, Modelo: FPPH255SC Serle: 1901ID0037", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:52, equipo:"Marmita 1 Inter MGV40, Modelo: 9191.41 Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:53, equipo:"Marmita 2 Inter MGV.40, Modelo: 9191.5 Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:54, equipo:"Marmita 3 Inter MGV40, Modelo: 9191.3 Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:55, equipo:"Plancha 1 Vulcano, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:56, equipo:"Plancha 2 Vulcano, Modelo: S/M Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:57, equipo:"Plancha 3 Vulcano, Modelo: S/M Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:58, equipo:"Plancha 4 Vulcano, Modelo: S/M Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:59, equipo:"Sarteneta 1 Inter, Modelo: SG-4 Serle: 9191.2", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:60, equipo:"Sarteneta 2 Inter, Modelo: SG-4 Serie: 9191.1", ubicacion:"COMEDOR CENTRAL", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:61, equipo:"Baul Refrigerado 1 Traulsen Modelo: UPT4818-LR, Serie:T48346L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:62, equipo:"Cubicadora Monitowoc, Modelo: IDT1200A-261, Serie: 1120843853", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:63, equipo:"Horno Rational 1 Gas Natural Modelo: SCCWE101G, Serie: G11SI19012726391", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:64, equipo:"Horno Rational 2 Gas Natural, Modelos: SCCWE102G, Serie: G12SI19052747483", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:65, equipo:"Horno Unox Modelo: XESW-03HS-MDDS, Serie: 2021C0016961", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:66, equipo:"Linea de Servicio 1 Caliente Gas natural Modelo: S/M, Serie:S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:67, equipo:"Linea de Servicio 1 refrigerada Modelo: S/M, Serie:S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:68, equipo:"Linea de Servicio 2 Caliente Gas natura Modelo: S/M, Serie:S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:69, equipo:"Linea de Servicio 2 refrigerada Modelo: S/M, Serie:S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:70, equipo:"Linea de Servicio 3 Caliente Gas natural Modelo: S/M, Serle:S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:71, equipo:"Linea de Servidio 3 refrigerada Modelo: S/M, Serie:S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:72, equipo:"Maquina de Hielo Monitowoc, Modelo: 1DT1200A-261 Serle: 1120843853", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:73, equipo:"Mesa Fria 1 Trauisen Dely Modelo: UHT48-LR, Serle:T446210K18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:74, equipo:"Mesa Fria 2 Traulsen Linea Modelo: UPT4818-LR , Serie:T48346L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:75, equipo:"Modulo de Extraccion Secci Estufones, Modelo:S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:76, equipo:"Modulo de Extraccion Secdi Planchas, Modelo: S/M, Serie: S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:77, equipo:"Molino de Café, Modelo: MDXS OD, Serie: NS1012142569083", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:78, equipo:"Mostrador exhibidor de productos Dely, Modelo: S/M Serie: S/S", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:79, equipo:"Refrigerador 1 Trausen Abatidor de Tem, Modelo: TBC13 Serie: 49333L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:80, equipo:"Refrigerador 2 Trausen, Modelo: G10010, Serie: T49058L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:81, equipo:"Refrigerador 3 Trausen, Modelo: G12010, Serie: T48847L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:82, equipo:"Refrigerador 4 Trausen, Modelo: G10010, Serie: T49066L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:83, equipo:"Refrigerador 5 Trausen, Modelo: G10010, Serie: T49193L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:84, equipo:"Refrigerador 6 Trausen, Modelo: G10011, Serie: T49194L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:85, equipo:"Refrigerador 7 Trausen, Modelo: G20010, Serie: T48891L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:86, equipo:"Refrigerador tipo Baul 1, Modelo: UPT4818-LR, Serie: T48343L18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:87, equipo:"Refrigerador tipo Baul 2, Modelo: UH172-LR, Serle: T34671H18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:88, equipo:"Refrigerador tipo Baul 3, Modelo: UHT72-LR, Serie: T30719G18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:89, equipo:"Refrigerador tipo Baul 4, Modelo: UHT72-LR, Serie: T43921K18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:90, equipo:"Refrigerador tipo Baul 5, Modelo: UH172-LR, Serie: T22323E18", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:91, equipo:"Vitrina Refrigerada Federal Dely Modelo: S/M, Serie:S/N", ubicacion:"COMEDOR CENTRAL", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+    ],
+    'prensas': [
+        {id:1, equipo:"Bascula Gramera Rhino, Modelo: DGN.312.02.2016.2334, Serie: BAR7-9675-1128", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:2, equipo:"Cafetera Ascaso, Modelo: 4623", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:3, equipo:"Cafetera BUNN, Modelo: ICB TWIN SH, 120/240 V SST, Serie: ICBT067403", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:4, equipo:"Cafetera Caffenio, Modelo: ESV3R, Serie: MEX 94911950", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:5, equipo:"Gratinadora HATCO 1, Modelo: GRAH-48 Serie: 9388492204", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:6, equipo:"Gratinadora HATCO 2, Modelo: GRAH-48 Serie: 9870672219", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:7, equipo:"Gratinadora HATCO 3, Modelo: GRAH-48 Serie: 9870682219", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:8, equipo:"Gratinadora HATCO 4, Modelo: GRAH-48 Serie: 9870662219", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:9, equipo:"Gratinadora HATCO 5, Modelo: GRAH-48 Serie: 9388482204", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:10, equipo:"Gratinadora HATCO 6, Modelo: GRAH-48, Serie: 9388472204", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:11, equipo:"Lava Loza Electrica Asber, Modelo: EASY-120ICW, Serie: 8102454858", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:12, equipo:"Lava Manos rodilla 1, Modelo:S/M, Serie: S/S.", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:13, equipo:"Lava Manos rodilla 2, Modelo:S/M, Serie: S/S", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:14, equipo:"Maquina de Agua 1 Crathco, Modelo: Mod.D35-4, Serie: T538048", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:15, equipo:"Maquina de Agua 2 Crathco, Modelo: Mod.D35-4, Serie: T538050", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:16, equipo:"Maquina de Agua 3 Crathco, Modelo: Mod.D35-4, Serie: T538049", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:17, equipo:"Plancha de Tortas Dely Single Panini Grill, Modelo: GH-811E, Serie: 21204", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:18, equipo:"Tarja 1 Una Tina una Mescladora, Modelo:S/M, Serie: S/S.", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:19, equipo:"Tarja 3 de dos Tina una Mezcladora Dely, Modelo:S/M, Serie: S/S.", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:20, equipo:"Tarja 4 una tinas una Mezcladora Dely, Modelo:S/M, Serie: S/S.", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:21, equipo:"Tarja 5 una Tina una Mescladora Retrolavado, Modelo:S/M, Serie: S/S.", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:22, equipo:"Tarja 6 una Tina una Mescladora quimicos, Modelo:S/M, Serie: S/S.", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:23, equipo:"Tren de arrastre Intertecnica, Modelo: TFT-9.89, Serie: 9594", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:24, equipo:"Triturador de Alimentos, Modelo: SS200-38, Serie: 21101557651", ubicacion:"PRENSAS", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:25, equipo:"Calentador Electrico 1 Rheem, Modelo: XE30P06PU38M, Serie: Q452032980", ubicacion:"PRENSAS", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:26, equipo:"Calentador Electrico 2 Rheem, Modelo: XE30P06PU38M, Serie: Q422058741", ubicacion:"PRENSAS", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:27, equipo:"Consevador Termico 1 Unox, Modelo: XEEC-1011-EPR, Serie: 2021L0107738", ubicacion:"PRENSAS", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:28, equipo:"Consevador Termico 2 Unox, Modelo: XEEC-1011-EPR, Serie: 202010056166", ubicacion:"PRENSAS", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:29, equipo:"Estufon Electrico 1 Coriat 220v, Modelo: S/N, Serie: S/N", ubicacion:"PRENSAS", frecuencia:"BIMESTRAL", meses:["X","","X","","X","","X","","X","","X",""]},
+        {id:30, equipo:"Baul Refrigrado Dely Asber, Modelo: AUTR48NHC Serie: 8102544019", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:31, equipo:"Bomba de vacio empaque comedor Unox, Modelo: XUC135, Serie: 25568", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:32, equipo:"Cubicadora Monitowoc, Modelo: IRT0500A-161, Serie: 1120874841", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:33, equipo:"Horno Rational Electrico Mod.LM200DE.XXXXX Serie:E11MJ211229940312", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:34, equipo:"Horno Unox Dely Modelo: XESW-03HS-EDDS Serie: 26749", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:35, equipo:"Linea de Servicio Electrica 1 resistiva 220V, Modelo: S/N, Serie: S/N", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:36, equipo:"Linea de Servicio Electrica 2 resistiva 220V, Modelo: S/N, Serie: S/N", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:37, equipo:"Linea de Servicio Electrica 3 resistiva 220V, Modelo: S/N, Serie: S/N", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:38, equipo:"Maquina de Hielo Monitowoc, Modelo: IRT0500A-161, Serie: 1120874841", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:39, equipo:"Mesa Fria refrigerada Dely Asber, Modelo: APTS27 Serie: 8102563433", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:40, equipo:"Mural Refrigerado Electrico 1, Modelo: EUROGEL, Serie: EEURG20082022", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:41, equipo:"Mural Refrigerado Electrico 2, Modelo:EUROGEL, Serie: EEURG19082022", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:42, equipo:"Mural Refrigerado Electrico 3 Marca: EUROGEL, Serie: EEURG18082022", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:43, equipo:"Refrigerador 1 Asber comensales, Modelo: ARR23H, Serie: 8102142754", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:44, equipo:"Refrigerador Baul 1 Ptas Asber, Modelo: AUTR72NHC, Serie: 8102557583", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:45, equipo:"Refrigerador Baul 2 Ptas Asber, Modelo: AUTR72NHC, Serie: 8102557560", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:46, equipo:"Refrigerador Comedor Euroquip, Modelo: MBF8505GR Serie: 40017", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:47, equipo:"Refrigerador Dely Euroquip, Modelo: MBF8505GR Serie: 40009", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:48, equipo:"Refrigerador Linea Asber, Modelo: ARR23H Serie: 8102142756", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:49, equipo:"Vitrina Federal, Modelo: CD3628, Serie: 190117110619", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:50, equipo:"Vitrina Refrigerada Turbo Air, Modelo: TOM-36DXB-N, Serie: H2TDX36H3002", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:51, equipo:"Bano Maria Migsa, Modelo: ZCK165AT-3, Serie: 20-HL6008-132", ubicacion:"PRENSAS", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+    ],
+    'ensamble': [
+        {id:1, equipo:"Agitador cierra circular intertecnica, Modelo:TCV-asc, Serie: 9553-1", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:2, equipo:"Baño Maria, Modelo: ZCK165AT-1, Serie: 24HL6007-337", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:3, equipo:"BAPCA-100, Serie: 11111-0352", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:4, equipo:"Batidora , Modelo: SATR 40, Serie: 6070", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:5, equipo:"Batidora Alpha, Modelo: S/N, Serie: 108501", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:6, equipo:"Batidora Planetaria Modelo: S/N, Serie: 108471", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:7, equipo:"Bomba de descaga intertecnica, Modelo:TCV-100, Serie: 9553-2", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:8, equipo:"Cafetera Cimbali, Modelo: B752NYU501PA, Serie: 1737970", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:9, equipo:"Cafetera NECTA, Modelo: 9F96136600, Serie: 91310305", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:10, equipo:"calenton turbo air , Modelo: PRO-50H-RT, Serie: 109108", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:11, equipo:"Calenton turbo air, Modelo:PRO-50H-RT, Serie: 109107", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:12, equipo:"Estufa Electrica Volcrath, Modelo: 4161105-2 Serie: L071-00474690-017", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:13, equipo:"Horno de conveccion Unox, Modelo: 2020E032142, Serie: 108398", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:14, equipo:"Horno Rational Electrico 1, Modelo: LM100FE.AXXXX, Serie: E21SJ22032955677", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:15, equipo:"Horno Rational Electrico 2, Modelo: LM100FE.AXXXX, Serie: E21SJ22032955678", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:16, equipo:"Ivario Rational Electrico 1, Modelo: LMX.200.DE, Serie: E31PK22028061510", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:17, equipo:"Ivario Rational Electrico 2, Modelo; LMX.200.DE, Serie: E31PK22028061511", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:18, equipo:"Lava Loza Electrica MAIKO Modelo: KA44, Serie: 30009836", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:19, equipo:"Lava Manos 1 de rodilla,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:20, equipo:"Lava Manos 2 de rodilla,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:21, equipo:"Lava Manos 3 de rodilla,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:22, equipo:"Lava Manos 4 de rodilla,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:23, equipo:"Lava Manos 5 de rodilla,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:24, equipo:"Licuadora International Modelo: S/M, Serie: S/N", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:25, equipo:"Linea de Servicio 1 Electrica, Modelo: HWBI-5, Serie: 9455342206", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:26, equipo:"Linea de Servicio Electrica 3, Modelo: HWBI-5, Serie: 9455332206", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:27, equipo:"Linea de Servicio Electrica 4, Modelo: HWBI-5, Serie: 9455362206", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:28, equipo:"Linea de Servicio Electrico 2, Modelo: HWBI-5, Serie: 9455352206", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:29, equipo:"Manguera de Carrete,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:30, equipo:"Maquina de Agua 3 Crathco, Modelo:CS-3L-16, Serie: T476360", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:31, equipo:"Maquina de Agua Crathco, Modelo: CS-3L-16, Serie: T476370", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:32, equipo:"Maquina de Agua MIGSA, Modelo: LYP-3X18, Serie: 2411LYP3X18015", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:33, equipo:"Maquina de Agua MIGSA, Modelo: LYP-3X18, Serie: 2411LYP3X18020", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:34, equipo:"Maquina de hielo Monitowoc, Modelo: IYF0900A-261, Serie: 1120456366", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:35, equipo:"Maquina de Hielos, Modelo: D570, Serie: 1120480236", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:36, equipo:"Marmita 1 Electrica Inter, Modelo: MEV-80, Serie: 9550-1", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:37, equipo:"Marmita 2 Electrica Inter, Modelo: MEV-80, Serie: 9550-2", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:38, equipo:"Mezcladora y cortador vertical Hobart, Modelo: HCM450 Serie: 31-1628-295", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:39, equipo:"Pela Papas Hobart, Modelo: 6460 Serie: 31-1622-042", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:40, equipo:"Procesador de Alimentos Aniker, Modelo: S/M, Serie: S/N", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:41, equipo:"Rebanador de Carnes Rhino, Modelo: SLI-300 Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:42, equipo:"Tarja 1 dos Tinas una Mescladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:43, equipo:"Tarja 10 dos tinas una Mezcladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:44, equipo:"Tarja 11 una tina una Mezcladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:45, equipo:"Tarja 2 dos Tinas una Mescladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:46, equipo:"Tarja 3 de 1 Tina una Mezcladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:47, equipo:"Tarja 4 dos tinas una Mezcladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:48, equipo:"Tarja 5 una Tina una Mescladoras,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:49, equipo:"Tarja 6 una Tina una Mescladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:50, equipo:"Tarja 7 dos tinas una Mescladoras,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:51, equipo:"Tarja 8 una tina una Mezcladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:52, equipo:"Tarja 9 una tina una Mezcladora,Modelo: N/A, Serie: N/A", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:53, equipo:"Tren de arrastre Intertecnica Modelo: IFT6909, Serie: 9551", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:54, equipo:"ULTRA-2,BA, Modelo: ULTR30720", ubicacion:"ENSAMBLE", frecuencia:"MENSUAL", meses:["X","X","X","X","X","X","X","X","X","X","X","X"]},
+        {id:55, equipo:"ARR 23H, Serie: 8102157720", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:56, equipo:"Bascula de Plataforma Rhino", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:57, equipo:"Bascula NOVAL, Modelo: NEP 300, Serie: 37", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:58, equipo:"Bascula NOVAL, Modelo: NEP 300, Serie: 72", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:59, equipo:"Baul refrigerador, Modelo: MUR-72-N Serie: H2KMU7RH16253", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:60, equipo:"Baul Refrigrado 1, Modelo: MUC48, Serie: MU4RG08077", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:61, equipo:"Baul Refrigrado 3, Modelo: MUR-72-N, Serie: H2KMU7RH16261", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:62, equipo:"Baul refrigrado 4, Modelo: MUR-72-N Serie: H2KMU7RH16224", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:63, equipo:"Mural Refrigerado Electrico 1, Modelo: cps,NE146210-GK, Serie: 111933", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:64, equipo:"Mural Refrigerado Electrico 2, Modelo: cps,NE146210-GK, Serie: 111934", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:65, equipo:"Mural Refrigerado Electrico 3, Modelo: cps,NE146210-GK, Serie: 111935", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:66, equipo:"Mural Refrigerado Electrico 4, Modelo: cps,NE146210-GK, Serie: 111932", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:67, equipo:"Refrigerador 5 Trausen, Modelo: MS48, Serie: S/N", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:68, equipo:"Refrigerador asber, Modelo: ARR 23H, Serie: 8102157720", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:69, equipo:"Refrigerador asber, Modelo: AUTR 72 HC NEO, Serie: 8103411542", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:70, equipo:"Refrigerador asber, Modelo: AUTR 72 HC NEO, Serie:8103390875", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:71, equipo:"Refrigerador Parker, Modelo: LRB-1471PC, Serie: PK02A94R600036", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:72, equipo:"Refrigerador Tecnomac, Modelo: T310913705, Serie: 4209543", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+        {id:73, equipo:"Refrigerador Turbo Air, Modelo: TOM-36DXB-N, Serie: H2TDX36G3006", ubicacion:"ENSAMBLE", frecuencia:"TRIMESTRAL", meses:["X","","","X","","","X","","","X","",""]},
+    ],
+    };
+
+    let comedorActual = 'central';
+
+    function abrirCalendarioModal() {
+        document.getElementById('modal-calendario').style.display = 'flex';
+        cargarTablaModal(comedorActual);
+    }
+
+    function cerrarCalendarioModal() {
+        document.getElementById('modal-calendario').style.display = 'none';
+    }
+
+    function cambiarComedorModal(comedor) {
+        comedorActual = comedor;
+        const botones = document.querySelectorAll('.tab-btn');
+        botones.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        cargarTablaModal(comedor);
+    }
+
+    function cargarTablaModal(comedor) {
+        const tbody = document.getElementById('cuerpo-tabla-calendario');
+        tbody.innerHTML = '';
+        
+        const items = datosCalendarioComedores[comedor] || [];
+        items.forEach(row => {
+            let tr = document.createElement('tr');
+            let celdasMeses = row.meses.map(m => `<td style="text-align:center; color:var(--brand-blue); font-weight:bold;">${m}</td>`).join('');
+            
+            tr.innerHTML = `
+                <td>${row.id}</td>
+                <td style="text-align:left; white-space: nowrap;">${row.equipo}</td>
+                <td>${row.ubicacion}</td>
+                <td>${row.frecuencia}</td>
+                ${celdasMeses}
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes de Servicio - Grupo COSIAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ESTILOS BASE Y VARIABLES */
+        :root {
+            --brand-blue: #00175F;
+            --brand-red: #E60000;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+        
+        body { background-color: var(--bg-light); margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        
+        /* HEADER PRINCIPAL */
+        .header-app { background: var(--brand-blue); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 100; flex-shrink: 0; }
+        .header-app h1 { margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 15px; }
+        .header-app h1 a { color: white; text-decoration: none; font-size: 18px; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .header-app h1 a:hover { background: rgba(255,255,255,0.1); }
+
+        /* CONTENEDOR SPLIT (Master-Detail) */
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+
+        /* PANEL IZQUIERDO: Lista de Reportes */
+        .sidebar-list { width: 380px; background: white; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; z-index: 10; flex-shrink: 0; }
+        
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--border-color); background: #f8fafc; }
+        .search-box { position: relative; width: 100%; margin-bottom: 10px; }
+        .search-box input { width: 100%; padding: 10px 15px 10px 35px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; }
+        .search-box i { position: absolute; left: 12px; top: 12px; color: #94a3b8; }
+        .filter-select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; outline: none; background: white; color: var(--text-main); cursor: pointer; }
+
+        .report-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .report-card { padding: 15px; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; transition: all 0.2s; background: white; }
+        .report-card:hover { border-color: #cbd5e1; box-shadow: 0 4px 10px rgba(0,0,0,0.03); transform: translateY(-1px); }
+        .report-card.active { border-color: var(--brand-blue); background: #eff6ff; box-shadow: 0 4px 10px rgba(0,23,95,0.05); }
+        
+        .rc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .rc-folio { font-size: 13px; font-weight: 800; color: var(--brand-blue); }
+        .rc-date { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .rc-title { font-size: 13px; font-weight: 700; color: var(--text-main); margin: 0 0 5px 0; line-height: 1.3; }
+        .rc-meta { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+        
+        .badge { padding: 3px 8px; border-radius: 4px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-prev { background: #dbeafe; color: #1d4ed8; }
+        .badge-corr { background: #fee2e2; color: #b91c1c; }
+
+        /* PANEL DERECHO: Previsualizador del Documento */
+        .document-viewer { flex: 1; background: #e2e8f0; display: flex; flex-direction: column; overflow-y: auto; padding: 30px; align-items: center; }
+        
+        /* HOJA ESTILO A4 */
+        .a4-paper { background: white; width: 100%; max-width: 850px; min-height: 1050px; padding: 50px; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 4px; position: relative; }
+        
+        /* Toolbar sobre el documento */
+        .viewer-toolbar { width: 100%; max-width: 850px; display: flex; justify-content: flex-end; margin-bottom: 15px; gap: 10px; }
+        .btn { padding: 10px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+        .btn-pdf { background: var(--brand-blue); color: white; box-shadow: 0 4px 10px rgba(0,23,95,0.2); }
+        .btn-pdf:hover { background: #000e3d; transform: translateY(-1px); }
+
+        /* DISEÑO INTERNO DEL REPORTE */
+        .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--brand-blue); padding-bottom: 20px; margin-bottom: 25px; }
+        .doc-logos h2 { margin: 0; color: var(--brand-blue); font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+        .doc-logos p { margin: 5px 0 0 0; font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .doc-meta { text-align: right; }
+        .doc-meta h3 { margin: 0; font-size: 20px; color: var(--brand-red); font-weight: 800; }
+        .doc-meta p { margin: 5px 0 0 0; font-size: 12px; color: var(--text-main); font-weight: 600; }
+
+        .doc-section { margin-bottom: 25px; }
+        .section-title { background: #f1f5f9; padding: 8px 12px; font-size: 12px; font-weight: 800; color: var(--brand-blue); text-transform: uppercase; border-left: 4px solid var(--brand-blue); margin-bottom: 15px; }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 12px; }
+        .info-item span { display: block; color: var(--text-muted); font-size: 10px; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+        .info-item strong { color: var(--text-main); font-size: 13px; }
+
+        .task-list { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .task-list th { background: #f8fafc; text-align: left; padding: 8px; border: 1px solid var(--border-color); color: var(--text-muted); }
+        .task-list td { padding: 8px; border: 1px solid var(--border-color); }
+        .task-list i.fa-check { color: #10b981; font-size: 14px; }
+
+        /* Evidencia Fotográfica */
+        .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .evidence-box { border: 1px solid var(--border-color); padding: 10px; border-radius: 6px; text-align: center; }
+        .evidence-box img { width: 100%; height: 200px; object-fit: cover; border-radius: 4px; margin-bottom: 10px; background: #f1f5f9; }
+        .evidence-box span { font-size: 12px; font-weight: 700; color: var(--text-main); }
+
+        /* Firmas */
+        .signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; }
+        .sign-box { text-align: center; }
+        .sign-line { border-bottom: 1px solid var(--text-main); margin-bottom: 10px; padding-bottom: 10px; position: relative; }
+        /* Fuente cursiva para simular firma digital */
+        .sign-font { font-family: 'Brush Script MT', 'Bradley Hand', cursive; font-size: 28px; color: #1e3a8a; position: absolute; bottom: 5px; width: 100%; left: 0; }
+        .sign-box p { margin: 0; font-size: 11px; font-weight: 700; color: var(--text-main); }
+        .sign-box span { font-size: 10px; color: var(--text-muted); }
+
+        /* ====================================================
+           MODO IMPRESIÓN (INTERFAZ COMPLETA / WYSIWYG)
+           ==================================================== */
+        @media print {
+            /* 1. Forzar la hoja en formato horizontal (Landscape) */
+            @page { 
+                size: landscape; 
+                margin: 0; 
+            }
+            
+            /* 2. Forzar colores exactos y evitar desbordamientos */
+            body, html { 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important; 
+                background-color: var(--bg-light) !important;
+                height: 100vh !important; 
+                margin: 0 !important; 
+                overflow: hidden !important; 
+            }
+
+            /* 3. Mantener el Header Azul visible */
+            .header-app { 
+                display: flex !important; 
+                position: static !important; 
+            }
+
+            /* 4. Mantener la pantalla dividida (Sidebar + Visor) */
+            .main-container { 
+                display: flex !important; 
+                height: calc(100vh - 60px) !important; /* Ajuste para que quepa debajo del header */
+                overflow: hidden !important; 
+            }
+
+            /* 5. Mantener la lista de la izquierda con su ancho fijo */
+            .sidebar-list { 
+                display: flex !important; 
+                width: 320px !important; 
+                flex-shrink: 0 !important; 
+            }
+
+            /* 6. Mantener el fondo gris oscuro del visor derecho */
+            .document-viewer { 
+                display: flex !important; 
+                background-color: #e2e8f0 !important; 
+                padding: 15px !important; 
+                align-items: flex-start !important; 
+            }
+
+            /* 7. Reducir la hoja blanca a escala para que quepa completa en la pantalla impresa sin cortarse */
+            .a4-paper { 
+                transform: scale(0.65) !important; 
+                transform-origin: top center !important; 
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important; 
+                margin: 0 auto !important;
+            }
+
+            /* 8. Ocultar ÚNICAMENTE el botón de "Descargar PDF" para que no estorbe en la captura */
+            .viewer-toolbar { 
+                display: none !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-app">
+        <h1>
+            <a href="cliente-dashboard.html" title="Volver al Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+            Centro de Reportes de Servicio (Órdenes de Trabajo)
+        </h1>
+        <div style="font-size: 13px; font-weight: 600;">
+            Toyota Motor Manufacturing
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- PANEL IZQUIERDO (MASTER) -->
+        <div class="sidebar-list">
+            <div class="sidebar-header">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por Folio, Equipo o Técnico..." onkeyup="renderList()">
+                </div>
+                <select id="filterSelect" class="filter-select" onchange="renderList()">
+                    <option value="todos">Todos los reportes</option>
+                    <option value="Preventivo">Solo Mantenimientos Preventivos</option>
+                    <option value="Correctivo">Solo Tickets Correctivos</option>
+                </select>
+            </div>
+            
+            <div class="report-list" id="listaReportes">
+                <!-- Se inyecta con JS -->
+            </div>
+        </div>
+
+        <!-- PANEL DERECHO (DETAIL - DOCUMENTO A4) -->
+        <div class="document-viewer">
+            
+            <div class="viewer-toolbar">
+                <button class="btn btn-pdf" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Descargar PDF Firmado</button>
+            </div>
+
+            <div class="a4-paper" id="documentoPapel">
+                <!-- Contenido Dinámico del Reporte -->
+                
+                <div class="doc-header">
+                    <div class="doc-logos">
+                        <h2>GRUPO COSIAM</h2>
+                        <p>División Mantenimiento Industrial - Toyota</p>
+                    </div>
+                    <div class="doc-meta">
+                        <h3>Reporte <span id="doc-folio">OT-8890</span></h3>
+                        <p>Fecha: <span id="doc-fecha">09 Nov 2026</span></p>
+                    </div>
+                </div>
+
+                <div class="doc-section">
+                    <div class="section-title">Datos del Activo y Solicitud</div>
+                    <div class="info-grid">
+                        <div class="info-item"><span>Equipo Intervenido</span><strong id="doc-equipo">Horno Rational iCombi Pro</strong></div>
+                        <div class="info-item"><span>Ubicación en Planta</span><strong id="doc-zona">Comedor Central</strong></div>
+                        <div class="info-item"><span>Tipo de Servicio</span><strong id="doc-tipo">Mantenimiento Correctivo</strong></div>
+                        <div class="info-item"><span>Técnico Asignado</span><strong id="doc-tecnico">Ing. Roberto Sánchez</strong></div>
+                    </div>
+                </div>
+
+                <div class="doc-section">
+                    <div class="section-title">Diagnóstico y Actividades Realizadas</div>
+                    <p id="doc-diagnostico" style="font-size: 12px; line-height: 1.6; color: var(--text-main); margin-top: 0;">
+                        Se acudió a revisión por reporte de ruido inusual. Se diagnosticó desgaste en los rodamientos del motor extractor principal. 
+                    </p>
+                    
+                    <table class="task-list">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px; text-align: center;">Check</th>
+                                <th>Actividad Ejecutada</th>
+                                <th>Comentarios</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doc-tareas">
+                            <!-- Se inyectan tareas -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="doc-section">
+                    <div class="section-title">Evidencia Fotográfica</div>
+                    <div class="evidence-grid">
+                        <div class="evidence-box">
+                            <img id="doc-img-antes" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=400&h=300" alt="Antes">
+                            <span>Condición Inicial (Antes)</span>
+                        </div>
+                        <div class="evidence-box">
+                            <img id="doc-img-despues" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=400&h=300" alt="Después">
+                            <span>Trabajo Finalizado (Después)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="signatures">
+                    <div class="sign-box">
+                        <div class="sign-line">
+                            <div class="sign-font" id="sign-tecnico">Roberto Sánchez</div>
+                        </div>
+                        <p>Firma del Técnico Especialista</p>
+                        <span>Grupo COSIAM</span>
+                    </div>
+                    <div class="sign-box">
+                        <div class="sign-line">
+                            <div class="sign-font">VoBo Toyota</div>
+                        </div>
+                        <p>Aprobación del Cliente (Conformidad)</p>
+                        <span>Gerencia Toyota Motor Mfg.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. BASE DE DATOS MOCK DE REPORTES
+        const bdReportes = [
+            {
+                id: 1, folio: "OT-8890", fecha: "09/Nov/2026", equipo: "Horno Rational iCombi Pro", zona: "Comedor Central",
+                tipo: "Correctivo", tecnico: "Roberto Sánchez",
+                diagnostico: "Se acudió a revisión por reporte de ruido inusual (Ticket #TC-8892). Se diagnosticó desgaste prematuro en los rodamientos del motor extractor principal. Se procedió al reemplazo de baleros y limpieza profunda de la turbina.",
+                tareas: [
+                    { tarea: "Desmontaje de turbina y motor", comentario: "Se bloqueó energía (LOTO)" },
+                    { tarea: "Extracción y reemplazo de baleros SKF", comentario: "Piezas nuevas instaladas" },
+                    { tarea: "Pruebas de temperatura y vibración", comentario: "Parámetros dentro de rango óptimo" }
+                ],
+                imgAntes: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=400&h=300",
+                imgDespues: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=400&h=300"
+            },
+            {
+                id: 2, folio: "OT-8885", fecha: "02/Nov/2026", equipo: "Cámara Fría (Congelación)", zona: "Comedor Ensamble",
+                tipo: "Preventivo", tecnico: "Luis Fernández",
+                diagnostico: "Servicio preventivo mensual programado. Se realizó limpieza de serpentines, revisión de presiones de gas refrigerante y ajuste de termostato.",
+                tareas: [
+                    { tarea: "Lavado a presión de condensador", comentario: "Eliminación de polvo acumulado" },
+                    { tarea: "Medición de amperaje de compresor", comentario: "Consumo: 8.5A (Correcto)" },
+                    { tarea: "Revisión de empaques de puertas", comentario: "Cierre hermético validado" }
+                ],
+                imgAntes: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=400&h=300",
+                imgDespues: "https://images.unsplash.com/photo-1580983546599-4d641d40a241?auto=format&fit=crop&q=80&w=400&h=300"
+            },
+            {
+                id: 3, folio: "OT-8872", fecha: "25/Oct/2026", equipo: "Cafetera BUNN ICB Twin", zona: "Comedor Prensas",
+                tipo: "Preventivo", tecnico: "Roberto Sánchez",
+                diagnostico: "Ciclo de descalcificación profunda programada. Se detectó ligera obstrucción en espreas, se corrigió durante el servicio.",
+                tareas: [
+                    { tarea: "Ciclo de químicos desincrustantes", comentario: "2 horas de recirculación" },
+                    { tarea: "Cambio de filtros de agua", comentario: "Filtros de carbón activado instalados" },
+                    { tarea: "Calibración de volumen de agua", comentario: "Ajustado a 2 litros por pulso" }
+                ],
+                imgAntes: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=400&h=300",
+                imgDespues: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=400&h=300"
+            }
+        ];
+
+        let reporteActivoId = 1;
+
+        // 2. RENDERIZAR LISTA IZQUIERDA
+        function renderList() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const tipoFilter = document.getElementById('filterSelect').value;
+            const container = document.getElementById('listaReportes');
+            
+            container.innerHTML = '';
+
+            const filtrados = bdReportes.filter(r => {
+                const matchQuery = r.folio.toLowerCase().includes(query) || r.equipo.toLowerCase().includes(query) || r.tecnico.toLowerCase().includes(query);
+                const matchTipo = tipoFilter === 'todos' || r.tipo === tipoFilter;
+                return matchQuery && matchTipo;
+            });
+
+            if(filtrados.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:30px; color:#94a3b8; font-size:13px;">No hay reportes encontrados.</div>`;
+                return;
+            }
+
+            filtrados.forEach(r => {
+                let badgeClass = r.tipo === 'Preventivo' ? 'badge-prev' : 'badge-corr';
+                let isActive = r.id === reporteActivoId ? 'active' : '';
+                
+                let card = document.createElement('div');
+                card.className = `report-card ${isActive}`;
+                card.onclick = () => cargarReporte(r.id);
+                
+                card.innerHTML = `
+                    <div class="rc-header">
+                        <span class="rc-folio">${r.folio}</span>
+                        <span class="rc-date">${r.fecha}</span>
+                    </div>
+                    <h4 class="rc-title">${r.equipo}</h4>
+                    <div class="rc-meta">
+                        <span class="badge ${badgeClass}">${r.tipo}</span>
+                        <span><i class="fa-solid fa-user-gear"></i> ${r.tecnico}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 3. CARGAR DATOS EN EL REPORTE DERECHO (A4)
+        function cargarReporte(id) {
+            reporteActivoId = id;
+            renderList(); // Para actualizar la tarjeta iluminada
+
+            const r = bdReportes.find(x => x.id === id);
+            
+            document.getElementById('doc-folio').innerText = r.folio;
+            document.getElementById('doc-fecha').innerText = r.fecha;
+            document.getElementById('doc-equipo').innerText = r.equipo;
+            document.getElementById('doc-zona').innerText = r.zona;
+            document.getElementById('doc-tipo').innerText = r.tipo;
+            document.getElementById('doc-tecnico').innerText = r.tecnico;
+            document.getElementById('doc-diagnostico').innerText = r.diagnostico;
+            
+            // Cargar Tareas
+            const tbody = document.getElementById('doc-tareas');
+            tbody.innerHTML = '';
+            r.tareas.forEach(t => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="text-align: center;"><i class="fa-solid fa-check"></i></td>
+                        <td><strong>${t.tarea}</strong></td>
+                        <td style="color: var(--text-muted); font-size: 11px;">${t.comentario}</td>
+                    </tr>
+                `;
+            });
+
+            // Cargar Fotos y Firma
+            document.getElementById('doc-img-antes').src = r.imgAntes;
+            document.getElementById('doc-img-despues').src = r.imgDespues;
+            document.getElementById('sign-tecnico').innerText = r.tecnico;
+        }
+
+        // Inicializar al cargar
+        window.onload = () => {
+            cargarReporte(1); // Carga el primer reporte por defecto
+        };
+    </script>
+</body>
+</html>
